@@ -1,5 +1,9 @@
 # Bruegel (2026) Replication Comparison Report
 
+This report records an earlier analysis. The current paper uses the generated
+[comparison tables](replication_comparison.md) and
+[country-clustered intervals](table_a2_country_clustered.csv).
+
 Bahí, Fuchs & Reverdy (2026) "Carbon pricing beyond borders: assessing
 climate policy spillovers from the EU carbon border adjustment mechanism",
 Bruegel Working Paper 05/2026, 26 March 2026.

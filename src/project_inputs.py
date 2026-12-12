@@ -1,4 +1,4 @@
-"""Resolve upstream data and validate the BACI vintage used by both builds."""
+"""Resolve upstream data and validate the BACI vintage used by the builds."""
 
 import os
 from pathlib import Path
@@ -15,11 +15,11 @@ def source_path(repo_path: str, upstream_path: str) -> Path:
     return PROJECT_ROOT / "data" / repo_path
 
 
-def baci_files() -> list[str]:
+def baci_files(*, last_year: int = BACI_LAST_YEAR) -> list[str]:
     directory = source_path("baci_hs12_src", "BACI_HS12")
     paths = [
         directory / f"BACI_HS12_Y{year}_V202601.csv"
-        for year in range(BACI_FIRST_YEAR, BACI_LAST_YEAR + 1)
+        for year in range(BACI_FIRST_YEAR, last_year + 1)
     ]
     missing = [str(path) for path in paths if not path.is_file()]
     if missing:

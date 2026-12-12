@@ -1,13 +1,13 @@
 Specification,Coefficient,SE,p-value,N,Ref Coefficient (RC1),Ref SE,ISO3,Country,Reason
-RC4 — Exclude EU candidates,-0.4372891070026588,0.32704847603701237,0.18148157390230946,1223.0,0.7274131399714036,0.8823659938723868,,,
+RC4 — Exclude EU accession group,-0.4650200808820276,0.3352079970655729,0.1656518825251796,1223.0,0.5289129732132938,0.7491032622104035,,,
 ,,,,,,,,,
-,,,,,,,ALB,Albania,EU accession candidate — confounded with ETS alignment
-,,,,,,,BIH,Bosnia and Herzegovina,EU accession candidate — confounded with ETS alignment
-,,,,,,,GEO,Georgia,EU accession candidate — confounded with ETS alignment
-,,,,,,,XKX,Kosovo,EU accession candidate — confounded with ETS alignment
-,,,,,,,MDA,Moldova,EU accession candidate — confounded with ETS alignment
-,,,,,,,MNE,Montenegro,EU accession candidate — confounded with ETS alignment
-,,,,,,,MKD,North Macedonia,EU accession candidate — confounded with ETS alignment
-,,,,,,,SRB,Serbia,EU accession candidate — confounded with ETS alignment
-,,,,,,,TUR,Turkey,EU accession candidate — confounded with ETS alignment
-,,,,,,,UKR,Ukraine,EU accession candidate — confounded with ETS alignment
+,,,,,,,ALB,Albania,EU candidate
+,,,,,,,BIH,Bosnia and Herzegovina,EU candidate
+,,,,,,,GEO,Georgia,EU candidate
+,,,,,,,XKX,Kosovo,EU potential candidate
+,,,,,,,MDA,Moldova,EU candidate
+,,,,,,,MNE,Montenegro,EU candidate
+,,,,,,,MKD,North Macedonia,EU candidate
+,,,,,,,SRB,Serbia,EU candidate
+,,,,,,,TUR,Türkiye,EU candidate
+,,,,,,,UKR,Ukraine,EU candidate

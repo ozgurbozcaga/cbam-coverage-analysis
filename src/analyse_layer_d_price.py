@@ -234,7 +234,7 @@ for sdf in [national_price_sample, all_price_sample, ets_sample, tax_sample]:
     for py in POST_YEARS:
         col = f"post_{py}"
         if col not in sdf.columns:
-            sdf[col] = (sdf["year"] >= py).astype(int)
+            sdf[col] = (sdf["year"] > py).astype(int)
 
 # ── Control variables ────────────────────────────────────────────────────
 CONTROLS = ["log_gdp_pc_constant2015_lag1", "wgi_composite_estimate_lag1"]
@@ -428,6 +428,21 @@ def _extract_row(res, var_name):
     return {"coef": _fmt_coef(b, se, p), "N": str(int(res.nobs))}
 
 
+def _nominal_price_row(spec, label, sample, result, term):
+    estimate = _extract_row(result, term)
+    countries = ""
+    if result is not None:
+        fitted = sample.set_index(["cpi_id", "year"]).loc[result.model.dependent.index]
+        countries = fitted["iso3"].nunique()
+    return {
+        "spec": spec,
+        "sample": label,
+        "coefficient": estimate["coef"],
+        "N": estimate["N"],
+        "countries": countries,
+    }
+
+
 t2_rows = []
 
 # Spec 1 row
@@ -435,36 +450,33 @@ for sname, col_label in [("national", "National all"),
                           ("ets", "National ETS"),
                           ("tax", "National tax")]:
     res = spec1_results.get(sname)
-    info = _extract_row(res, "cbam_exposure_avg")
-    t2_rows.append({
-        "spec": "Spec 1: exposure level",
-        "sample": col_label,
-        "coefficient": info["coef"],
-        "N": info["N"],
-    })
+    t2_rows.append(_nominal_price_row("Spec 1: exposure level", col_label, SAMPLES[sname], res, "cbam_exposure_avg"))
 
 # Spec 2 rows
 for py in POST_YEARS:
     interaction = f"exposure_x_post{py}"
+    specification = f"Spec 2: exposure × Post-{py}"
     for sname, col_label in [("national", "National all"),
                               ("ets", "National ETS"),
                               ("tax", "National tax")]:
         res = spec2_results.get((sname, py))
-        info = _extract_row(res, interaction)
-        t2_rows.append({
-            "spec": f"Spec 2: exposure × Post-{py}",
-            "sample": col_label,
-            "coefficient": info["coef"],
-            "N": info["N"],
-        })
+        t2_rows.append(_nominal_price_row(specification, col_label, SAMPLES[sname], res, interaction))
+        if py == 2021 and sname == "national":
+            without_ukraine = national_price_sample.loc[national_price_sample["iso3"].ne("UKR")]
+            refit = run_price_reg(without_ukraine, "log_price_usd", [interaction, *CONTROLS])
+            t2_rows.append(
+                _nominal_price_row(specification, "National all, excluding Ukraine", without_ukraine, refit, interaction)
+            )
 
 table2 = pd.DataFrame(t2_rows)
 # Add footer row
 footer = pd.DataFrame([{
     "spec": "NOTE",
     "sample": "",
-    "coefficient": "Nominal USD prices. Exchange rate movements embedded in USD values.",
+    "coefficient": ("Nominal USD prices at April 1 exchange rates. Exposure-level models use year "
+                    "fixed effects. Post-interaction models use instrument and year fixed effects."),
     "N": "",
+    "countries": "",
 }])
 table2_out = pd.concat([table2, footer], ignore_index=True)
 table2_out.to_csv(os.path.join(OUT_DIR, "table2_price_nominal.csv"), index=False)
@@ -500,10 +512,9 @@ table3 = pd.DataFrame(t3_rows)
 footer3 = pd.DataFrame([{
     "post": "NOTE",
     "sample": "",
-    "nominal_coef": ("Real price = nominal USD / (GDP deflator / 100). "
+    "nominal_coef": ("Deflator-adjusted price = nominal USD / (GDP deflator / 100). "
                      "GDP deflator: WDI linked series (NY.GDP.DEFL.ZS.AD). "
-                     "Within-country price changes removed but cross-country "
-                     "exchange rate effects remain."),
+                     "Both measures retain exchange-rate movements."),
     "nominal_N": "",
     "real_coef": "",
     "real_N": "",

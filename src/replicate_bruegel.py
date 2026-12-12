@@ -583,6 +583,7 @@ def replicate_table_a2(panel):
     for col_name, exog_cols in [("col2", ["exposure_x_post"]),
                                  ("col3", ["exposure_x_post"] + CONTROL_COLS)]:
         res_cl = _run_panel_ols(panel, dep, exog_cols, cluster_entity=True)
+        results[col_name]["clustered_res"] = res_cl
         if res_cl:
             c, s, p = _extract_coeff(res_cl, "exposure_x_post")
             print(f"    {col_name}: {c:.4f}{_stars(p)} ({s:.4f})")
@@ -1148,6 +1149,28 @@ def save_tables(a2_results, a3_results, a4_results):
             "bruegel_n": b["n"],
         })
     pd.DataFrame(rows).to_csv(OUTPUT_DIR / "table_a2_replication.csv", index=False)
+
+    # --- Country-clustered inference for the two static fixed-effects columns ---
+    rows = []
+    for col in ("col2", "col3"):
+        result = a2_results[col]
+        fit = result["clustered_res"]
+        term = result["interaction_var"]
+        coeff, se, pvalue = _extract_coeff(fit, term)
+        interval = fit.conf_int().loc[term]
+        rows.append({
+            "column": col,
+            "interaction_var": term,
+            "controls": result["controls"],
+            "n_obs": int(fit.nobs),
+            "countries": fit.model.dependent.index.get_level_values("iso3").nunique(),
+            "coefficient": coeff,
+            "se_country_clustered": se,
+            "ci_lower": interval["lower"],
+            "ci_upper": interval["upper"],
+            "pvalue": pvalue,
+        })
+    pd.DataFrame(rows).to_csv(OUTPUT_DIR / "table_a2_country_clustered.csv", index=False)
 
     # --- Table A3 ---
     rows = []

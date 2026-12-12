@@ -18,6 +18,7 @@ Outputs
 -------
   data/output/cpi_panel.csv
   data/output/cpi_panel_data_dictionary.csv
+  data/output/cpi_registry_timing.csv
 
 Run from project root:
   python3 src/build_cpi_panel.py
@@ -29,6 +30,7 @@ import warnings
 import numpy as np
 import pandas as pd
 
+from cpi_registry import REGISTRY_TIMING_COLUMNS, REGISTRY_TIMING_PATH, read_cpi_workbook
 from project_inputs import source_path
 
 warnings.filterwarnings("ignore", category=UserWarning)
@@ -396,7 +398,7 @@ _DATA_DICTIONARY_ROWS: list[tuple] = [
 # DATA LOADING
 # ===========================================================================
 
-def load_cpi_list() -> pd.DataFrame:
+def load_cpi_list(registry: pd.DataFrame | None = None) -> pd.DataFrame:
     """
     Load cpi_list.xlsx.
 
@@ -408,12 +410,9 @@ def load_cpi_list() -> pd.DataFrame:
       start_year_raw, end_year_raw, uc_start_raw, uc_end_raw,
       ud_start_raw, ud_end_raw, status_static
     """
-    df = pd.read_excel(
-        source_path("lookup/cpi_list.xlsx", "cpi_list.xlsx"),
-        engine="openpyxl",
-        sheet_name="Sheet1",
-    )
-    df = df.rename(columns={
+    if registry is None:
+        registry = read_cpi_workbook()
+    df = registry.rename(columns={
         "Unique identifier":          "cpi_id",
         "CPI Name":                   "cpi_name",
         "Type":                       "instrument_type",
@@ -1042,7 +1041,8 @@ def main() -> None:
     # Step 1: Load source files
     # ------------------------------------------------------------------
     print("\n[Step 1] Loading source files...")
-    cpi_list    = load_cpi_list()
+    registry    = read_cpi_workbook()
+    cpi_list    = load_cpi_list(registry)
     price_long  = load_price_panel()
     sector_long = load_sector_panel()
     print(f"  cpi_list.xlsx          : {len(cpi_list)} CPIs")
@@ -1237,6 +1237,8 @@ def main() -> None:
     print(f"  Panel saved: {len(panel):,} rows x {len(panel.columns)} columns "
           "-> data/output/cpi_panel.csv")
     save_data_dictionary()
+    registry[REGISTRY_TIMING_COLUMNS].to_csv(REGISTRY_TIMING_PATH, index=False)
+    print(f"  Registry timing extract saved: {REGISTRY_TIMING_PATH}")
 
     elapsed = time.perf_counter() - t0
     print(f"\nTotal elapsed: {elapsed:.2f}s")

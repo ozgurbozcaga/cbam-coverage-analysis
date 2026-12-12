@@ -12,21 +12,14 @@ Methodology:
         cbam_exposure_annual(i, t) =
             Σ v[i→CBAM_ZONE, k∈CBAM]  /  Σ v[i→*, k∈all]
 
-    where v is the trade value in thousand USD, the numerator sums exports
-    to the CBAM zone (EU27 + EEA-EFTA, plus GBR pre-2020) for CBAM-covered
-    HS6 products, and the denominator sums all exports to all destinations
-    in all products.
+    Trade values are in thousands of US dollars. The numerator sums exports
+    of products on the legacy HS6 list to the EU27 and EEA-EFTA, including
+    the United Kingdom through 2019. The denominator sums all exports.
+    cbam_exposure_avg is the unweighted mean of annual shares over
+    2014–2024. The primary July 2021 analysis uses the separately built
+    pre-policy EU27 measure and the audited proposal product list.
 
-    The variable measures the share of a country's total export revenue that
-    is potentially subject to CBAM pricing pressure, capturing both product
-    coverage (only CBAM sectors) and market concentration (only CBAM zone
-    destination).
-
-    cbam_exposure_avg is the simple (unweighted) mean of cbam_exposure_annual
-    over 2014–2024, used as the primary cross-sectional exposure measure in
-    regressions testing CBAM's effect on domestic carbon pricing adoption.
-
-CBAM sectors covered (EU CBAM Regulation 2023/956, Annex I):
+Product groups in the legacy HS6 list:
     - Iron and steel (HS chapters 72–73 selected codes)
     - Aluminium (HS chapter 76)
     - Cement (HS chapter 25 selected codes)
@@ -70,11 +63,8 @@ YEAR_START = BACI_FIRST_YEAR
 YEAR_END   = BACI_LAST_YEAR
 
 # --- Destination importer perimeter (time-varying) ---
-# The EU CBAM creates a unified carbon border across EU27 + EEA-EFTA states
-# (NOR, ISL, LIE). These countries participate in the EU ETS via the EEA
-# agreement and are inside the CBAM zone. Switzerland (CHE) has a separate
-# bilateral ETS linking agreement and is NOT in the CBAM zone.
-#
+# The historical destination proxy groups the EU27 with NOR, ISL and LIE.
+# The Bruegel replication builds its own fixed EU + EFTA perimeter.
 # Brexit: GBR left the EU on 31 January 2020. BACI records full-year flows;
 # since GBR was outside the EU for 11 of 12 months in 2020, it is excluded
 # from 2020 onward. 2019 is the last year GBR is in the importer perimeter.

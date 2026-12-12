@@ -31,7 +31,7 @@ import numpy as np
 import pandas as pd
 from linearmodels.panel import PanelOLS
 
-from project_inputs import source_path
+from cpi_registry import load_registry_timing
 
 try:
     from lifelines import CoxTimeVaryingFitter, CoxPHFitter, KaplanMeierFitter
@@ -56,7 +56,6 @@ LAYER_B = os.path.join(DATA_OUT, "layer_b")
 os.makedirs(LAYER_B, exist_ok=True)
 
 CPI_PANEL_PATH = os.path.join(DATA_OUT, "cpi_panel.csv")
-CPI_LIST_PATH = source_path("lookup/cpi_list.xlsx", "cpi_list.xlsx")
 EXPOSURE_AVG_PATH = os.path.join(DATA_OUT, "cbam_exposure_avg.csv")
 EXPOSURE_ANN_PATH = os.path.join(DATA_OUT, "cbam_exposure_annual.csv")
 CONTROLS_PATH = os.path.join(DATA_OUT, "controls_panel.csv")
@@ -94,23 +93,18 @@ def _fmt_coef(res, var):
 # ============================================================================
 t0 = time.time()
 print("=" * 72)
-print("STEP 0 — Load master-list timing from cpi_list.xlsx")
+print("STEP 0 — Load CPI registry timing")
 print("=" * 72)
 
-master = pd.read_excel(CPI_LIST_PATH, sheet_name="Sheet1")
+master = load_registry_timing()
 
 # Extract and rename columns
 master = master.rename(columns={
     "Unique identifier": "cpi_id",
-    "Country/region": "country_master",
-    "Scope": "scope_master",
-    "Type": "type_master",
     "Start date": "first_implementation_year",
     "End date": "end_year_master",
     "Under consideration start": "first_consideration_year",
-    "Under consideration end": "uc_end",
     "Under development start": "first_development_year",
-    "Under development end": "ud_end",
 })
 
 # Convert date columns from float to nullable integer
@@ -409,6 +403,7 @@ else:
         ("development", "first_ever_developing_year"),
         ("implementation", "first_ever_implemented_year"),
     ]
+    cox_montenegro_rows = []
 
     for transition_name, milestone_col in TRANSITIONS:
         print(f"\n  --- Model: {transition_name} ---")
@@ -497,6 +492,33 @@ else:
         except Exception as e:
             print(f"    CoxPHFitter failed: {e}")
             cox_results[transition_name] = None
+
+        if transition_name in ("development", "implementation") and cox_results[transition_name] is not None:
+            without_montenegro = ph_df.loc[df["iso3"].ne("MNE")]
+            reduced = CoxPHFitter(penalizer=cph.penalizer).fit(
+                without_montenegro, duration_col="duration", event_col="event",
+            )
+            for sample, fit, risk_set in (
+                ("all", cph, ph_df),
+                ("without_montenegro", reduced, without_montenegro),
+            ):
+                exposure = fit.summary.loc["cbam_exposure_pct"]
+                cox_montenegro_rows.append({
+                    "milestone": transition_name,
+                    "sample": sample,
+                    "countries": len(risk_set),
+                    "events": int(risk_set["event"].sum()),
+                    "penalizer": fit.penalizer,
+                    "variance": "model_based",
+                    "hazard_ratio": exposure["exp(coef)"],
+                    "ci_lower": exposure["exp(coef) lower 95%"],
+                    "ci_upper": exposure["exp(coef) upper 95%"],
+                    "p_value": exposure["p"],
+                })
+
+    cox_montenegro_path = os.path.join(LAYER_B, "cox_montenegro_sensitivity.csv")
+    pd.DataFrame(cox_montenegro_rows).to_csv(cox_montenegro_path, index=False)
+    print(f"\n  Saved: {cox_montenegro_path}")
 
     # --- Proportional Hazards Assumption Check ---
     print(f"\n  --- Proportional Hazards Assumption Check ---")

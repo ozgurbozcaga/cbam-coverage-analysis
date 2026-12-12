@@ -24,17 +24,10 @@ Our extension
 
 EXPOSURE COMPARABILITY NOTE
 ----------------------------
-Our benchmark exposure (cbam_exposure_avg) uses EU27 + UK as the
-destination market, with a time-varying perimeter: EU27 only for
-2014-2019, EU27+UK from 2020 onward (Brexit correction), then
-averaged over 2014-2024. Bruegel use EU + EFTA as the destination
-throughout their full 2014-2024 average. EFTA countries (Norway,
-Iceland, Liechtenstein, Switzerland) are excluded from our exporter
-sample as CBAM-exempt, but they ARE included in Bruegel's importer
-side. This perimeter difference is the most likely source of any
-coefficient difference between our Layer A results and Bruegel's
-published ~0.016. Document this explicitly wherever the Bruegel
-comparison is discussed.
+The historical exposure (cbam_exposure_avg) averages annual shares
+over 2014–2024. Destinations include the EU27 and EEA-EFTA, plus the
+United Kingdom through 2019. The separate Bruegel replication uses
+a fixed EU27 + EFTA destination perimeter including Switzerland.
 """
 
 import os
@@ -394,8 +387,11 @@ def _build_table(outcome_list, title, footer_note=""):
 # --- Table 1: Bruegel-comparable ---
 bruegel_outcomes = ["any_cpi_announced", "any_cpi_active", "any_cpi_implemented"]
 t1_df = _build_table(bruegel_outcomes, "Table 1: Bruegel-Comparable Benchmark Results")
-footer1 = (
-    "Exposure measure: static 2014-2024 average share of CBAM-covered exports to EU27+UK. "
+historical_exposure_note = (
+    "Exposure measure: average 2014–2024 share of exports in legacy CBAM products to "
+    "EU27 and EEA-EFTA destinations, plus the UK through 2019. "
+)
+footer1 = historical_exposure_note + (
     "Perimeter note: Bruegel (2026) use EU+EFTA destination. See methodology notes. "
     "All regressions include country and year FE. SEs clustered at country level. "
     "*** p<0.01  ** p<0.05  * p<0.1"
@@ -422,8 +418,7 @@ header2 = (
     "These outcomes extend Bruegel by adding a sectoral dimension. "
     "Bruegel cannot test these with their binary adoption outcome."
 )
-footer2 = (
-    "Exposure measure: static 2014-2024 average share of CBAM-covered exports to EU27+UK. "
+footer2 = historical_exposure_note + (
     "All regressions include country and year FE. SEs clustered at country level. "
     "*** p<0.01  ** p<0.05  * p<0.1"
 )
@@ -548,12 +543,12 @@ if bruegel_res is not None:
     print(f"   Our coefficient rescaled = {our_coef/100:.5f}")
     print(f"   Bruegel published = ~0.016 (per percentage point)")
     print(f"   These are consistent. The remaining difference reflects:")
-    print(f"   (a) EU27+UK vs EU+EFTA importer perimeter")
+    print("   (a) Historical EU27 + EEA-EFTA (+ UK through 2019) and fixed EU + EFTA perimeters")
     print(f"   (b) S&T26 data vintage vs earlier release used by Bruegel")
     print(f"   (c) slight outcome definition differences")
     print(f"")
     print(f"   Most likely sources of difference:")
-    print(f"   (a) EU+EFTA vs EU27+UK importer perimeter in exposure")
+    print("   (a) Differences in the destination perimeter")
     print(f"   (b) Data vintage: our data covers through S&T26 (2026)")
     print(f"   (c) Sample composition: our national-only filter may differ")
     print(f"   (d) Outcome definition: status variable coding differences")

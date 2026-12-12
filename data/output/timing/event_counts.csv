@@ -1,0 +1,61 @@
+sample,endpoint,year,events,economies
+all,activation,2016,1,CHL
+all,activation,2017,1,COL
+all,activation,2018,1,ARG
+all,activation,2019,4,MNE ZAF CAN SGP
+all,activation,2020,0,
+all,activation,2021,3,CHN IDN NGA
+all,activation,2022,2,AND URY
+all,activation,2023,0,
+all,activation,2024,5,TUR IND BRA VNM MYS
+all,activation,2025,3,SRB ISR THA
+without_montenegro,activation,2016,1,CHL
+without_montenegro,activation,2017,1,COL
+without_montenegro,activation,2018,1,ARG
+without_montenegro,activation,2019,3,ZAF CAN SGP
+without_montenegro,activation,2020,0,
+without_montenegro,activation,2021,3,CHN IDN NGA
+without_montenegro,activation,2022,2,AND URY
+without_montenegro,activation,2023,0,
+without_montenegro,activation,2024,5,TUR IND BRA VNM MYS
+without_montenegro,activation,2025,3,SRB ISR THA
+without_candidates,activation,2016,1,CHL
+without_candidates,activation,2017,1,COL
+without_candidates,activation,2018,1,ARG
+without_candidates,activation,2019,3,ZAF CAN SGP
+without_candidates,activation,2020,0,
+without_candidates,activation,2021,3,CHN IDN NGA
+without_candidates,activation,2022,2,AND URY
+without_candidates,activation,2023,0,
+without_candidates,activation,2024,4,IND BRA VNM MYS
+without_candidates,activation,2025,2,ISR THA
+all,implementation,2016,0,
+all,implementation,2017,2,COL CHL
+all,implementation,2018,1,ARG
+all,implementation,2019,3,ZAF CAN SGP
+all,implementation,2020,1,MNE
+all,implementation,2021,2,CHN NGA
+all,implementation,2022,2,AND URY
+all,implementation,2023,1,IDN
+all,implementation,2024,0,
+all,implementation,2025,2,ISR VNM
+without_montenegro,implementation,2016,0,
+without_montenegro,implementation,2017,2,COL CHL
+without_montenegro,implementation,2018,1,ARG
+without_montenegro,implementation,2019,3,ZAF CAN SGP
+without_montenegro,implementation,2020,0,
+without_montenegro,implementation,2021,2,CHN NGA
+without_montenegro,implementation,2022,2,AND URY
+without_montenegro,implementation,2023,1,IDN
+without_montenegro,implementation,2024,0,
+without_montenegro,implementation,2025,2,ISR VNM
+without_candidates,implementation,2016,0,
+without_candidates,implementation,2017,2,COL CHL
+without_candidates,implementation,2018,1,ARG
+without_candidates,implementation,2019,3,ZAF CAN SGP
+without_candidates,implementation,2020,0,
+without_candidates,implementation,2021,2,CHN NGA
+without_candidates,implementation,2022,2,AND URY
+without_candidates,implementation,2023,1,IDN
+without_candidates,implementation,2024,0,
+without_candidates,implementation,2025,2,ISR VNM

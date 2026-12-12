@@ -1,19 +1,15 @@
-RC,Description,N,Coefficient,SE,p-value,Stars,Diff from RC1,Note
-"Table: Robustness Checks — Reference: any_cpi_active, Post-2021, Benchmark Exposure",,,,,,,,
-RC1,Reference specification (Layer A baseline),1304,0.727413,0.882366,0.4099,,0.198500,Anchor — all checks compare to this.
-RC2,Include subnational instruments,1304,0.989975,0.808094,0.2208,,0.461062,"Subnationals included (US, CA, CN weight up)."
-RC3,S&T editions confirmation,1304,0.727413,0.882366,0.4099,,0.198500,Confirmed: S&T editions only. Identical to RC1.
-RC4,Exclude EU candidate countries,1223,-0.437289,0.327048,0.1815,,-0.966202,"Dropped ALB,BIH,GEO,XKX,MDA,MNE,MKD,SRB,TUR,UKR."
-RC5,Exclude Chinese subnational ETSs,1304,0.727413,0.882366,0.4099,,0.198500,China retained if national ETS active; subnationals excluded from collapse.
-RC6a,Static benchmark exposure (EU27+UK),1304,0.727413,0.882366,0.4099,,0.198500,Identical to RC1.
-RC6b,Time-varying annual exposure,1304,0.647091,0.491609,0.1883,,0.118178,Brexit-corrected annual exposure.
-RC7a,High + Upper middle income,288,0.078211,1.600003,0.9611,,-0.450702,
-RC7b,Lower middle + Low income,99,0.878728,0.560413,0.1210,,0.349815,
-RC7c,Triple interaction (exposure×post×high_income),1304,2.215335,0.838362,0.0083,***,1.686422,Tests whether income groups differ.
-RC8,WGI controls individually (4 dimensions),1299,0.700861,0.880924,0.4264,,0.171948,"ge, rq, rl, cc instead of composite."
-RC9,No controls (pure FE only),1764,0.813482,0.816803,0.3194,,0.284569,Larger N than RC1 (no control missingness).
-RC10,"Placebo test (pre-2019, post_2018)",437,-0.107395,0.112464,0.3404,,-0.636308,Placebo — should be insignificant.
-RC11,Non-OECD countries only,1196,0.788586,0.876364,0.3684,,0.259673,Excludes 37 OECD members.
-RC12,Log exposure (outlier robustness),1286,0.008558,0.004457,0.0551,*,-0.520355,Tests sensitivity to high-leverage exposed countries.
-RC13,Leave-one-out (top 5 exposed),1295,0.810116,0.895550,,,0.281203,"Median across excluding ['MNE', 'MOZ', 'BIH', 'ALB', 'UKR']. Full table saved."
-"Diff from RC1 is a plain comparison (not a formal test). Samples overlap, so z-tests assuming independence are invalid.",,,,,,,,
+RC,Description,N,Coefficient,SE,p-value,Stars,Note
+"Table: Legacy Robustness Checks — Reference: any_cpi_active, 2022 onward, Historical Exposure",,,,,,,
+RC1,Reference specification (Layer A baseline),1304,0.528913,0.749103,0.4803,,Post period starts in 2022.
+RC2,Include subnational instruments,1304,0.817771,0.680385,0.2296,,"Subnationals included (US, CA, CN weight up)."
+RC3,S&T editions confirmation,1304,0.528913,0.749103,0.4803,,Confirmed: S&T editions only. Identical to RC1.
+RC4,Exclude EU accession group,1223,-0.465020,0.335208,0.1657,,Removed 81 fitted country-years.
+RC5,Exclude Chinese subnational ETSs,1304,0.528913,0.749103,0.4803,,China retained if national ETS active; subnationals excluded from collapse.
+RC6a,Static historical exposure,1304,0.528913,0.749103,0.4803,,Identical to RC1.
+RC6b,Time-varying annual exposure,1304,0.624299,0.415375,0.1331,,"Uses contemporaneous trade shares, with UK destinations through 2019."
+RC8,WGI controls individually (4 dimensions),1299,0.501231,0.744898,0.5012,,"ge, rq, rl, cc instead of composite."
+RC9,No controls (pure FE only),1764,0.649194,0.686304,0.3443,,Larger N than RC1 (no control missingness).
+RC10,"Placebo test (pre-2019, post_2018)",437,-0.107395,0.112464,0.3404,,Compares 2018 with 2016–2017.
+RC11,Non-OECD countries only,1187,0.571704,0.750424,0.4463,,Excludes economies on the end-2024 OECD membership list (38 members).
+RC12,Log exposure (outlier robustness),1286,0.007593,0.003975,0.0564,*,Excludes 18 fitted observations with zero exposure.
+RC13,Leave-one-out (top 5 exposed),1295,0.603208,0.758245,,,"Median across excluding ['MNE', 'MOZ', 'BIH', 'ALB', 'UKR']. Full table saved."

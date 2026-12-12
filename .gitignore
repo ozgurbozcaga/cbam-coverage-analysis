@@ -1,8 +1,10 @@
-data/baci_hs12_src/
-data/baci_hs22_src/
+/data/baci_hs12_src
+/data/baci_hs22_src
+/data/lookup/
 data/baci_hs12/
 data/baci_hs22/
 data/output/*.parquet
+/data/output/layer_a/results_layer_a.pkl
 .venv/
 __pycache__/
 *.pyc
@@ -10,17 +12,13 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 Thumbs.db
+/dist/
 
 # LaTeX auxiliary files
 paper/*.aux
 paper/*.bbl
 paper/*.blg
-paper/*.log
-paper/*.out
-
-# LaTeX auxiliary files
-paper/*.aux
-paper/*.bbl
-paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
 paper/*.log
 paper/*.out

@@ -5,18 +5,16 @@ Layer E — Robustness Checks
 World Bank research project: EU CBAM spillovers and carbon pricing.
 
 This layer runs all robustness checks across the reference specification
-from Layer A (any_cpi_active, Post-2021, benchmark exposure, with controls).
-Each check reruns the reference spec with one modification and compares
-the result to the reference coefficient.
+from Layer A (any_cpi_active, 2022 onward, historical exposure, with controls).
+Each check varies the reference specification or estimation sample.
 
 RC1  — Reference specification (Layer A baseline)
 RC2  — Include subnational instruments
 RC3  — S&T editions confirmation
-RC4  — Exclude EU candidate countries
+RC4  — Exclude EU accession group
 RC5  — Exclude Chinese subnational ETSs
 RC6a — Static benchmark exposure (= RC1)
-RC6b — Preferred time-varying exposure
-RC7  — Income group subsamples
+RC6b — Time-varying historical exposure
 RC8  — WGI controls individually
 RC9  — No controls (pure FE only)
 RC10 — Placebo test (pre-2019 period)
@@ -32,7 +30,6 @@ import pickle
 import numpy as np
 import pandas as pd
 from linearmodels.panel import PanelOLS
-from scipy.stats import norm
 
 # ---------------------------------------------------------------------------
 # Paths
@@ -70,8 +67,9 @@ EU_CANDIDATE_ISOS = [
     "ALB", "BIH", "GEO", "XKX", "MDA", "MNE", "MKD", "SRB", "TUR", "UKR",
 ]
 
+# Fixed membership at the end of the estimation window (2024).
 OECD_ISOS = [
-    "AUS", "AUT", "BEL", "CAN", "CHL", "COL", "CZE", "DNK", "EST", "FIN",
+    "AUS", "AUT", "BEL", "CAN", "CHL", "COL", "CRI", "CZE", "DNK", "EST", "FIN",
     "FRA", "DEU", "GRC", "HUN", "ISL", "IRL", "ISR", "ITA", "JPN", "KOR",
     "LVA", "LTU", "LUX", "MEX", "NLD", "NZL", "NOR", "POL", "PRT", "SVK",
     "SVN", "ESP", "SWE", "CHE", "TUR", "GBR", "USA",
@@ -153,16 +151,6 @@ def _extract_coef(res, var):
     )
 
 
-def _z_test(coef1, se1, coef2, se2):
-    """Test whether two coefficients differ significantly."""
-    if np.isnan(coef1) or np.isnan(coef2):
-        return np.nan, "N/A"
-    z = (coef1 - coef2) / np.sqrt(se1**2 + se2**2)
-    p = 2 * (1 - norm.cdf(abs(z)))
-    sig = "Y" if p < 0.05 else "N"
-    return p, sig
-
-
 # ============================================================================
 # BUILD REFERENCE PANEL
 # ============================================================================
@@ -228,7 +216,7 @@ def build_reference_panel(national_only=True, exclude_isos=None,
         cy = cy[~cy["iso3"].isin(exclude_isos)].copy()
 
     # Post indicator and interaction
-    cy[POST_VAR] = (cy["year"] >= 2021).astype(int)
+    cy[POST_VAR] = (cy["year"] > 2021).astype(int)
     cy[INTERACTION] = cy["cbam_exposure_avg"] * cy[POST_VAR]
 
     # Merge controls
@@ -236,10 +224,6 @@ def build_reference_panel(national_only=True, exclude_isos=None,
     all_ctrl_cols = list(set(CONTROL_VARS + WGI_INDIVIDUAL_VARS))
     ctrl_merge = ["iso3", "year"] + [c for c in all_ctrl_cols if c in controls.columns]
     cy = cy.merge(controls[ctrl_merge], on=["iso3", "year"], how="left")
-
-    # Also merge income_group from CPI panel (country-level)
-    income = cpi[["iso3", "income_group"]].drop_duplicates("iso3")
-    cy = cy.merge(income, on="iso3", how="left")
 
     # Set panel index
     cy = cy.set_index(["iso3", "year"])
@@ -282,8 +266,6 @@ master_rows = []
 
 def record_result(rc_id, description, coef, se, pv, n, note=""):
     """Record a robustness check result."""
-    diff = coef - ref_coef if not np.isnan(coef) else np.nan
-    z_p, z_sig = _z_test(coef, se, ref_coef, ref_se)
     master_rows.append({
         "RC": rc_id,
         "Description": description,
@@ -292,14 +274,9 @@ def record_result(rc_id, description, coef, se, pv, n, note=""):
         "SE": se,
         "p-value": pv,
         "Stars": _stars(pv) if not np.isnan(pv) else "",
-        "Diff from RC1": diff,
-        "Sig diff (p)": z_p,
-        "Sig diff (Y/N)": z_sig,
         "Note": note,
     })
-    flag = " ***" if not np.isnan(pv) and pv < 0.05 else ""
-    print(f"  {rc_id}: β={coef:.6f}  SE={se:.6f}  p={pv:.4f}  N={n}"
-          f"  Δ={diff:+.6f}{flag}")
+    print(f"  {rc_id}: β={coef:.6f}{_stars(pv)}  SE={se:.6f}  p={pv:.4f}  N={n}")
 
 
 # ============================================================================
@@ -309,14 +286,14 @@ print("\n" + "=" * 72)
 print("RC1 — Reference specification (Layer A baseline)")
 print("=" * 72)
 print("  RC1 is the reference. All other checks compare to this coefficient.")
-print("  Note: EU27+UK vs EU+EFTA perimeter difference from Bruegel is a")
-print("  source of coefficient divergence.")
 
 panel_ref = build_reference_panel()
 res_rc1 = _run_regression(panel_ref, OUTCOME, INTERACTION, CONTROL_VARS)
 c1, s1, p1, n1 = _extract_coef(res_rc1, INTERACTION)
+if n1 != ref_n or not np.allclose((c1, s1, p1), (ref_coef, ref_se, ref_pv), rtol=1e-9, atol=1e-12):
+    raise ValueError("RC1 does not match Layer A's controlled Post-2021 active-instrument benchmark.")
 record_result("RC1", "Reference specification (Layer A baseline)", c1, s1, p1, n1,
-              "Anchor — all checks compare to this.")
+              "Post period starts in 2022.")
 
 # ============================================================================
 # RC2 — Include subnational instruments
@@ -371,32 +348,30 @@ else:
                   "Filtered to S&T editions.")
 
 # ============================================================================
-# RC4 — Exclude EU candidate countries
+# RC4 — Exclude EU accession group
 # ============================================================================
 print("\n" + "=" * 72)
-print("RC4 — Exclude EU candidate countries")
+print("RC4 — Exclude EU accession group")
 print("=" * 72)
-print("  EU accession candidates must align with EU ETS regardless of CBAM.")
-print("  Exclusion removes confounded observations.")
 print(f"  Dropping: {', '.join(EU_CANDIDATE_ISOS)}")
 
 panel_rc4 = build_reference_panel(exclude_isos=EU_CANDIDATE_ISOS)
 res_rc4 = _run_regression(panel_rc4, OUTCOME, INTERACTION, CONTROL_VARS)
 c4, s4, p4, n4 = _extract_coef(res_rc4, INTERACTION)
-record_result("RC4", "Exclude EU candidate countries", c4, s4, p4, n4,
-              "Dropped ALB,BIH,GEO,XKX,MDA,MNE,MKD,SRB,TUR,UKR.")
+record_result("RC4", "Exclude EU accession group", c4, s4, p4, n4,
+              f"Removed {n1 - n4} fitted country-years.")
 
 # Save RC4 detail table
 rc4_detail = pd.DataFrame({
     "ISO3": EU_CANDIDATE_ISOS,
     "Country": ["Albania", "Bosnia and Herzegovina", "Georgia", "Kosovo",
                 "Moldova", "Montenegro", "North Macedonia", "Serbia",
-                "Turkey", "Ukraine"],
-    "Reason": "EU accession candidate — confounded with ETS alignment",
+                "Türkiye", "Ukraine"],
+    "Reason": ["EU potential candidate" if iso == "XKX" else "EU candidate" for iso in EU_CANDIDATE_ISOS],
 })
 rc4_detail_path = os.path.join(LAYER_E, "table_rc4_eu_candidates.csv")
 rc4_results = pd.DataFrame([{
-    "Specification": "RC4 — Exclude EU candidates",
+    "Specification": "RC4 — Exclude EU accession group",
     "Coefficient": c4, "SE": s4, "p-value": p4, "N": n4,
     "Ref Coefficient (RC1)": c1, "Ref SE": s1,
 }])
@@ -421,22 +396,19 @@ record_result("RC5", "Exclude Chinese subnational ETSs", c5, s5, p5, n5,
 # RC6a — Static benchmark exposure (= RC1)
 # ============================================================================
 print("\n" + "=" * 72)
-print("RC6a — Static benchmark exposure (reference, EU27+UK)")
+print("RC6a — Static historical exposure (reference)")
 print("=" * 72)
 print("  RC6a is identical to RC1 — printed for explicit exposure labelling.")
 
-record_result("RC6a", "Static benchmark exposure (EU27+UK)", c1, s1, p1, n1,
+record_result("RC6a", "Static historical exposure", c1, s1, p1, n1,
               "Identical to RC1.")
 
 # ============================================================================
-# RC6b — Preferred time-varying exposure
+# RC6b — Time-varying historical exposure
 # ============================================================================
 print("\n" + "=" * 72)
-print("RC6b — Preferred time-varying exposure")
+print("RC6b — Time-varying historical exposure")
 print("=" * 72)
-print("  Time-varying exposure reflects Brexit correction.")
-print("  Comparison with RC6a isolates the effect of the perimeter")
-print("  and averaging choices.")
 
 # Build panel with annual exposure instead of static
 panel_rc6b = build_reference_panel()
@@ -455,100 +427,13 @@ panel_rc6b = panel_rc6b.set_index(["iso3", "year"])
 res_rc6b = _run_regression(panel_rc6b, OUTCOME, INTERACTION_TV, CONTROL_VARS)
 c6b, s6b, p6b, n6b = _extract_coef(res_rc6b, INTERACTION_TV)
 record_result("RC6b", "Time-varying annual exposure", c6b, s6b, p6b, n6b,
-              "Brexit-corrected annual exposure.")
+              "Uses contemporaneous trade shares, with UK destinations through 2019.")
 
 print("\n  NOTE: RC6c (EU27-only exposure) requires rerunning BACI trade")
 print("  queries with EU27 destination only (excluding UK throughout).")
 print("  Excluded from this run. Flagged for future work.")
 
-# ============================================================================
-# RC7 — Income group subsamples
-# ============================================================================
-print("\n" + "=" * 72)
-print("RC7 — Income group subsamples")
-print("=" * 72)
-
-panel_rc7 = build_reference_panel()
-panel_rc7_reset = panel_rc7.reset_index()
-
-# (a) High + Upper middle income
-high_upper = panel_rc7_reset[
-    panel_rc7_reset["income_group"].isin(["High income", "Upper middle income"])
-].set_index(["iso3", "year"])
-res_rc7a = _run_regression(high_upper, OUTCOME, INTERACTION, CONTROL_VARS)
-c7a, s7a, p7a, n7a = _extract_coef(res_rc7a, INTERACTION)
-print(f"\n  RC7a — High + Upper middle income:")
-record_result("RC7a", "High + Upper middle income", c7a, s7a, p7a, n7a)
-
-# (b) Lower middle + Low income
-low_lower = panel_rc7_reset[
-    panel_rc7_reset["income_group"].isin(["Lower middle income", "Low income"])
-].set_index(["iso3", "year"])
-res_rc7b = _run_regression(low_lower, OUTCOME, INTERACTION, CONTROL_VARS)
-c7b, s7b, p7b, n7b = _extract_coef(res_rc7b, INTERACTION)
-print(f"\n  RC7b — Lower middle + Low income:")
-record_result("RC7b", "Lower middle + Low income", c7b, s7b, p7b, n7b)
-
-# (c) Pooled triple interaction
-panel_rc7_triple = panel_rc7.copy()
-panel_rc7_triple_reset = panel_rc7_triple.reset_index()
-# Create high_income_dummy (1 if High or Upper middle)
-panel_rc7_triple_reset["high_income_dummy"] = panel_rc7_triple_reset["income_group"].isin(
-    ["High income", "Upper middle income"]
-).astype(float)
-# Triple interaction
-panel_rc7_triple_reset["triple_interaction"] = (
-    panel_rc7_triple_reset["cbam_exposure_avg"] *
-    panel_rc7_triple_reset[POST_VAR] *
-    panel_rc7_triple_reset["high_income_dummy"]
-)
-panel_rc7_triple_reset = panel_rc7_triple_reset.set_index(["iso3", "year"])
-
-# Run with both the base interaction and triple interaction
-triple_exog = [INTERACTION, "triple_interaction"] + CONTROL_VARS
-reg_df_triple = panel_rc7_triple_reset[[OUTCOME] + triple_exog].dropna()
-try:
-    mod_triple = PanelOLS(
-        reg_df_triple[OUTCOME],
-        reg_df_triple[triple_exog],
-        entity_effects=True,
-        time_effects=True,
-        drop_absorbed=True,
-    )
-    res_triple = mod_triple.fit(cov_type="clustered", cluster_entity=True)
-    triple_coef = res_triple.params["triple_interaction"]
-    triple_se = res_triple.std_errors["triple_interaction"]
-    triple_pv = res_triple.pvalues["triple_interaction"]
-    triple_n = int(res_triple.nobs)
-    print(f"\n  RC7c — Triple interaction (exposure × post × high_income):")
-    print(f"    β={triple_coef:.6f}  SE={triple_se:.6f}  p={triple_pv:.4f}")
-    if triple_pv < 0.05:
-        print("    Income groups differ SIGNIFICANTLY.")
-    else:
-        print("    Income groups do NOT differ significantly.")
-except Exception as e:
-    print(f"    Triple interaction FAILED: {e}")
-    triple_coef, triple_se, triple_pv, triple_n = np.nan, np.nan, np.nan, 0
-
-record_result("RC7c", "Triple interaction (exposure×post×high_income)",
-              triple_coef, triple_se, triple_pv, triple_n,
-              "Tests whether income groups differ.")
-
-# Save RC7 detail table
-rc7_rows = [
-    {"Subsample": "RC7a — High + Upper middle income",
-     "Coefficient": c7a, "SE": s7a, "p-value": p7a, "N": n7a},
-    {"Subsample": "RC7b — Lower middle + Low income",
-     "Coefficient": c7b, "SE": s7b, "p-value": p7b, "N": n7b},
-    {"Subsample": "RC7c — Triple interaction",
-     "Coefficient": triple_coef, "SE": triple_se, "p-value": triple_pv, "N": triple_n},
-    {"Subsample": "Reference (RC1)",
-     "Coefficient": c1, "SE": s1, "p-value": p1, "N": n1},
-]
-rc7_df = pd.DataFrame(rc7_rows)
-rc7_path = os.path.join(LAYER_E, "table_rc7_income_groups.csv")
-rc7_df.to_csv(rc7_path, index=False)
-print(f"\n  Saved: {rc7_path}")
+# RC7 is retired because income classifications in the CPI panel condition on instrument presence.
 
 # ============================================================================
 # RC8 — WGI controls individually
@@ -605,17 +490,16 @@ panel_rc10 = panel_rc10.set_index(["iso3", "year"])
 res_rc10 = _run_regression(panel_rc10, OUTCOME, PLACEBO_INTERACTION, CONTROL_VARS)
 c10, s10, p10, n10 = _extract_coef(res_rc10, PLACEBO_INTERACTION)
 record_result("RC10", "Placebo test (pre-2019, post_2018)", c10, s10, p10, n10,
-              "Placebo — should be insignificant.")
+              "Compares 2018 with 2016–2017.")
 
 # Save RC10 detail table
 rc10_rows = [
     {"Specification": "RC10 — Placebo (2016-2018, post_2018)",
      "Coefficient": c10, "SE": s10, "p-value": p10, "N": n10,
-     "Interpretation": "Significant → pre-existing trends" if p10 < 0.10
-     else "Not significant → no pre-trends"},
+     "Interpretation": "Single-year comparison of 2018 with 2016–2017."},
     {"Specification": "Reference (RC1)",
      "Coefficient": c1, "SE": s1, "p-value": p1, "N": n1,
-     "Interpretation": "Main result"},
+     "Interpretation": "Legacy benchmark with the post period starting in 2022."},
 ]
 rc10_df = pd.DataFrame(rc10_rows)
 rc10_path = os.path.join(LAYER_E, "table_rc10_placebo.csv")
@@ -637,7 +521,7 @@ panel_rc11 = build_reference_panel(exclude_isos=OECD_ISOS)
 res_rc11 = _run_regression(panel_rc11, OUTCOME, INTERACTION, CONTROL_VARS)
 c11, s11, p11, n11 = _extract_coef(res_rc11, INTERACTION)
 record_result("RC11", "Non-OECD countries only", c11, s11, p11, n11,
-              "Excludes 37 OECD members.")
+              f"Excludes economies on the end-2024 OECD membership list ({len(OECD_ISOS)} members).")
 
 # Save RC11 detail table
 rc11_rows = [
@@ -677,7 +561,7 @@ res_rc12 = _run_regression(panel_rc12, OUTCOME, "log_exposure_x_post",
                             CONTROL_VARS)
 c12, s12, p12, n12 = _extract_coef(res_rc12, "log_exposure_x_post")
 record_result("RC12", "Log exposure (outlier robustness)", c12, s12, p12, n12,
-              "Tests sensitivity to high-leverage exposed countries.")
+              f"Excludes {n1 - n12} fitted observations with zero exposure.")
 
 
 # ============================================================================
@@ -722,31 +606,25 @@ print("=" * 72)
 master_df = pd.DataFrame(master_rows)
 master_df = master_df[[
     "RC", "Description", "N", "Coefficient", "SE", "p-value", "Stars",
-    "Diff from RC1", "Note",
+    "Note",
 ]]
 
 # Format numeric columns
-for col in ["Coefficient", "SE", "Diff from RC1"]:
+for col in ["Coefficient", "SE"]:
     master_df[col] = master_df[col].apply(
         lambda x: f"{x:.6f}" if not np.isnan(x) else "")
 for col in ["p-value"]:
     master_df[col] = master_df[col].apply(
         lambda x: f"{x:.4f}" if not (isinstance(x, float) and np.isnan(x)) else "")
 
-# Add title and footer
-title = ("Table: Robustness Checks — Reference: any_cpi_active, "
-         "Post-2021, Benchmark Exposure")
+# Add title
+title = ("Table: Legacy Robustness Checks — Reference: any_cpi_active, "
+         "2022 onward, Historical Exposure")
 title_row = pd.DataFrame(
     [[title] + [""] * (len(master_df.columns) - 1)],
     columns=master_df.columns,
 )
-footer = ("Diff from RC1 is a plain comparison (not a formal test). "
-          "Samples overlap, so z-tests assuming independence are invalid.")
-footer_row = pd.DataFrame(
-    [[footer] + [""] * (len(master_df.columns) - 1)],
-    columns=master_df.columns,
-)
-master_out = pd.concat([title_row, master_df, footer_row], ignore_index=True)
+master_out = pd.concat([title_row, master_df], ignore_index=True)
 
 master_path = os.path.join(LAYER_E, "table_robustness_master.csv")
 master_out.to_csv(master_path, index=False)
@@ -768,16 +646,8 @@ for _, row in raw_master.iterrows():
     flag = " *** WARNING: N < 50 ***" if n < 50 else ""
     print(f"   {row['RC']:6s}: N = {n}{flag}")
 
-# 2. Placebo test interpretation
-print("\n2. PLACEBO TEST INTERPRETATION")
-if p10 < 0.10:
-    print(f"   WARNING: Placebo test significant (p={p10:.4f}). Pre-existing trends")
-    print("   may partially confound post-CBAM estimates. Interpret main")
-    print("   results with caution and examine pre-trend evidence carefully.")
-else:
-    print(f"   Placebo test not significant (p={p10:.4f}). No evidence of")
-    print("   pre-existing differential trends. Consistent with CBAM")
-    print("   interpretation of main results.")
+# 2. Placebo comparison
+print(f"\n2. EXPOSURE DIFFERENTIAL IN 2018 RELATIVE TO 2016–2017: {c10:.6f} (p={p10:.4f})")
 
 # 3. Coefficient stability summary (RC1 through RC9, excluding RC10 and RC11)
 print("\n3. COEFFICIENT STABILITY SUMMARY (RC1-RC9)")
@@ -815,12 +685,10 @@ print("   Bruegel (2026) Table A2 Col 2: coefficient ~0.016")
 print("   (any_cpi_announced equivalent, Post-2019, country+year FE,")
 print("    no controls, EU+EFTA exposure)")
 print(f"   Our RC1 (any_cpi_active, Post-2021, with controls,")
-print(f"    EU27+UK exposure): {c1:.6f}")
+print(f"    historical exposure): {c1:.6f}")
 print(f"   Our RC9 (any_cpi_active, Post-2021, no controls,")
-print(f"    EU27+UK exposure): {c9:.6f}")
-print("   Conceptual differences: (1) outcome is active not announced,")
-print("   (2) Post-2021 vs Post-2019, (3) EU27+UK vs EU+EFTA perimeter,")
-print("   (4) data vintage S&T26 vs earlier release")
+print(f"    historical exposure): {c9:.6f}")
+print("   The outcome, time cutoff, exposure measure, and data vintage differ.")
 print("-" * 60)
 
 # 5. RC6c future work note
@@ -839,7 +707,7 @@ print(f"Layer E complete. Total time: {time.time() - t0:.1f}s")
 print(f"Output directory: {LAYER_E}")
 print(f"  - table_robustness_master.csv")
 print(f"  - table_rc4_eu_candidates.csv")
-print(f"  - table_rc7_income_groups.csv")
 print(f"  - table_rc10_placebo.csv")
 print(f"  - table_rc11_nonoecd.csv")
+print(f"  - table_rc13_leave_one_out.csv")
 print(f"{'=' * 72}")

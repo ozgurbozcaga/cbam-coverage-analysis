@@ -9,4 +9,4 @@ any_cpi_active,1.1187,1.0433,0.6492,0.5289,0.5537,0.3389
 any_cpi_implemented,1.5675,1.5872,0.9184,0.8925,0.6431,0.5682
 ,(1.3204),(1.3905),(0.9119),(0.9747),(0.6974),(0.7468)
 ,N=1764,N=1304,N=1764,N=1304,N=1764,N=1304
-Exposure measure: static 2014-2024 average share of CBAM-covered exports to EU27+UK. Perimeter note: Bruegel (2026) use EU+EFTA destination. See methodology notes. All regressions include country and year FE. SEs clustered at country level. *** p<0.01  ** p<0.05  * p<0.1,,,,,,
+"Exposure measure: average 2014–2024 share of exports in legacy CBAM products to EU27 and EEA-EFTA destinations, plus the UK through 2019. Perimeter note: Bruegel (2026) use EU+EFTA destination. See methodology notes. All regressions include country and year FE. SEs clustered at country level. *** p<0.01  ** p<0.05  * p<0.1",,,,,,

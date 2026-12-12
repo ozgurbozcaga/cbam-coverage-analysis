@@ -1,0 +1,329 @@
+hs2012,hs2012_description,cn_year,legacy_mask,coverage,strict_include,inclusive_include,sectors,covered_cn8,other_linked_cn8,annex_inclusion_rules,annex_exclusion_rules,hs2017_links
+250700,Kaolin and other kaolinic clays: whether or not calcined,2021,0,excluded,0,0,,,25070020 25070080,,,250700:1:1
+252310,Cement clinkers (whether or not coloured),2021,1,covered,1,1,cement,25231000,,25231000,,252310:1:1
+252321,"Cement: portland, white, whether or not artificially coloured",2021,1,covered,1,1,cement,25232100,,25232100,,252321:1:1
+252329,"Cement: portland, other than white, whether or not artificially coloured",2021,1,covered,1,1,cement,25232900,,25232900,,252329:1:1
+252330,"Cement: aluminous (ciment fondu), whether or not coloured or in the form of clinkers",2021,1,excluded,0,0,,,25233000,,,252330:1:1
+252390,Cement: hydraulic kinds n.e.c. in heading no. 2523,2021,1,covered,1,1,cement,25239000,,25239000,,252390:1:1
+260112,Iron ores and concentrates: agglomerated (excluding roasted iron pyrites),2021,0,excluded,0,0,,,26011200,,,260112:1:1
+271600,Electrical energy,2021,1,covered,1,1,electricity,27160000,,27160000,,271600:1:1
+280410,Hydrogen,2021,1,excluded,0,0,,,28041000,,,280410:1:1
+280800,Nitric acid: sulphonitric acids,2021,0,covered,1,1,fertilisers,28080000,,28080000,,280800:1:1
+281410,Ammonia: anhydrous,2021,0,covered,1,1,fertilisers,28141000,,2814,,281410:1:1
+281420,Ammonia: in aqueous solution,2021,0,covered,1,1,fertilisers,28142000,,2814,,281420:1:1
+283421,Nitrates: of potassium,2021,0,covered,1,1,fertilisers,28342100,,28342100,,283421:1:1
+310100,"Fertilizers, animal or vegetable: whether or not mixed together or chemically treated: fertilizers, produced by the mixing or chemical treatment of animal or vegetable products",2021,1,excluded,0,0,,,31010000,,,310100:1:1
+310210,"Fertilizers, mineral or chemical: nitrogenous, urea, whether or not in aqueous solution",2021,1,covered,1,1,fertilisers,31021010 31021090,,3102,,310210:1:1
+310221,"Fertilizers, mineral or chemical: nitrogenous, ammonium sulphate",2021,1,covered,1,1,fertilisers,31022100,,3102,,310221:1:1
+310229,"Fertilizers, mineral or chemical: nitrogenous, other than ammonium sulphate",2021,1,covered,1,1,fertilisers,31022900,,3102,,310229:1:1
+310230,"Fertilizers, mineral or chemical: nitrogenous, ammonium nitrate, whether or not in aqueous solution",2021,1,covered,1,1,fertilisers,31023010 31023090,,3102,,310230:1:1
+310240,"Fertilizers, mineral or chemical: ammonium nitrate with calcium carbonate or other inorganic non-fertilizing substances, mixtures thereof",2021,1,covered,1,1,fertilisers,31024010 31024090,,3102,,310240:1:1
+310250,"Fertilizers, mineral or chemical: nitrogenous, sodium nitrate",2021,1,covered,1,1,fertilisers,31025000,,3102,,310250:1:1
+310260,"Fertilizers, mineral or chemical: nitrogenous, double salts and mixtures of calcium nitrate and ammonium nitrate",2021,1,covered,1,1,fertilisers,31026000,,3102,,310260:1:1
+310270,,2021,1,invalid_hs2012,0,0,,,,,,
+310280,"Fertilizers, mineral or chemical: nitrogenous, mixtures of urea and ammonium nitrate in aqueous or ammoniacal solution",2021,1,covered,1,1,fertilisers,31028000,,3102,,310280:1:1
+310290,"Fertilizers, mineral or chemical: nitrogenous, other kinds including mixtures not specified in the foregoing subheadings",2021,1,covered,1,1,fertilisers,31029000,,3102,,310290:1:1
+310310,"Fertilizers, mineral or chemical: phosphatic, superphosphates",2021,1,excluded,0,0,,,31031100 31031900,,,310311:n:1;ex 310319:n:1;ex
+310390,"Fertilizers, mineral or chemical: phosphatic, n.e.c. in heading no. 3103",2021,1,excluded,0,0,,,31039000,,,310390:1:1
+310410,,2021,1,invalid_hs2012,0,0,,,,,,
+310420,"Fertilizers, mineral or chemical: potassic, potassium chloride",2021,1,excluded,0,0,,,31042010 31042050 31042090,,,310420:1:1
+310430,"Fertilizers, mineral or chemical: potassic, potassium sulphate",2021,1,excluded,0,0,,,31043000,,,310430:1:1
+310490,"Fertilizers, mineral or chemical: potassic, n.e.c. in heading no. 3104",2021,1,excluded,0,0,,,31049000,,,310490:1:1
+310510,"Fertilizers, mineral or chemical: in tablets or similar forms or in packages of a gross weight not exceeding 10kg",2021,1,covered,1,1,fertilisers,31051000,,3105,,310510:1:1
+310520,"Fertilizers, mineral or chemical: containing the three fertilizing elements nitrogen, phosphorus and potassium",2021,1,covered,1,1,fertilisers,31052010 31052090,,3105,,310520:1:1
+310530,"Fertilizers, mineral or chemical: diammonium hydrogenorthophosphate (diammonium phosphate)",2021,1,covered,1,1,fertilisers,31053000,,3105,,310530:1:1
+310540,"Fertilizers, mineral or chemical: ammonium dihydrogenorthophosphate (monoammonium phosphate) and mixtures thereof with diammonium hydrogenorthophosphate (diammonium phosphate)",2021,1,covered,1,1,fertilisers,31054000,,3105,,310540:1:1
+310551,"Fertilizers, mineral or chemical: containing nitrates and phosphates",2021,1,covered,1,1,fertilisers,31055100,,3105,,310551:1:1
+310559,"Fertilizers, mineral or chemical: containing the two fertilizing elements nitrogen and phosphorus, other than nitrates and phosphates",2021,1,covered,1,1,fertilisers,31055900,,3105,,310559:1:1
+310560,"Fertilizers, mineral or chemical: containing the two fertilizing elements phosphorus and potassium",2021,1,excluded,0,0,,,31056000,,31056000,310560:1:1
+310590,"Fertilizers, mineral or chemical: n.e.c. in heading no. 3105",2021,1,covered,1,1,fertilisers,31059020 31059080,,3105,,310590:1:1
+720110,"Iron: non-alloy pig iron containing by weight 0.5% or less of phosphorus, in pigs, blocks or other primary forms",2021,1,covered,1,1,iron_and_steel,72011011 72011019 72011030 72011090,,72,,720110:1:1
+720120,"Iron: non-alloy pig iron containing by weight more than 0.5% of phosphorus, in pigs, blocks or other primary forms",2021,1,covered,1,1,iron_and_steel,72012000,,72,,720120:1:1
+720150,"Iron: alloy pig iron, spiegeleisen, in pigs, blocks or other primary forms",2021,1,covered,1,1,iron_and_steel,72015010 72015090,,72,,720150:1:1
+720210,,2021,1,invalid_hs2012,0,0,,,,,,
+720211,"Ferro-alloys: ferro-manganese, containing by weight more than 2% of carbon",2021,1,excluded,0,0,,,72021120 72021180,,7202,720211:1:1
+720219,"Ferro-alloys: ferro-manganese, containing by weight 2% or less of carbon",2021,1,excluded,0,0,,,72021900,,7202,720219:1:1
+720220,,2021,1,invalid_hs2012,0,0,,,,,,
+720221,"Ferro-alloys: ferro-silicon, containing by weight more than 55% of silicon",2021,0,excluded,0,0,,,72022100,,7202,720221:1:1
+720229,"Ferro-alloys: ferro-silicon, containing by weight 55% or less of silicon",2021,0,excluded,0,0,,,72022910 72022990,,7202,720229:1:1
+720230,Ferro-alloys: ferro-silico-manganese,2021,1,excluded,0,0,,,72023000,,7202,720230:1:1
+720241,"Ferro-alloys: ferro-chromium, containing by weight more than 4% of carbon",2021,1,excluded,0,0,,,72024110 72024190,,7202,720241:1:1
+720249,"Ferro-alloys: ferro-chromium, containing by weight 4% or less of carbon",2021,1,excluded,0,0,,,72024910 72024950 72024990,,7202,720249:1:1
+720250,Ferro-alloys: ferro-silico-chromium,2021,1,excluded,0,0,,,72025000,,7202,720250:1:1
+720260,Ferro-alloys: ferro-nickel,2021,1,excluded,0,0,,,72026000,,7202,720260:1:1
+720270,Ferro-alloys: ferro-molybdenum,2021,1,excluded,0,0,,,72027000,,7202,720270:1:1
+720280,Ferro-alloys: ferro-tungsten and ferro-silico-tungsten,2021,1,excluded,0,0,,,72028000,,7202,720280:1:1
+720291,Ferro-alloys: ferro-titanium and ferro-silico-titanium,2021,1,excluded,0,0,,,72029100,,7202,720291:1:1
+720292,Ferro-alloys: ferro-vanadium,2021,1,excluded,0,0,,,72029200,,7202,720292:1:1
+720293,Ferro-alloys: ferro-niobium,2021,1,excluded,0,0,,,72029300,,7202,720293:1:1
+720299,Ferro-alloys: n.e.c. in heading no. 7202,2021,1,excluded,0,0,,,72029910 72029930 72029980,,7202,720299:1:1
+720310,"Ferrous products: obtained by direct reduction of iron ore, in lumps, pellets or similar forms",2021,1,covered,1,1,iron_and_steel,72031000,,72,,720310:1:1
+720390,"Ferrous products: spongy ferrous products and iron having a minimum purity by weight of 99.94%, in lumps, pellets or similar forms",2021,1,covered,1,1,iron_and_steel,72039000,,72,,720390:1:1
+720410,Ferrous waste and scrap: of cast iron,2021,1,excluded,0,0,,,72041000,,7204,720410:1:1
+720421,Ferrous waste and scrap: of stainless steel,2021,1,excluded,0,0,,,72042110 72042190,,7204,720421:1:1
+720429,Ferrous waste and scrap: of alloy steel (excluding stainless),2021,1,excluded,0,0,,,72042900,,7204,720429:1:1
+720430,Ferrous waste and scrap: of tinned iron or steel,2021,1,excluded,0,0,,,72043000,,7204,720430:1:1
+720441,"Ferrous waste and scrap: turnings, shavings, chips, milling waste, sawdust, fillings, trimmings and stampings, whether or not in bundles",2021,0,excluded,0,0,,,72044110 72044191 72044199,,7204,720441:1:1
+720449,Ferrous waste and scrap: n.e.c. in heading no. 7204,2021,0,excluded,0,0,,,72044910 72044930 72044990,,7204,720449:1:1
+720450,Ferrous products: remelting scrap ingots,2021,1,excluded,0,0,,,72045000,,7204,720450:1:1
+720510,"Iron or steel, pig iron, spiegeleisen: granules thereof",2021,1,covered,1,1,iron_and_steel,72051000,,72,,720510:1:1
+720521,Alloy steel powders,2021,1,covered,1,1,iron_and_steel,72052100,,72,,720521:1:1
+720529,"Iron or steel, pig iron, spiegeleisen: powders (excluding alloy steel)",2021,1,covered,1,1,iron_and_steel,72052900,,72,,720529:1:1
+720610,Iron or non-alloy steel: ingots (excluding iron of heading no. 7203),2021,1,covered,1,1,iron_and_steel,72061000,,72,,720610:1:1
+720690,Iron or non-alloy steel: primary forms (excluding ingots and iron of heading no. 7203),2021,1,covered,1,1,iron_and_steel,72069000,,72,,720690:1:1
+720711,"Iron or non-alloy steel: semi-finished products of iron or non-alloy steel: containing by weight less than 0.25% of carbon, of rectangular (including square) cross-section, width less than twice thickness",2021,1,covered,1,1,iron_and_steel,72071111 72071114 72071116 72071190,,72,,720711:1:1
+720712,"Iron or non-alloy steel: semi-finished products of iron or non-alloy steel: containing by weight less than 0.25% of carbon, of rectangular (other than square) cross-section",2021,1,covered,1,1,iron_and_steel,72071210 72071290,,72,,720712:1:1
+720719,"Iron or non-alloy steel: semi-finished products of iron or non-alloy steel, containing by weight less than 0.25% of carbon, other than rectangular or square cross-section",2021,1,covered,1,1,iron_and_steel,72071912 72071919 72071980,,72,,720719:1:1
+720720,"Iron or non-alloy steel: semi-finished products of iron or non-alloy steel, containing by weight 0.25% or more of carbon",2021,1,covered,1,1,iron_and_steel,72072011 72072015 72072017 72072019 72072032 72072039 72072052 72072059 72072080,,72,,720720:1:1
+720810,"Iron or non-alloy steel: in coils, flat-rolled, of a width 600mm or more, hot-rolled, with patterns in relief",2021,1,covered,1,1,iron_and_steel,72081000,,72,,720810:1:1
+720825,"Iron or non-alloy steel: in coils, without patterns in relief, flat-rolled, of a width 600mm or more, hot-rolled, pickled, of a thickness of 4.75mm or more",2021,1,covered,1,1,iron_and_steel,72082500,,72,,720825:1:1
+720826,"Iron or non-alloy steel: in coils, without patterns in relief, flat-rolled, of a width 600mm or more, hot-rolled, pickled, of a thickness of 3mm or more but less than 4.75mm",2021,1,covered,1,1,iron_and_steel,72082600,,72,,720826:1:1
+720827,"Iron or non-alloy steel: in coils, without patterns in relief, flat-rolled, of a width 600mm or more, hot-rolled, pickled, of a thickness of less than 3mm",2021,1,covered,1,1,iron_and_steel,72082700,,72,,720827:1:1
+720836,"Iron or non-alloy steel: in coils, without patterns in relief, flat-rolled, of a width 600mm or more, hot-rolled, of a thickness exceeding 10mm",2021,1,covered,1,1,iron_and_steel,72083600,,72,,720836:1:1
+720837,"Iron or non-alloy steel: in coils, without patterns in relief, flat-rolled, of a width 600mm or more, hot-rolled, of a thickness of 4.75mm or more but not exceeding 10mm",2021,1,covered,1,1,iron_and_steel,72083700,,72,,720837:1:1
+720838,"Iron or non-alloy steel: in coils, without patterns in relief, flat-rolled, of a width 600mm or more, hot-rolled, of a thickness of 3mm or more but less than 4.75mm",2021,1,covered,1,1,iron_and_steel,72083800,,72,,720838:1:1
+720839,"Iron or non-alloy steel: in coils, without patterns in relief, flat-rolled, of a width 600mm or more, hot-rolled, of a thickness of less than 3mm",2021,1,covered,1,1,iron_and_steel,72083900,,72,,720839:1:1
+720840,"Iron or non-alloy steel: (not in coils), flat-rolled, of a width 600mm or more, hot-rolled, with patterns in relief",2021,1,covered,1,1,iron_and_steel,72084000,,72,,720840:1:1
+720851,"Iron or non-alloy steel: (not in coils), flat-rolled, of a width 600mm or more, hot-rolled, without patterns in relief, of a thickness exceeding 10mm",2021,1,covered,1,1,iron_and_steel,72085120 72085191 72085198,,72,,720851:1:1
+720852,"Iron or non-alloy steel: (not in coils), flat-rolled, of a width 600mm or more, hot-rolled, without patterns in relief, of a thickness of 4.75mm or more but not exceeding 10mm",2021,1,covered,1,1,iron_and_steel,72085210 72085291 72085299,,72,,720852:1:1
+720853,"Iron or non-alloy steel: (not in coils), flat-rolled, of a width 600mm or more, hot-rolled, without patterns in relief, of a thickness of 3mm or more but less than 4.75mm",2021,1,covered,1,1,iron_and_steel,72085310 72085390,,72,,720853:1:1
+720854,"Iron or non-alloy steel: (not in coils), flat-rolled, of a width 600mm or more, hot-rolled, without patterns in relief, of a thickness of less than 3mm",2021,1,covered,1,1,iron_and_steel,72085400,,72,,720854:1:1
+720890,"Iron or non-alloy steel: flat-rolled, hot-rolled, of a width 600mm or more, n.e.c. in heading no. 7208",2021,1,covered,1,1,iron_and_steel,72089020 72089080,,72,,720890:1:1
+720915,"Iron or non-alloy steel: in coils, flat-rolled, width 600mm or more, cold-rolled, of a thickness of 3mm or more",2021,1,covered,1,1,iron_and_steel,72091500,,72,,720915:1:1
+720916,"Iron or non-alloy steel: in coils, flat-rolled, width 600mm or more, cold-rolled, of a thickness exceeding 1mm but less than 3mm",2021,1,covered,1,1,iron_and_steel,72091610 72091690,,72,,720916:1:1
+720917,"Iron or non-alloy steel: in coils, flat-rolled, width 600mm or more, cold-rolled, of a thickness of 0.5mm or more but not exceeding 1mm",2021,1,covered,1,1,iron_and_steel,72091710 72091790,,72,,720917:1:1
+720918,"Iron or non-alloy steel: in coils, flat-rolled, width 600mm or more, cold-rolled, of a thickness of less than 0.5mm",2021,1,covered,1,1,iron_and_steel,72091810 72091891 72091899,,72,,720918:1:1
+720925,"Iron or non-alloy steel: (not in coils), flat-rolled, width 600mm or more, cold-rolled, of a thickness of 3mm or more",2021,1,covered,1,1,iron_and_steel,72092500,,72,,720925:1:1
+720926,"Iron or non-alloy steel: (not in coils), flat-rolled, width 600mm or more, cold-rolled, of a thickness exceeding 1mm but less than 3mm",2021,1,covered,1,1,iron_and_steel,72092610 72092690,,72,,720926:1:1
+720927,"Iron or non-alloy steel: (not in coils), flat-rolled, width 600mm or more, cold-rolled, of a thickness of 0.5mm or more but not exceeding 1mm",2021,1,covered,1,1,iron_and_steel,72092710 72092790,,72,,720927:1:1
+720928,"Iron or non-alloy steel: (not in coils), flat-rolled, width 600mm or more, cold-rolled, of a thickness of less than 0.5mm",2021,1,covered,1,1,iron_and_steel,72092810 72092890,,72,,720928:1:1
+720990,"Iron or non-alloy steel: flat-rolled, width 600mm or more, cold-rolled, n.e.c. in heading no. 7209",2021,1,covered,1,1,iron_and_steel,72099020 72099080,,72,,720990:1:1
+721011,"Iron or non-alloy steel: flat-rolled, width 600mm or more, plated or coated with tin, thickness of 0.5mm or more",2021,1,covered,1,1,iron_and_steel,72101100,,72,,721011:1:1
+721012,"Iron or non-alloy steel: flat-rolled, width 600mm or more, plated or coated with tin, thickness of less than 0.5mm",2021,1,covered,1,1,iron_and_steel,72101220 72101280,,72,,721012:1:1
+721020,"Iron or non-alloy steel: flat-rolled, width 600mm or more, plated or coated with lead, including terne-plate",2021,1,covered,1,1,iron_and_steel,72102000,,72,,721020:1:1
+721030,"Iron or non-alloy steel: flat-rolled, width 600mm or more, electrolytically plated or coated with zinc",2021,1,covered,1,1,iron_and_steel,72103000,,72,,721030:1:1
+721041,"Iron or non-alloy steel: flat-rolled, width 600mm or more, corrugated, plated or coated with zinc (not electrolytically)",2021,1,covered,1,1,iron_and_steel,72104100,,72,,721041:1:1
+721049,"Iron or non-alloy steel: flat-rolled, width 600mm or more, (not corrugated), plated or coated with zinc (not electrolytically)",2021,1,covered,1,1,iron_and_steel,72104900,,72,,721049:1:1
+721050,"Iron or non-alloy steel: flat-rolled, width 600mm or more, plated or coated with chromium oxides or with chromium and chromium oxides",2021,1,covered,1,1,iron_and_steel,72105000,,72,,721050:1:1
+721061,"Iron or non-alloy steel: flat-rolled, width 600mm or more, plated or coated with aluminium zinc-alloys",2021,1,covered,1,1,iron_and_steel,72106100,,72,,721061:1:1
+721069,"Iron or non-alloy steel: flat-rolled, width 600mm or more, plated or coated with aluminium, other than plated or coated with aluminium zinc-alloys",2021,1,covered,1,1,iron_and_steel,72106900,,72,,721069:1:1
+721070,"Iron or non-alloy steel: flat-rolled, width 600mm or more, painted, varnished or coated with plastics",2021,1,covered,1,1,iron_and_steel,72107010 72107080,,72,,721070:1:1
+721090,"Iron or non-alloy steel: flat-rolled, width 600mm or more, plated or coated with materials n.e.c. in heading no. 7210",2021,1,covered,1,1,iron_and_steel,72109030 72109040 72109080,,72,,721090:1:1
+721113,"Iron or non-alloy steel: flat-rolled, hot-rolled, rolled on four faces or in a closed box pass, of a width more than 150mm but less than 600mm, 4mm thick or more, not in coils, without patterns in relief",2021,1,covered,1,1,iron_and_steel,72111300,,72,,721113:1:1
+721114,"Iron or non-alloy steel: flat-rolled, hot-rolled, of a width less than 600mm, 4.75mm thick or more, excluding those of item no. 7211.13",2021,1,covered,1,1,iron_and_steel,72111400,,72,,721114:1:1
+721119,"Iron or non-alloy steel: flat-rolled, hot-rolled, of a width less than 600mm, less than 4.75mm thick, excluding those of item no. 7211.13",2021,1,covered,1,1,iron_and_steel,72111900,,72,,721119:1:1
+721123,"Iron or non-alloy steel: flat-rolled, cold-rolled, of a width less than 600mm, containing by weight less than 0.25% of carbon",2021,1,covered,1,1,iron_and_steel,72112320 72112330 72112380,,72,,721123:1:1
+721129,"Iron or non-alloy steel: flat-rolled, cold-rolled, of a width less than 600mm, containing by weight 0.25% or more of carbon",2021,1,covered,1,1,iron_and_steel,72112900,,72,,721129:1:1
+721190,"Iron or non-alloy steel: flat-rolled, n.e.c. in heading no. 7211, width less than 600mm",2021,1,covered,1,1,iron_and_steel,72119020 72119080,,72,,721190:1:1
+721210,"Iron or non-alloy steel: flat-rolled, width less than 600mm, plated or coated with tin",2021,1,covered,1,1,iron_and_steel,72121010 72121090,,72,,721210:1:1
+721220,"Iron or non-alloy steel: flat-rolled, of a width less than 600mm, electrolytically plated or coated with zinc",2021,1,covered,1,1,iron_and_steel,72122000,,72,,721220:1:1
+721230,"Iron or non-alloy steel: flat-rolled, width less than 600mm, plated or coated with zinc (not electrolytically)",2021,1,covered,1,1,iron_and_steel,72123000,,72,,721230:1:1
+721240,"Iron or non-alloy steel: flat-rolled, width less than 600mm, painted, varnished or coated with plastics",2021,1,covered,1,1,iron_and_steel,72124020 72124080,,72,,721240:1:1
+721250,"Iron or non-alloy steel: flat-rolled, width less than 600mm, plated or coated, (excluding tin, zinc or plastic)",2021,1,covered,1,1,iron_and_steel,72125020 72125030 72125040 72125061 72125069 72125090,,72,,721250:1:1
+721260,"Iron or non-alloy steel: flat-rolled, width less than 600mm, clad",2021,1,covered,1,1,iron_and_steel,72126000,,72,,721260:1:1
+721310,"Iron or non-alloy steel: bars and rods, hot-rolled, in irregularly wound coils, containing indentations, ribs, grooves or other deformations produced during the rolling process",2021,1,covered,1,1,iron_and_steel,72131000,,72,,721310:1:1
+721320,"Iron or non-alloy steel: bars and rods, hot-rolled, in irregularly wound coils, of free-cutting steel",2021,1,covered,1,1,iron_and_steel,72132000,,72,,721320:1:1
+721391,"Iron or non-alloy steel: bars and rods, hot-rolled, in irregularly wound coils, n.e.c. in heading no. 7213, of circular cross-section measuring less than 14mm in diameter",2021,1,covered,1,1,iron_and_steel,72139110 72139120 72139141 72139149 72139170 72139190,,72,,721391:1:1
+721399,"Iron or non-alloy steel: bars and rods, hot-rolled, in irregularly wound coils, n.e.c. in heading no. 7213, of circular cross-section measuring 14mm or more in diameter",2021,1,covered,1,1,iron_and_steel,72139910 72139990,,72,,721399:1:1
+721410,"Iron or non-alloy steel: bars and rods, forged, hot-rolled, hot-drawn or hot-extruded, but including those twisted after rolling",2021,1,covered,1,1,iron_and_steel,72141000,,72,,721410:1:1
+721420,"Iron or non-alloy steel: bars and rods, hot-rolled, hot-drawn or hot-extruded, containing indentations, ribs, grooves or other deformations produced during the rolling process or twisted after rolling",2021,1,covered,1,1,iron_and_steel,72142000,,72,,721420:1:1
+721430,"Iron or non-alloy steel: bars and rods, hot-rolled, hot-drawn or hot-extruded, including those twisted after rolling, of free-cutting steel",2021,1,covered,1,1,iron_and_steel,72143000,,72,,721430:1:1
+721491,"Iron or non-alloy steel: bars and rods, hot-rolled, hot-drawn or hot-extruded, n.e.c. in heading no. 7214, of rectangular (other than square) cross-section",2021,1,covered,1,1,iron_and_steel,72149110 72149190,,72,,721491:1:1
+721499,"Iron or non-alloy steel: bars and rods, hot-rolled, hot-drawn or hot-extruded, n.e.c. in heading no. 7214, other than of rectangular cross-section",2021,1,covered,1,1,iron_and_steel,72149910 72149931 72149939 72149950 72149971 72149979 72149995,,72,,721499:1:1
+721510,"Iron or non-alloy steel: bars and rods, of free-cutting steel, cold-formed or cold-finished, n.e.c. in chapter 72",2021,1,covered,1,1,iron_and_steel,72151000,,72,,721510:1:1
+721550,"Iron or non-alloy steel: bars and rods, n.e.c. in chapter 72, cold-formed or cold-finished, (not free-cutting)",2021,1,covered,1,1,iron_and_steel,72155011 72155019 72155080,,72,,721550:1:1
+721590,"Iron or non-alloy steel: bars and rods, n.e.c. in chapter 72, n.e.c. in heading no. 7215",2021,1,covered,1,1,iron_and_steel,72159000,,72,,721590:1:1
+721610,"Iron or non-alloy steel: U, I or H sections, hot-rolled, hot-drawn or extruded, of a height of less than 80mm",2021,1,covered,1,1,iron_and_steel,72161000,,72,,721610:1:1
+721621,"Iron or non-alloy steel: L sections, hot-rolled, hot-drawn or extruded, of a height of less than 80mm",2021,1,covered,1,1,iron_and_steel,72162100,,72,,721621:1:1
+721622,"Iron or non-alloy steel: T sections, hot-rolled, hot-drawn or extruded, of a height less than 80mm",2021,1,covered,1,1,iron_and_steel,72162200,,72,,721622:1:1
+721631,"Iron or non-alloy steel: U sections, hot-rolled, hot-drawn or extruded, of a height of 80mm or more",2021,1,covered,1,1,iron_and_steel,72163110 72163190,,72,,721631:1:1
+721632,"Iron or non-alloy steel: I sections, hot-rolled, hot-drawn or extruded, of a height of 80mm or more",2021,1,covered,1,1,iron_and_steel,72163211 72163219 72163291 72163299,,72,,721632:1:1
+721633,"Iron or non-alloy steel: H sections, hot-rolled, hot-drawn or extruded, of a height of 80mm or more",2021,1,covered,1,1,iron_and_steel,72163310 72163390,,72,,721633:1:1
+721640,"Iron or non-alloy steel: L or T sections, hot-rolled, hot-drawn or extruded, of a height of 80mm or more",2021,1,covered,1,1,iron_and_steel,72164010 72164090,,72,,721640:1:1
+721650,"Iron or non-alloy steel: angles, shapes and sections, n.e.c. in heading no. 7216, hot-rolled, hot-drawn or extruded",2021,1,covered,1,1,iron_and_steel,72165010 72165091 72165099,,72,,721650:1:1
+721661,"Iron or non-alloy steel: angles, shapes and sections, cold-formed or cold-finished, obtained from flat-rolled products",2021,1,covered,1,1,iron_and_steel,72166110 72166190,,72,,721661:1:1
+721669,"Iron or non-alloy steel: angles, shapes and sections, cold-formed or cold-finished, (not obtained from flat-rolled products)",2021,1,covered,1,1,iron_and_steel,72166900,,72,,721669:1:1
+721691,"Iron or non-alloy steel: angles, shapes and sections, n.e.c. in heading no. 7216, cold-formed or cold-finished, from flat-rolled products",2021,1,covered,1,1,iron_and_steel,72169110 72169180,,72,,721691:1:1
+721699,"Iron or non-alloy steel: angles, shapes and sections, n.e.c. in heading no. 7216",2021,1,covered,1,1,iron_and_steel,72169900,,72,,721699:1:1
+721710,"Iron or non-alloy steel: wire, (not plated or coated), whether or not polished",2021,1,covered,1,1,iron_and_steel,72171010 72171031 72171039 72171050 72171090,,72,,721710:1:1
+721720,"Iron or non-alloy steel: wire, plated or coated with zinc",2021,1,covered,1,1,iron_and_steel,72172010 72172030 72172050 72172090,,72,,721720:1:1
+721730,"Iron or non-alloy steel: wire, plated or coated with base metals (other than zinc)",2021,1,covered,1,1,iron_and_steel,72173041 72173049 72173050 72173090,,72,,721730:1:1
+721790,"Iron or non-alloy steel: wire, n.e.c. in heading no. 7217",2021,1,covered,1,1,iron_and_steel,72179020 72179050 72179090,,72,,721790:1:1
+721810,"Steel, stainless: ingots and other primary forms",2021,1,covered,1,1,iron_and_steel,72181000,,72,,721810:1:1
+721891,"Steel, stainless: semi-finished products, of rectangular (other than square) cross-section",2021,1,covered,1,1,iron_and_steel,72189110 72189180,,72,,721891:1:1
+721899,"Steel, stainless: semi-finished products, other than of rectangular cross-section",2021,1,covered,1,1,iron_and_steel,72189911 72189919 72189920 72189980,,72,,721899:1:1
+721911,"Steel, stainless: flat-rolled, width 600mm or more, hot-rolled, in coils, of a thickness exceeding 10mm",2021,1,covered,1,1,iron_and_steel,72191100,,72,,721911:1:1
+721912,"Steel, stainless: flat-rolled, width 600mm or more, hot-rolled, in coils, of a thickness of 4.75mm or more but not exceeding 10mm",2021,1,covered,1,1,iron_and_steel,72191210 72191290,,72,,721912:1:1
+721913,"Steel, stainless: flat-rolled, width 600mm or more, hot-rolled, in coils, of a thickness of 3mm or more but less than 4.75mm",2021,1,covered,1,1,iron_and_steel,72191310 72191390,,72,,721913:1:1
+721914,"Steel, stainless: flat-rolled, width 600mm or more, hot-rolled, in coils, of a thickness of less than 3mm",2021,1,covered,1,1,iron_and_steel,72191410 72191490,,72,,721914:1:1
+721921,"Steel, stainless: flat-rolled, width 600mm or more, hot-rolled, (not in coils), of a thickness exceeding 10mm",2021,1,covered,1,1,iron_and_steel,72192110 72192190,,72,,721921:1:1
+721922,"Steel, stainless: flat-rolled, width 600mm or more, hot-rolled, (not in coils), of a thickness of 4.75mm or more but not exceeding 10mm",2021,1,covered,1,1,iron_and_steel,72192210 72192290,,72,,721922:1:1
+721923,"Steel, stainless: flat-rolled, width 600mm or more, hot-rolled, (not in coils), of a thickness of 3mm or more but less than 4.75mm",2021,1,covered,1,1,iron_and_steel,72192300,,72,,721923:1:1
+721924,"Steel, stainless: flat-rolled, width 600mm or more, hot-rolled, (not in coils), of a thickness of less than 3mm",2021,1,covered,1,1,iron_and_steel,72192400,,72,,721924:1:1
+721931,"Steel, stainless: flat-rolled, width 600mm or more, cold-rolled or cold-reduced, of a thickness of 4.75mm or more",2021,1,covered,1,1,iron_and_steel,72193100,,72,,721931:1:1
+721932,"Steel, stainless: flat-rolled, width 600mm or more, cold-rolled, of a thickness of 3mm or more but less than 4.75mm",2021,1,covered,1,1,iron_and_steel,72193210 72193290,,72,,721932:1:1
+721933,"Steel, stainless: flat-rolled, width 600mm or more, cold-rolled, of a thickness exceeding 1mm but less than 3mm",2021,1,covered,1,1,iron_and_steel,72193310 72193390,,72,,721933:1:1
+721934,"Steel, stainless: flat-rolled, width 600mm or more, cold-rolled, of a thickness of 0.5mm or more but not exceeding 1mm",2021,1,covered,1,1,iron_and_steel,72193410 72193490,,72,,721934:1:1
+721935,"Steel, stainless: flat-rolled, width 600mm or more, cold-rolled, of a thickness of less than 0.5mm",2021,1,covered,1,1,iron_and_steel,72193510 72193590,,72,,721935:1:1
+721990,"Steel, stainless: flat-rolled, width 600mm or more, n.e.c. in heading no. 7219",2021,1,covered,1,1,iron_and_steel,72199020 72199080,,72,,721990:1:1
+722011,"Steel, stainless: flat-rolled, width less than 600mm, hot-rolled, of a thickness of 4.75mm or more",2021,1,covered,1,1,iron_and_steel,72201100,,72,,722011:1:1
+722012,"Steel, stainless: flat-rolled, width less than 600mm, hot-rolled, of a thickness of less than 4.75mm",2021,1,covered,1,1,iron_and_steel,72201200,,72,,722012:1:1
+722020,"Steel, stainless: flat-rolled, width less than 600mm, cold-rolled",2021,1,covered,1,1,iron_and_steel,72202021 72202029 72202041 72202049 72202081 72202089,,72,,722020:1:1
+722090,"Steel, stainless: flat-rolled, width less than 600mm, n.e.c. in heading no 7220",2021,1,covered,1,1,iron_and_steel,72209020 72209080,,72,,722090:1:1
+722100,"Steel, stainless: bars and rods, hot-rolled, in irregularly wound coils",2021,1,covered,1,1,iron_and_steel,72210010 72210090,,72,,722100:1:1
+722211,"Steel, stainless: bars and rods, hot-rolled, hot-drawn or extruded, of circular cross-section",2021,1,covered,1,1,iron_and_steel,72221111 72221119 72221181 72221189,,72,,722211:1:1
+722219,"Steel, stainless: bars and rods, hot-rolled, hot-drawn or extruded, other than of circular cross-section",2021,1,covered,1,1,iron_and_steel,72221910 72221990,,72,,722219:1:1
+722220,"Steel, stainless: bars and rods, cold-formed or cold-finished",2021,1,covered,1,1,iron_and_steel,72222011 72222019 72222021 72222029 72222031 72222039 72222081 72222089,,72,,722220:1:1
+722230,"Steel, stainless: bars and rods, n.e.c. in heading no. 7222",2021,1,covered,1,1,iron_and_steel,72223051 72223091 72223097,,72,,722230:1:1
+722240,"Steel, stainless: angles, shapes and sections",2021,1,covered,1,1,iron_and_steel,72224010 72224050 72224090,,72,,722240:1:1
+722300,"Steel, stainless: wire",2021,1,covered,1,1,iron_and_steel,72230011 72230019 72230091 72230099,,72,,722300:1:1
+722410,"Steel, alloy: ingots and other primary forms",2021,1,covered,1,1,iron_and_steel,72241010 72241090,,72,,722410:1:1
+722490,"Steel, alloy: semi-finished products",2021,1,covered,1,1,iron_and_steel,72249002 72249003 72249005 72249007 72249014 72249018 72249031 72249038 72249090,,72,,722490:1:1
+722511,"Steel, alloy: flat-rolled, width 600mm or more, of silicon-electrical steel, grain-oriented",2021,1,covered,1,1,iron_and_steel,72251100,,72,,722511:1:1
+722519,"Steel, alloy: flat-rolled, width 600mm or more, of silicon-electrical steel, (other than grain-oriented)",2021,1,covered,1,1,iron_and_steel,72251910 72251990,,72,,722519:1:1
+722520,,2021,1,invalid_hs2012,0,0,,,,,,
+722530,"Steel, alloy: flat-rolled, width 600mm or more, hot-rolled, in coils",2021,1,covered,1,1,iron_and_steel,72253010 72253030 72253090,,72,,722530:1:1
+722540,"Steel, alloy: flat-rolled, width 600mm or more, hot-rolled, not in coils",2021,1,covered,1,1,iron_and_steel,72254012 72254015 72254040 72254060 72254090,,72,,722540:1:1
+722550,"Steel, alloy: flat-rolled, width 600mm or more, cold-rolled",2021,1,covered,1,1,iron_and_steel,72255020 72255080,,72,,722550:1:1
+722591,"Steel, alloy: flat-rolled, width 600mm or more, n.e.c. in heading no. 7225, electrolytically plated or coated with zinc",2021,1,covered,1,1,iron_and_steel,72259100,,72,,722591:1:1
+722592,"Steel, alloy: flat-rolled, width 600mm or more, n.e.c. in heading no. 7225, plated or coated with zinc (other than electrolytically)",2021,1,covered,1,1,iron_and_steel,72259200,,72,,722592:1:1
+722599,"Steel, alloy: flat-rolled, width 600mm or more, n.e.c. in heading no. 7225, (other than plated or coated with zinc)",2021,1,covered,1,1,iron_and_steel,72259900,,72,,722599:1:1
+722611,"Steel, alloy: flat-rolled, width less than 600mm, of silicon-electrical steel, grain-oriented",2021,1,covered,1,1,iron_and_steel,72261100,,72,,722611:1:1
+722619,"Steel, alloy: flat-rolled, width less than 600mm, of silicon-electrical steel, other than grain-oriented",2021,1,covered,1,1,iron_and_steel,72261910 72261980,,72,,722619:1:1
+722620,"Steel, alloy: flat-rolled, width less than 600mm, of high speed steel",2021,1,covered,1,1,iron_and_steel,72262000,,72,,722620:1:1
+722691,"Steel, alloy: flat-rolled, width less than 600mm, (excluding silicon-electrical or high speed steel), hot-rolled",2021,1,covered,1,1,iron_and_steel,72269120 72269191 72269199,,72,,722691:1:1
+722692,"Steel, alloy: flat-rolled, width less than 600mm, (excluding silicon-electrical or high speed steel), cold-rolled",2021,1,covered,1,1,iron_and_steel,72269200,,72,,722692:1:1
+722693,,2021,1,invalid_hs2012,0,0,,,,,,
+722694,,2021,1,invalid_hs2012,0,0,,,,,,
+722699,"Steel, alloy: flat-rolled, width less than 600mm, n.e.c. in item no. 7226.9",2021,1,covered,1,1,iron_and_steel,72269910 72269930 72269970,,72,,722699:1:1
+722710,"Steel, alloy: bars and rods, hot-rolled, in irregularly wound coils, of high speed steel",2021,1,covered,1,1,iron_and_steel,72271000,,72,,722710:1:1
+722720,"Steel, alloy: bars and rods, hot-rolled, in irregularly wound coils, of silico-manganese steel",2021,1,covered,1,1,iron_and_steel,72272000,,72,,722720:1:1
+722790,"Steel, alloy: bars and rods, hot-rolled, in irregularly wound coils, n.e.c. in heading no. 7227",2021,1,covered,1,1,iron_and_steel,72279010 72279050 72279095,,72,,722790:1:1
+722810,"Steel, alloy: bars and rods, of high speed steel",2021,1,covered,1,1,iron_and_steel,72281020 72281050 72281090,,72,,722810:1:1
+722820,"Steel, alloy: bars and rods, of silico-manganese steel",2021,1,covered,1,1,iron_and_steel,72282010 72282091 72282099,,72,,722820:1:1
+722830,"Steel, alloy: bars and rods, hot-rolled, hot-drawn or extruded",2021,1,covered,1,1,iron_and_steel,72283020 72283041 72283049 72283061 72283069 72283070 72283089,,72,,722830:1:1
+722840,"Steel, alloy: bars and rods, forged",2021,1,covered,1,1,iron_and_steel,72284010 72284090,,72,,722840:1:1
+722850,"Steel, alloy: bars and rods, cold-formed or cold-finished",2021,1,covered,1,1,iron_and_steel,72285020 72285040 72285061 72285069 72285080,,72,,722850:1:1
+722860,"Steel, alloy: bars and rods n.e.c. in heading no. 7228",2021,1,covered,1,1,iron_and_steel,72286020 72286080,,72,,722860:1:1
+722870,"Steel, alloy: angles, shapes and sections",2021,1,covered,1,1,iron_and_steel,72287010 72287090,,72,,722870:1:1
+722880,"Steel, alloy or non-alloy: hollow drill bars and rods",2021,1,covered,1,1,iron_and_steel,72288000,,72,,722880:1:1
+722920,"Steel, alloy: wire, of silico-manganese steel",2021,1,covered,1,1,iron_and_steel,72292000,,72,,722920:1:1
+722990,"Steel, alloy: wire, of materials other than silico-manganese steel",2021,1,covered,1,1,iron_and_steel,72299020 72299050 72299090,,72,,722990:1:1
+730110,"Iron or steel: sheet piling, whether or not drilled, punched or made from assembled elements",2021,1,covered,1,1,iron_and_steel,73011000,,7301,,730110:1:1
+730120,"Iron or steel: angles, shapes and sections, welded",2021,1,covered,1,1,iron_and_steel,73012000,,7301,,730120:1:1
+730210,"Iron or steel, railway or tramway track construction material: rails",2021,1,covered,1,1,iron_and_steel,73021010 73021022 73021028 73021040 73021050 73021090,,7302,,730210:1:1
+730230,"Iron or steel, railway or tramway track construction material: switch blades, crossing frogs, point rods and other crossing pieces",2021,0,covered,1,1,iron_and_steel,73023000,,7302,,730230:1:1
+730240,"Iron or steel, railway or tramway track construction material: fish-plates and sole plates",2021,1,covered,1,1,iron_and_steel,73024000,,7302,,730240:1:1
+730290,"Iron or steel, railway or tramway track construction material: n.e.c. in heading no. 7302",2021,1,covered,1,1,iron_and_steel,73029000,,7302,,730290:1:1
+730300,"Cast iron: tubes, pipes and hollow profiles",2021,1,covered,1,1,iron_and_steel,73030010 73030090,,730300,,730300:1:1
+730410,,2021,1,invalid_hs2012,0,0,,,,,,
+730411,"Iron or steel (excluding cast iron): seamless, line pipe of a kind used for oil or gas pipelines, of stainless steel",2021,0,covered,1,1,iron_and_steel,73041100,,7304,,730411:1:1
+730419,"Iron or steel (excluding cast iron or stainless steel): seamless, line pipe of a kind used for oil or gas pipelines",2021,0,covered,1,1,iron_and_steel,73041910 73041930 73041990,,7304,,730419:1:1
+730420,,2021,1,invalid_hs2012,0,0,,,,,,
+730422,"Steel, stainless: seamless, drill pipe, of a kind used in drilling for oil or gas",2021,0,covered,1,1,iron_and_steel,73042200,,7304,,730422:1:1
+730423,"Iron or steel (excluding cast iron or stainless steel): seamless, drill pipe, of a kind used in drilling for oil or gas",2021,0,covered,1,1,iron_and_steel,73042300,,7304,,730423:1:1
+730424,"Steel, stainless: seamless, casing and tubing, of a kind used in drilling for oil or gas",2021,0,covered,1,1,iron_and_steel,73042400,,7304,,730424:1:1
+730429,"Iron or steel (excluding cast iron or stainless steel): seamless, casing and tubing, of a kind used in drilling for oil or gas",2021,0,covered,1,1,iron_and_steel,73042910 73042930 73042990,,7304,,730429:1:1
+730431,"Iron or non-alloy steel (excluding cast iron): seamless, cold-drawn or cold-rolled, tubes, pipes and hollow profiles of circular cross-section",2021,1,covered,1,1,iron_and_steel,73043120 73043180,,7304,,730431:1:1
+730439,"Iron or non-alloy steel (excluding cast iron): seamless, (excluding cold-drawn or cold-rolled), tubes, pipes and hollow profiles of circular cross-section",2021,1,covered,1,1,iron_and_steel,73043910 73043952 73043958 73043992 73043993 73043998,,7304,,730439:1:1
+730441,"Steel, stainless: cold-drawn or cold-rolled (cold-reduced), tubes and pipes of circular cross-section",2021,1,covered,1,1,iron_and_steel,73044100,,7304,,730441:1:1
+730449,"Steel, stainless: (excluding cold-drawn or cold-rolled), tubes pipes and hollow profiles of circular cross-section",2021,1,covered,1,1,iron_and_steel,73044910 73044993 73044995 73044999,,7304,,730449:1:1
+730451,"Steel, alloy (not stainless steel): seamless, cold-drawn or cold-rolled (cold-reduced), tubes, pipes and hollow profiles of circular cross-section",2021,1,covered,1,1,iron_and_steel,73045112 73045118 73045181 73045189,,7304,,730451:1:1
+730459,"Steel, alloy (not stainless steel): (excluding cold-drawn or cold-rolled), tubes, pipes and hollow profiles of circular cross-section",2021,1,covered,1,1,iron_and_steel,73045910 73045932 73045938 73045992 73045993 73045999,,7304,,730459:1:1
+730490,"Iron or steel (excluding cast iron): seamless, tubes, pipes and hollow profiles, seamless, n.e.c. in heading no. 7304",2021,1,covered,1,1,iron_and_steel,73049000,,7304,,730490:1:1
+730511,"Iron or steel (excluding cast iron): line pipe of a kind used for oil or gas pipelines (not seamless), longitudinally submerged arc welded, having circular cross-sections, external diameter exceeds 406.4mm",2021,1,covered,1,1,iron_and_steel,73051100,,7305,,730511:1:1
+730512,"Iron or steel (excluding cast iron): line pipe of a kind used for oil or gas pipelines (not seamless), longitudinally welded (not submerged arc welded), having circular cross-sections, external diameter exceeds 406.4mm",2021,1,covered,1,1,iron_and_steel,73051200,,7305,,730512:1:1
+730519,"Iron or steel (excluding cast iron): line pipe of a kind used for oil or gas pipelines (not seamless), (not longitudinally welded), having circular cross-sections, external diameter exceeds 406.4mm",2021,1,covered,1,1,iron_and_steel,73051900,,7305,,730519:1:1
+730520,"Iron or steel (excluding cast iron): casing of a kind used in drilling for oil or gas (not seamless), having circular cross-sections, external diameter exceeds 406.4mm",2021,1,covered,1,1,iron_and_steel,73052000,,7305,,730520:1:1
+730531,"Iron or steel (excluding cast iron): tubes and pipes (other than line pipe or casing of a kind used for oil or gas pipelines), longitudinally welded, having circular cross-sections, external diameter exceeds 406.4mm, (not seamless)",2021,1,covered,1,1,iron_and_steel,73053100,,7305,,730531:1:1
+730539,"Iron or steel (excluding cast iron): tubes and pipes (other than line pipe or casing of a kind used for oil or gas pipelines), welded (not longitudinally welded), having circular cross-sections, external diameter exceeds 406.4mm, (not seamless)",2021,1,covered,1,1,iron_and_steel,73053900,,7305,,730539:1:1
+730590,"Iron or steel (excluding cast iron): tubes and pipes n.e.c. in heading no. 7305, having circular cross-sections, external diameter exceeds 406.4mm, (not seamless)",2021,1,covered,1,1,iron_and_steel,73059000,,7305,,730590:1:1
+730610,,2021,1,invalid_hs2012,0,0,,,,,,
+730611,"Steel: stainless: line pipe of a kind used for oil or gas pipelines n.e.c. in chapter 73, welded, (not seamless)",2021,0,covered,1,1,iron_and_steel,73061110 73061190,,7306,,730611:1:1
+730619,"Iron or steel (excluding cast iron): line pipe of a kind used for oil or gas pipelines (other than of stainless steel or seamless), n.e.c. in chapter 73",2021,0,covered,1,1,iron_and_steel,73061910 73061990,,7306,,730619:1:1
+730621,"Steel, stainless: casing and tubing of a kind used in drilling for oil and gas, n.e.c. in chapter 73, welded, (not seamless)",2021,1,covered,1,1,iron_and_steel,73062100,,7306,,730621:1:1
+730629,"Iron or steel (excluding cast iron): casing and tubing of a kind used in drilling for oil and gas (other than stainless steel or seamless), n.e.c. in chapter 73",2021,1,covered,1,1,iron_and_steel,73062900,,7306,,730629:1:1
+730630,"Iron or non-alloy steel (excluding cast iron): tubes and pipes (not seamless), welded, of circular cross-section, n.e.c. in chapter 73",2021,1,covered,1,1,iron_and_steel,73063011 73063019 73063041 73063049 73063072 73063077 73063080,,7306,,730630:1:1
+730640,"Steel, stainless: tubes, pipes and hollow profiles, welded, of circular cross-section, n.e.c. in chapter 73",2021,1,covered,1,1,iron_and_steel,73064020 73064080,,7306,,730640:1:1
+730650,"Steel, alloy: tubes, pipes and hollow profiles (other than stainless steel or seamless), welded, of circular cross-section, n.e.c. in chapter 73",2021,1,covered,1,1,iron_and_steel,73065020 73065080,,7306,,730650:1:1
+730661,"Iron or steel (excluding cast iron): tubes, pipes and hollow profiles (not seamless), welded, of square or rectangular cross-section, n.e.c. in chapter 73",2021,1,covered,1,1,iron_and_steel,73066110 73066192 73066199,,7306,,730661:1:1
+730669,"Iron or steel (excluding cast iron): tubes, pipes and hollow profiles (not seamless), n.e.c. in chapter 73, welded, of non-circular cross-section (not square or rectangular cross-section)",2021,1,covered,1,1,iron_and_steel,73066910 73066990,,7306,,730669:1:1
+730690,"Iron or steel (excluding cast iron): tubes, pipes and hollow profiles (not seamless), n.e.c. in chapter 73",2021,1,covered,1,1,iron_and_steel,73069000,,7306,,730690:1:1
+730711,"Cast iron: cast fittings, of non-malleable cast iron",2021,0,covered,1,1,iron_and_steel,73071110 73071190,,7307,,730711:1:1
+730719,"Iron or steel: cast fittings, other than of non-malleable cast iron",2021,0,covered,1,1,iron_and_steel,73071910 73071990,,7307,,730719:1:1
+730721,"Steel, stainless: tube or pipe fittings, flanges, of stainless steel",2021,0,covered,1,1,iron_and_steel,73072100,,7307,,730721:1:1
+730722,"Steel, stainless: tube or pipe fittings, threaded elbows, bends and sleeves",2021,0,covered,1,1,iron_and_steel,73072210 73072290,,7307,,730722:1:1
+730723,"Steel, stainless: tube or pipe fittings, butt welding fittings",2021,0,covered,1,1,iron_and_steel,73072310 73072390,,7307,,730723:1:1
+730729,"Steel, stainless: tube or pipe fittings, n.e.c. in item no. 7307.2",2021,0,covered,1,1,iron_and_steel,73072910 73072980,,7307,,730729:1:1
+730791,"Iron or steel: tube or pipe fittings, flanges, other than stainless steel",2021,0,covered,1,1,iron_and_steel,73079100,,7307,,730791:1:1
+730792,"Iron or steel: tube or pipe fittings, threaded elbows, bends and sleeves, other than stainless steel",2021,0,covered,1,1,iron_and_steel,73079210 73079290,,7307,,730792:1:1
+730793,"Iron or steel: tube or pipe fittings, butt welding fittings, other than stainless steel",2021,0,covered,1,1,iron_and_steel,73079311 73079319 73079391 73079399,,7307,,730793:1:1
+730799,"Iron or steel: tube or pipe fittings, n.e.c. in item no. 7307.9, other than stainless steel",2021,0,covered,1,1,iron_and_steel,73079910 73079980,,7307,,730799:1:1
+730810,"Iron or steel: structures and parts thereof, bridges and bridge-sections",2021,0,covered,1,1,iron_and_steel,73081000,,7308,,730810:1:1
+730820,"Iron or steel: structures and parts thereof, towers and lattice masts",2021,0,covered,1,1,iron_and_steel,73082000,,7308,,730820:1:1
+730830,"Iron or steel: structures and parts thereof, doors, windows and their frames and thresholds for doors",2021,0,covered,1,1,iron_and_steel,73083000,,7308,,730830:1:1
+730840,"Iron or steel: structures and parts thereof, props and similar equipment for scaffolding, shuttering or pit-propping",2021,0,covered,1,1,iron_and_steel,73084000,,7308,,730840:1:1
+730890,"Iron or steel: structures and parts thereof, n.e.c. in heading 7308",2021,0,covered,1,1,iron_and_steel,73089051 73089059 73089098,,7308,,730890:1:1
+730900,"Reservoirs, tanks, vats and similar containers: for any material (excluding compressed or liquefied gas), of iron or steel, capacity exceeding 300l, whether or not lined or heat insulated",2021,0,covered,1,1,iron_and_steel,73090010 73090030 73090051 73090059 73090090,,7309,,730900:1:1
+731010,"Tanks, casks, drums, cans, boxes and similar containers, for any material (excluding compressed or liquefied gas), 50l or more capacity but not exceeding 300l",2021,0,covered,1,1,iron_and_steel,73101000,,7310,,731010:1:1
+731021,"Cans: which are to be closed by soldering or crimping, for any material (excluding compressed or liquefied gas), less than 50l capacity, of iron or steel",2021,0,covered,1,1,iron_and_steel,73102111 73102119 73102191 73102199,,7310,,731021:1:1
+731029,"Tanks, casks, drums, boxes and similar containers for any material (excluding compressed or liquefied gas) less than 50l capacity, n.e.c. in item no. 7310.2, of iron or steel",2021,0,covered,1,1,iron_and_steel,73102910 73102990,,7310,,731029:1:1
+731100,"Containers for compressed or liquefied gas, of iron or steel",2021,0,covered,1,1,iron_and_steel,73110011 73110013 73110019 73110030 73110091 73110099,,7311,,731100:1:1
+731811,Iron or steel: threaded coach screws,2021,0,excluded,0,0,,,73181100,,,731811:1:1
+731812,Iron or steel: threaded wood screws other than coach screws,2021,0,excluded,0,0,,,73181210 73181290,,,731812:1:1
+731813,Iron or steel: threaded screw hooks and screw rings,2021,0,excluded,0,0,,,73181300,,,731813:1:1
+731814,Iron or steel: threaded self-tapping screws,2021,0,excluded,0,0,,,73181410 73181491 73181499,,,731814:1:1
+731815,"Iron or steel: threaded screws and bolts n.e.c. in item no. 7318.1, whether or not with their nuts or washers",2021,0,excluded,0,0,,,73181520 73181535 73181542 73181548 73181552 73181558 73181562 73181568 73181575 73181582 73181588 73181595,,,731815:1:1
+731816,Iron or steel: threaded nuts,2021,0,excluded,0,0,,,73181631 73181639 73181640 73181660 73181692 73181699,,,731816:1:1
+731819,"Iron or steel: threaded screws, bolts and nuts n.e.c. in item no. 7318.1",2021,0,excluded,0,0,,,73181900,,,731819:1:1
+731821,Iron or steel: non-threaded spring washers and other lock washers,2021,0,excluded,0,0,,,73182100,,,731821:1:1
+731822,"Iron or steel: non-threaded washers, excluding spring and lock",2021,0,excluded,0,0,,,73182200,,,731822:1:1
+731823,Iron or steel: non-threaded rivets,2021,0,excluded,0,0,,,73182300,,,731823:1:1
+731824,Iron or steel: non-threaded cotters and cotter-pins,2021,0,excluded,0,0,,,73182400,,,731824:1:1
+731829,"Iron or steel: non-threaded articles, n.e.c. in item no. 7318.2",2021,0,excluded,0,0,,,73182900,,,731829:1:1
+732611,"Iron or steel: grinding balls and similar articles for mills, forged or stamped, but not further worked",2021,0,excluded,0,0,,,73261100,,,732611:1:1
+732619,"Iron or steel: articles n.e.c. in item no. 7326.11, forged or stamped, but not further worked",2021,0,excluded,0,0,,,73261910 73261990,,,732619:1:1
+732620,Iron or steel: wire articles,2021,0,excluded,0,0,,,73262000,,,732620:1:1
+732690,Iron or steel: articles n.e.c.in heading 7326,2021,0,excluded,0,0,,,73269030 73269040 73269050 73269060 73269092 73269094 73269096 73269098 96200010 96200091 96200099,,,732690:n:1;ex 962000:n:n;ex
+760110,"Aluminium: unwrought, (not alloyed)",2021,1,covered,1,1,aluminium,76011000,,7601,,760110:1:1
+760120,"Aluminium: unwrought, alloys",2021,1,covered,1,1,aluminium,76012020 76012080,,7601,,760120:1:1
+760200,Aluminium: waste and scrap,2021,1,excluded,0,0,,,76020011 76020019 76020090,,,760200:1:1
+760310,Aluminium: powders of non-lamellar structure,2021,1,covered,1,1,aluminium,76031000,,7603,,760310:1:1
+760320,"Aluminium: powders of lamellar structure, flakes",2021,0,covered,1,1,aluminium,76032000,,7603,,760320:1:1
+760390,,2021,1,invalid_hs2012,0,0,,,,,,
+760410,"Aluminium: (not alloyed), bars, rods and profiles",2021,1,covered,1,1,aluminium,76041010 76041090,,7604,,760410:1:1
+760421,"Aluminium: alloys, hollow profiles",2021,1,covered,1,1,aluminium,76042100,,7604,,760421:1:1
+760429,"Aluminium: alloys, bars, rods and profiles, other than hollow",2021,1,covered,1,1,aluminium,76042910 76042990,,7604,,760429:1:1
+760491,,2021,1,invalid_hs2012,0,0,,,,,,
+760499,,2021,1,invalid_hs2012,0,0,,,,,,
+760511,"Aluminium: (not alloyed), wire, maximum cross-sectional dimension exceeds 7mm",2021,1,covered,1,1,aluminium,76051100,,7605,,760511:1:1
+760519,"Aluminium: (not alloyed), wire, maximum cross-sectional dimension is 7mm or less",2021,1,covered,1,1,aluminium,76051900,,7605,,760519:1:1
+760521,"Aluminium: alloys, wire, maximum cross-sectional dimension exceeding 7mm",2021,1,covered,1,1,aluminium,76052100,,7605,,760521:1:1
+760529,"Aluminium: alloys, wire, maximum cross-sectional dimension is 7mm or less",2021,1,covered,1,1,aluminium,76052900,,7605,,760529:1:1
+760611,"Aluminium: plates, sheets and strip, thickness exceeding 0.2mm, (not alloyed), rectangular (including square)",2021,1,covered,1,1,aluminium,76061110 76061191 76061193 76061199,,7606,,760611:1:1
+760612,"Aluminium: plates, sheets and strip, thickness exceeding 0.2mm, alloys, rectangular (including square)",2021,1,covered,1,1,aluminium,76061211 76061219 76061220 76061292 76061293 76061299,,7606,,760612:1:1
+760691,"Aluminium: plates, sheets and strip, thickness exceeding 0.2mm, not alloyed, (not rectangular or square)",2021,1,covered,1,1,aluminium,76069100,,7606,,760691:1:1
+760692,"Aluminium: plates, sheets and strip, thickness exceeding 0.2mm, alloys, (not rectangular or square)",2021,1,covered,1,1,aluminium,76069200,,7606,,760692:1:1
+760711,"Aluminium: foil, (not backed), rolled (but not further worked), of a thickness not exceeding 0.2mm",2021,1,covered,1,1,aluminium,76071111 76071119 76071190,,7607,,760711:1:1
+760719,"Aluminium: foil, (not backed), of a thickness not exceeding 0.2mm, not rolled",2021,1,covered,1,1,aluminium,76071910 76071990,,7607,,760719:1:1
+760720,"Aluminium: foil, backed with paper, paperboard, plastics or similar backing materials, of a thickness (excluding any backing) not exceeding 0.2mm",2021,1,covered,1,1,aluminium,76072010 76072090,,7607,,760720:1:1
+760810,"Aluminium: tubes and pipes, not alloyed",2021,1,covered,1,1,aluminium,76081000,,7608,,760810:1:1
+760820,"Aluminium: tubes and pipes, alloys",2021,1,covered,1,1,aluminium,76082020 76082081 76082089,,7608,,760820:1:1
+760900,"Aluminium: tube or pipe fittings (e.g. couplings, elbows, sleeves)",2021,1,covered,1,1,aluminium,76090000,,76090000,,760900:1:1
+761010,"Aluminium: structures (excluding prefabricated buildings of heading no. 9406) and parts of structures, doors, windows and their frames and thresholds for doors",2021,1,excluded,0,0,,,76101000,,,761010:1:1
+761090,"Aluminium: structures (excluding prefabricated buildings of heading no. 9406) and parts of structures, n.e.c. in heading no. 7610, plates, rods, profiles, tubes and the like",2021,1,excluded,0,0,,,76109010 76109090,,,761090:1:1
+761100,"Aluminium: reservoirs, tanks, vats and similar containers, for material (not compressed or liquefied gas), of a capacity over 300l, whether or not lined, not fitted with mechanical/thermal equipment",2021,1,excluded,0,0,,,76110000,,,761100:1:1
+761210,"Aluminium: collapsible tubular containers, for any material, (not compressed or liquefied gas), 300l capacity or less, whether or not lined, not fitted with mechanical/thermal equipment",2021,0,excluded,0,0,,,76121000,,,761210:1:1
+761290,"Aluminium: casks, drums, cans, boxes and the like for any material (not compressed or liquefied gas), 300l capacity or less, whether or not lined or heat-insulated, no mechanical or thermal equipment",2021,1,excluded,0,0,,,76129020 76129030 76129080,,,761290:1:1
+761300,Aluminium: containers for compressed or liquefied gas,2021,1,excluded,0,0,,,76130000,,,761300:1:1
+761410,"Aluminium: stranded wire, cables, plaited bands and the like, (not electrically insulated), with steel core",2021,1,excluded,0,0,,,76141000,,,761410:1:1
+761490,"Aluminium: stranded wire, cables, plaited bands and the like, (not electrically insulated), other than steel core",2021,1,excluded,0,0,,,76149000,,,761490:1:1
+761510,"Aluminium: table, kitchen or other household articles and parts thereof: pot scourers and scouring or polishing pads, gloves and the like",2021,1,excluded,0,0,,,76151010 76151030 76151080,,,761510:1:1
+761520,Aluminium: sanitary ware and parts thereof,2021,1,excluded,0,0,,,76152000,,,761520:1:1
+761610,"Aluminium: nails, tacks, staples (other than those of heading no. 8305), screws, bolts, nuts, screw hooks, rivets, cotters, cotter-pins, washers and similar articles",2021,1,excluded,0,0,,,76161000,,,761610:1:1
+761620,,2021,1,invalid_hs2012,0,0,,,,,,
+761630,,2021,1,invalid_hs2012,0,0,,,,,,
+761641,,2021,1,invalid_hs2012,0,0,,,,,,
+761649,,2021,1,invalid_hs2012,0,0,,,,,,
+761691,"Aluminium: cloth, grill, netting and fencing, of aluminium wire",2021,1,excluded,0,0,,,76169100,,,761691:1:1
+761699,Aluminium: articles n.e.c. in heading 7616,2021,1,excluded,0,0,,,76169910 76169990 96200010 96200091 96200099,,,761699:n:1;ex 962000:n:n;ex

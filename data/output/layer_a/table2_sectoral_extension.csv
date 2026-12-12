@@ -6,4 +6,4 @@ any_industry_cpi_observed,1.8286,1.8065,1.2963,1.2315,1.4052*,1.3315
 any_industry_cpi_active,1.8286,1.8065,1.2963,1.2315,1.4052*,1.3315
 ,(1.2372),(1.3142),(0.8078),(0.8679),(0.7777),(0.8095)
 ,N=1764,N=1304,N=1764,N=1304,N=1764,N=1304
-Exposure measure: static 2014-2024 average share of CBAM-covered exports to EU27+UK. All regressions include country and year FE. SEs clustered at country level. *** p<0.01  ** p<0.05  * p<0.1,,,,,,
+"Exposure measure: average 2014–2024 share of exports in legacy CBAM products to EU27 and EEA-EFTA destinations, plus the UK through 2019. All regressions include country and year FE. SEs clustered at country level. *** p<0.01  ** p<0.05  * p<0.1",,,,,,

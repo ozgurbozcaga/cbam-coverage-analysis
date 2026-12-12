@@ -46,7 +46,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from project_inputs import source_path
+from cpi_registry import load_registry_timing
 
 warnings.filterwarnings("ignore", category=FutureWarning)
 
@@ -62,7 +62,6 @@ CPI_PATH = os.path.join(DATA_OUT, "cpi_panel.csv")
 EXPOSURE_AVG_PATH = os.path.join(DATA_OUT, "cbam_exposure_avg.csv")
 EXPOSURE_ANNUAL_PATH = os.path.join(DATA_OUT, "cbam_exposure_annual.csv")
 CONTROLS_PATH = os.path.join(DATA_OUT, "controls_panel.csv")
-CPI_LIST_PATH = source_path("lookup/cpi_list.xlsx", "cpi_list.xlsx")
 
 SECTORS = [
     "Power", "Industry", "Road_transport", "Aviation", "Shipping",
@@ -122,7 +121,7 @@ print(f"  Annual exposure rows:    {len(exposure_annual):,}")
 controls = pd.read_csv(CONTROLS_PATH)
 print(f"  Controls panel rows:     {len(controls):,}")
 
-master_list = pd.read_excel(CPI_LIST_PATH)
+master_list = load_registry_timing()
 print(f"  Master list CPIs:        {len(master_list):,}")
 
 print(f"  Step 1 done in {time.time() - t0:.1f}s\n")
@@ -138,12 +137,8 @@ print("=" * 72)
 ml = master_list.rename(columns={
     "Unique identifier": "cpi_id",
     "Type": "instrument_type_ml",
-    "Scope": "scope_ml",
     "Start date": "start_date",
     "Under development start": "under_dev_start",
-    "Country/region": "country_ml",
-    "Jurisdiction covered": "jurisdiction_ml",
-    "Status": "status_ml",
 })
 
 # Entry year: Under development start if available, else Start date
