@@ -3,7 +3,7 @@
 **World Bank Group Research Project**
 Examining whether EU CBAM accelerated global carbon pricing adoption and industry sector coverage.
 
-**Repository:** https://github.com/ozgurbozcaga/cbam-coverage-analysis (private)
+**Repository:** https://github.com/ozgurbozcaga/cbam-coverage-analysis
 **Last updated:** March 2026
 
 ---
@@ -51,7 +51,9 @@ cbam-coverage-analysis/
 
 ## Data Assets
 
-### Source Files (managed via OneDrive symlinks, not committed to git)
+### Source Files
+
+The upstream files are stored separately from Git. Set `CBAM_SOURCE_DIR` to the directory containing the original filenames listed in [Setup](#setup).
 
 **cpi_list.xlsx** — Master registry of 162 CPIs: unique identifier, CPI name, instrument type (ETS/carbon tax/undefined), jurisdiction, country/region, scope (national/subnational/regional), start/end dates, policy pipeline dates, current status.
 
@@ -59,11 +61,11 @@ cbam-coverage-analysis/
 
 **sectoral_coverage_sectors.xlsx** — Sectoral coverage panel for 96 CPIs across 16 State & Trends report editions (CPW16 through S&T26), 2016–2026. Nine sector tokens: Power, Industry, Road transport, Aviation, Shipping, Buildings, Waste, Agriculture, Forestry.
 
-**BACI HS12 (CEPII, 2012–2024)** — Bilateral trade flows at HS6 product level. Used to construct CBAM trade exposure variable. ~100MB per year, 11 files, accessed via OneDrive symlink.
+**BACI HS12 (CEPII, V202601)** — The builds use 11 bilateral trade CSVs for 2014–2024, approximately 4 GB in total.
 
 ### Constructed Output Files (committed to git)
 
-**cbam_exposure_annual.csv** — Country-level CBAM trade exposure, 196 non-EU/non-EFTA exporting countries, 2014–2024. Time-varying importer perimeter: EU27 only 2014–2019, EU27+UK from 2020. Key values: Montenegro 22.18%, Ukraine 7.55%, Turkey 3.08%.
+**cbam_exposure_annual.csv** — Country-level CBAM trade exposure for 2014–2024. The build uses EU27 and EEA-EFTA importers, and includes the UK through 2019. The Bruegel replication builds its own exposure series with a fixed importer perimeter.
 
 **cbam_exposure_avg.csv** — Static 2014–2024 average exposure per country. For comparability with Bruegel (2026).
 
@@ -195,27 +197,37 @@ All 18 validation checks pass on cpi_panel.csv:
 ---
 
 ## Setup
+
+Run the pipeline in Ubuntu on WSL 2 with Python 3.12 and a LaTeX installation that includes `latexmk`, `pdflatex`, and BibTeX. Keep the checkout and virtual environment on the Linux filesystem. For repeated exposure rebuilds, a local copy of the BACI files on the Linux filesystem avoids reading them through `/mnt/c` on every run.
+
 ```bash
-# Clone repository
 git clone https://github.com/ozgurbozcaga/cbam-coverage-analysis.git
 cd cbam-coverage-analysis
-
-# Create virtual environment (Python 3.12)
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 
-# Symlink data files (adjust paths to your OneDrive location)
-ln -s "/mnt/c/Users/ozgur/OneDrive/Documents/WBG/CBAM_coverage/BACI_HS12" data/baci_hs12_src
-ln -s "/mnt/c/Users/ozgur/OneDrive/Documents/WBG/CBAM_coverage/cpi_list.xlsx" data/lookup/cpi_list.xlsx
-# ... (see setup instructions for full list)
-
-# Build CBAM exposure variable (~90 seconds)
-python3 src/build_cbam_exposure.py
-
-# Build CPI analytical panel (~1 second)
-python3 src/build_cpi_panel.py
+export CBAM_SOURCE_DIR=/path/to/CBAM_coverage
+bash run_pipeline.sh
 ```
+
+The source directory must contain the following files.
+
+- `BACI_HS12/BACI_HS12_Y{year}_V202601.csv` for every year from 2014 to 2024
+- `country_codes_V202601.csv`
+- `cpi_list.xlsx`
+- `cpi_price_USD.xlsx`
+- `sectoral_coverage_sectors.xlsx`
+- `P_Data_Extract_From_World_Development_Indicators.xlsx`
+- `wgidataset_with_sourcedata-2025.xlsx`
+
+The pipeline builds the exposure and CPI panels, fits layers A–E, runs the Bruegel replication, and regenerates `paper/cbam_spillovers.pdf`. When the data builds are already up to date, rerun the analyses from the existing panel and exposure CSVs. Layers B and C still read `cpi_list.xlsx`.
+
+```bash
+bash run_pipeline.sh --analysis-only
+```
+
+Both modes write results to `data/output/` and `paper/` in the current checkout. Use a separate checkout to compare reruns against a saved baseline.
 
 ---
 
@@ -227,11 +239,9 @@ The closest paper is Bahí, Fuchs & Reverdy (Bruegel, WP 05/2026), which uses an
 
 ## Environment
 
-- Python 3.12, DuckDB 1.5.1, pandas, linearmodels
-- R with `did`, `survival` packages
-- WSL2 Ubuntu on ThinkPad T14
-- VS Code with Claude Code extension
-- Data managed via OneDrive symlinks to WSL2 filesystem
+- Python 3.12 and the pinned packages in `requirements.txt`
+- Ubuntu on WSL 2 with LaTeX
+- Source data configured through `CBAM_SOURCE_DIR`
 
 ---
 

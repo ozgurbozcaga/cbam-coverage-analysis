@@ -29,6 +29,8 @@ import warnings
 import numpy as np
 import pandas as pd
 
+from project_inputs import source_path
+
 warnings.filterwarnings("ignore", category=UserWarning)
 
 # ===========================================================================
@@ -407,7 +409,7 @@ def load_cpi_list() -> pd.DataFrame:
       ud_start_raw, ud_end_raw, status_static
     """
     df = pd.read_excel(
-        "data/lookup/cpi_list.xlsx",
+        source_path("lookup/cpi_list.xlsx", "cpi_list.xlsx"),
         engine="openpyxl",
         sheet_name="Sheet1",
     )
@@ -447,7 +449,7 @@ def load_price_panel() -> pd.DataFrame:
       cpi_id, year, price_usd, income_group, region, currency
     """
     df = pd.read_excel(
-        "data/lookup/cpi_price_usd.xlsx",
+        source_path("lookup/cpi_price_usd.xlsx", "cpi_price_USD.xlsx"),
         engine="openpyxl",
         sheet_name="Sheet1",
     )
@@ -484,7 +486,7 @@ def load_sector_panel() -> pd.DataFrame:
       covers_power, covers_industry, ..., n_sectors_covered
     """
     raw = pd.read_excel(
-        "data/lookup/sectoral_coverage.xlsx",
+        source_path("lookup/sectoral_coverage.xlsx", "sectoral_coverage_sectors.xlsx"),
         engine="openpyxl",
         sheet_name="Sheet1",
         header=None,
@@ -567,7 +569,8 @@ def _get_country_codes() -> pd.DataFrame:
     global _country_codes
     if _country_codes is None:
         _country_codes = pd.read_csv(
-            "data/lookup/country_codes.csv", encoding="utf-8-sig"
+            source_path("lookup/country_codes.csv", "country_codes_V202601.csv"),
+            encoding="utf-8-sig",
         )
     return _country_codes
 

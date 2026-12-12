@@ -46,32 +46,28 @@ Date:   2026-03-27
 import os
 import sys
 import time
-import warnings
-from pathlib import Path
 
 import duckdb
 import numpy as np
 import pandas as pd
+
+from project_inputs import BACI_FIRST_YEAR, BACI_LAST_YEAR, PROJECT_ROOT, baci_files, source_path
 
 # ==============================================================================
 # CONFIGURATION
 # ==============================================================================
 
 # --- Paths ---
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR     = PROJECT_ROOT / "data"
-BACI_SRC_DIR = DATA_DIR / "baci_hs12_src"
-LOOKUP_FILE  = DATA_DIR / "lookup" / "country_codes.csv"
+LOOKUP_FILE  = source_path("lookup/country_codes.csv", "country_codes_V202601.csv")
 OUTPUT_DIR   = DATA_DIR / "output"
-
-BACI_FILENAME_PATTERN = "BACI_HS12_Y{year}_V202601.csv"
 
 OUTPUT_ANNUAL = OUTPUT_DIR / "cbam_exposure_annual.csv"
 OUTPUT_AVG    = OUTPUT_DIR / "cbam_exposure_avg.csv"
 
 # --- Year range ---
-YEAR_START = 2014
-YEAR_END   = 2024
+YEAR_START = BACI_FIRST_YEAR
+YEAR_END   = BACI_LAST_YEAR
 
 # --- Destination importer perimeter (time-varying) ---
 # The EU CBAM creates a unified carbon border across EU27 + EEA-EFTA states
@@ -224,26 +220,6 @@ def get_cbam_zone_numeric_codes(
     return cbam_zone_codes, cbam_zone_gbr_codes
 
 
-def _build_file_list(verbose: bool = True) -> list[str]:
-    """
-    Build the list of expected BACI CSV file paths for YEAR_START..YEAR_END.
-    Asserts each file exists; prints a warning for any missing year.
-    Returns the list of existing file paths as strings.
-    """
-    files = []
-    for year in range(YEAR_START, YEAR_END + 1):
-        path = BACI_SRC_DIR / BACI_FILENAME_PATTERN.format(year=year)
-        if path.exists():
-            files.append(str(path))
-        else:
-            warnings.warn(f"  WARNING: expected BACI file not found: {path}")
-            if verbose:
-                print(f"  WARNING: expected BACI file not found: {path}")
-
-    assert len(files) > 0, "No BACI source files found. Check BACI_SRC_DIR and file naming."
-    return files
-
-
 def query_baci_cbam_exports(
     con: duckdb.DuckDBPyConnection,
     file_list: list[str],
@@ -287,14 +263,12 @@ def query_baci_cbam_exports(
         [[c] for c in CBAM_HS6_CODES],
     )
 
-    file_str = ", ".join(f"'{f}'" for f in file_list)
-
-    sql = f"""
+    sql = """
         SELECT
             baci.t,
             baci.i,
             SUM(baci.v) AS cbam_exports_eu
-        FROM read_csv_auto([{file_str}], union_by_name=true) AS baci
+        FROM read_csv_auto(?, union_by_name=true) AS baci
         INNER JOIN _cbam_importer_codes AS imp
             ON baci.t = imp.year
             AND TRY_CAST(baci.j AS INTEGER) = imp.code
@@ -302,7 +276,7 @@ def query_baci_cbam_exports(
             TRY_CAST(baci.k AS INTEGER) IN (SELECT code FROM _cbam_codes)
         GROUP BY baci.t, baci.i
     """
-    result = con.execute(sql).fetchdf()
+    result = con.execute(sql, [file_list]).fetchdf()
     return result
 
 
@@ -314,17 +288,15 @@ def query_baci_total_exports(
     Query B: For each (t, i), sum all v regardless of destination or product.
     Returns DataFrame with columns: t, i, total_exports
     """
-    file_str = ", ".join(f"'{f}'" for f in file_list)
-
-    sql = f"""
+    sql = """
         SELECT
             t,
             i,
             SUM(v) AS total_exports
-        FROM read_csv_auto([{file_str}], union_by_name=true)
+        FROM read_csv_auto(?, union_by_name=true)
         GROUP BY t, i
     """
-    result = con.execute(sql).fetchdf()
+    result = con.execute(sql, [file_list]).fetchdf()
     return result
 
 
@@ -508,7 +480,7 @@ def main() -> None:
     # --- Step 2: Build and validate file list ---
     t0 = time.time()
     print("[2/5] Checking BACI source files...")
-    file_list = _build_file_list(verbose=True)
+    file_list = baci_files()
     print(f"      {len(file_list)} files confirmed present for "
           f"{YEAR_START}–{YEAR_END}  ({time.time() - t0:.1f}s)")
 

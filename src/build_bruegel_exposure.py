@@ -22,26 +22,23 @@ Date:   2026-03-28
 """
 
 import time
-from pathlib import Path
 
 import duckdb
 import numpy as np
 import pandas as pd
 
+from project_inputs import BACI_FIRST_YEAR, BACI_LAST_YEAR, PROJECT_ROOT, baci_files, source_path
+
 # ==============================================================================
 # CONFIGURATION
 # ==============================================================================
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR     = PROJECT_ROOT / "data"
-BACI_SRC_DIR = DATA_DIR / "baci_hs12_src"
-LOOKUP_FILE  = DATA_DIR / "lookup" / "country_codes.csv"
+LOOKUP_FILE  = source_path("lookup/country_codes.csv", "country_codes_V202601.csv")
 OUTPUT_DIR   = DATA_DIR / "output" / "bruegel_replication"
 
-BACI_FILENAME_PATTERN = "BACI_HS12_Y{year}_V202601.csv"
-
-YEAR_START = 2014
-YEAR_END   = 2024
+YEAR_START = BACI_FIRST_YEAR
+YEAR_END   = BACI_LAST_YEAR
 
 # --- Bruegel importer perimeter: EU + EFTA = EU27 + NOR + ISL + LIE + CHE ---
 # Note: CHE is included here (unlike our preferred measure) because Bruegel
@@ -152,18 +149,6 @@ def resolve_importer_codes(
     return codes
 
 
-def build_file_list() -> list[str]:
-    files = []
-    for year in range(YEAR_START, YEAR_END + 1):
-        path = BACI_SRC_DIR / BACI_FILENAME_PATTERN.format(year=year)
-        if path.exists():
-            files.append(str(path))
-        else:
-            print(f"  WARNING: missing BACI file: {path}")
-    assert len(files) > 0, "No BACI source files found"
-    return files
-
-
 def query_cbam_exports_static(
     con: duckdb.DuckDBPyConnection,
     file_list: list[str],
@@ -176,32 +161,30 @@ def query_cbam_exports_static(
     con.execute("CREATE OR REPLACE TEMP TABLE _cbam_codes (code INTEGER)")
     con.executemany("INSERT INTO _cbam_codes VALUES (?)", [[c] for c in CBAM_HS6_CODES])
 
-    file_str = ", ".join(f"'{f}'" for f in file_list)
-    sql = f"""
+    sql = """
         SELECT
             baci.t,
             baci.i,
             SUM(baci.v) AS cbam_exports
-        FROM read_csv_auto([{file_str}], union_by_name=true) AS baci
+        FROM read_csv_auto(?, union_by_name=true) AS baci
         WHERE
             TRY_CAST(baci.j AS INTEGER) IN (SELECT code FROM _imp_codes)
             AND TRY_CAST(baci.k AS INTEGER) IN (SELECT code FROM _cbam_codes)
         GROUP BY baci.t, baci.i
     """
-    return con.execute(sql).fetchdf()
+    return con.execute(sql, [file_list]).fetchdf()
 
 
 def query_total_exports(
     con: duckdb.DuckDBPyConnection,
     file_list: list[str],
 ) -> pd.DataFrame:
-    file_str = ", ".join(f"'{f}'" for f in file_list)
-    sql = f"""
+    sql = """
         SELECT t, i, SUM(v) AS total_exports
-        FROM read_csv_auto([{file_str}], union_by_name=true)
+        FROM read_csv_auto(?, union_by_name=true)
         GROUP BY t, i
     """
-    return con.execute(sql).fetchdf()
+    return con.execute(sql, [file_list]).fetchdf()
 
 
 def build_exposure(
@@ -367,7 +350,7 @@ def main() -> None:
 
     # --- Step 2: Build file list ---
     print("[2/5] Checking BACI source files...")
-    file_list = build_file_list()
+    file_list = baci_files()
     print(f"      {len(file_list)} files for {YEAR_START}–{YEAR_END}")
 
     # --- Step 3: Run queries ---

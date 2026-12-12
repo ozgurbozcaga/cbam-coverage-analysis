@@ -31,6 +31,8 @@ import numpy as np
 import pandas as pd
 from linearmodels.panel import PanelOLS
 
+from project_inputs import source_path
+
 try:
     from lifelines import CoxTimeVaryingFitter, CoxPHFitter, KaplanMeierFitter
     from lifelines.statistics import logrank_test
@@ -50,12 +52,11 @@ warnings.filterwarnings("ignore", category=FutureWarning)
 # ---------------------------------------------------------------------------
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_OUT = os.path.join(ROOT, "data", "output")
-DATA_LOOKUP = os.path.join(ROOT, "data", "lookup")
 LAYER_B = os.path.join(DATA_OUT, "layer_b")
 os.makedirs(LAYER_B, exist_ok=True)
 
 CPI_PANEL_PATH = os.path.join(DATA_OUT, "cpi_panel.csv")
-CPI_LIST_PATH = os.path.join(DATA_LOOKUP, "cpi_list.xlsx")
+CPI_LIST_PATH = source_path("lookup/cpi_list.xlsx", "cpi_list.xlsx")
 EXPOSURE_AVG_PATH = os.path.join(DATA_OUT, "cbam_exposure_avg.csv")
 EXPOSURE_ANN_PATH = os.path.join(DATA_OUT, "cbam_exposure_annual.csv")
 CONTROLS_PATH = os.path.join(DATA_OUT, "controls_panel.csv")

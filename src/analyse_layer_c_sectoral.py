@@ -46,6 +46,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from project_inputs import source_path
+
 warnings.filterwarnings("ignore", category=FutureWarning)
 
 # ---------------------------------------------------------------------------
@@ -53,7 +55,6 @@ warnings.filterwarnings("ignore", category=FutureWarning)
 # ---------------------------------------------------------------------------
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_OUT = os.path.join(ROOT, "data", "output")
-DATA_LOOKUP = os.path.join(ROOT, "data", "lookup")
 LAYER_C = os.path.join(DATA_OUT, "layer_c")
 os.makedirs(LAYER_C, exist_ok=True)
 
@@ -61,7 +62,7 @@ CPI_PATH = os.path.join(DATA_OUT, "cpi_panel.csv")
 EXPOSURE_AVG_PATH = os.path.join(DATA_OUT, "cbam_exposure_avg.csv")
 EXPOSURE_ANNUAL_PATH = os.path.join(DATA_OUT, "cbam_exposure_annual.csv")
 CONTROLS_PATH = os.path.join(DATA_OUT, "controls_panel.csv")
-CPI_LIST_PATH = os.path.join(DATA_LOOKUP, "cpi_list.xlsx")
+CPI_LIST_PATH = source_path("lookup/cpi_list.xlsx", "cpi_list.xlsx")
 
 SECTORS = [
     "Power", "Industry", "Road_transport", "Aviation", "Shipping",

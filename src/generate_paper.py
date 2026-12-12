@@ -148,6 +148,7 @@ def load_data():
     d["e_rc11"] = pd.read_csv(os.path.join(DATA, "layer_e", "table_rc11_nonoecd.csv"))
     d["e_rc13"] = pd.read_csv(os.path.join(DATA, "layer_e", "table_rc13_leave_one_out.csv"))
     d["b_cloglog_mne"] = pd.read_csv(os.path.join(DATA, "layer_b", "cloglog_montenegro_sensitivity.csv"))
+    d["bruegel_a2"] = pd.read_csv(os.path.join(DATA, "bruegel_replication", "table_a2_replication.csv"))
 
     return d
 
@@ -638,6 +639,16 @@ def compute_stats(data):
     s["ind_2016"] = int(active.loc[active["year"] == 2016, "covers_industry"].sum())
     s["ind_2026"] = int(active.loc[active["year"] == 2026, "covers_industry"].sum()) if 2026 in active["year"].values else "N/A"
 
+    benchmark = data["a_main"].set_index("Outcome")
+    active_post2019, _, _ = parse_coef_se(benchmark.at["any_cpi_active", "Post-2019 (with ctrl)"])
+    if active_post2019 is None:
+        raise ValueError("The controlled Post-2019 any_cpi_active benchmark is missing.")
+    s["active_post2019"] = fmt_num(active_post2019)
+    s["active_post2019_per_point"] = fmt_num(active_post2019 / 100, 5)
+
+    a2_fe = data["bruegel_a2"].loc[lambda rows: rows["country_fe"] == "Yes"]
+    s["bruegel_fe_max_difference"] = fmt_num((a2_fe["coefficient"] - a2_fe["bruegel_coeff"]).abs().max())
+
     # Median gap between master-list development start and first coverage entry
     # Approximate from entrant data
     entrant_sample_path = os.path.join(DATA, "layer_c", "table5_industry_entrants.csv")
@@ -701,6 +712,25 @@ def compute_stats(data):
 # ---------------------------------------------------------------------------
 # Main LaTeX document
 # ---------------------------------------------------------------------------
+
+def make_bruegel_a2_rows(data):
+    labels = {
+        "col1": "Pooled OLS, no FE",
+        "col2": "Country + Year FE",
+        "col3": "FE + controls",
+        "col4": "Annual exposure, FE",
+        "col5": "Annual + controls",
+        "col6": "Lagged + controls",
+    }
+    lines = []
+    for row in data["bruegel_a2"].itertuples(index=False):
+        column = row.column.removeprefix("col")
+        published = fmt_num(row.bruegel_coeff)
+        estimate = fmt_num(row.coefficient) + stars(row.pvalue)
+        difference = row.coefficient - row.bruegel_coeff
+        lines.append(f"({column}) & {labels[row.column]} & {published} & {estimate} & ${difference:+.4f}$ " + r"\\")
+    return "\n".join(lines)
+
 
 def generate_tex(data):
     """Generate the full LaTeX document string."""
@@ -883,9 +913,9 @@ This layer is secondary to the adoption and design results. We test whether CBAM
 
 \subsection{Benchmark Results (Layer A)}\label{sec:benchmark_results}
 
-Table~\ref{tab:benchmark} presents the Bruegel-comparable benchmark. The coefficient on the exposure$\times$post interaction is positive across all outcomes and milestones, with the largest point estimate for \texttt{any\_cpi\_active} at the Post-2019 milestone (1.48 with controls). Rescaled to per-percentage-point interpretation ($\hat{\beta}/100 = 0.0148$), this is consistent with the \citet{Bahi2026} estimate of approximately 0.016. However, none of the benchmark coefficients are statistically significant at conventional levels, reflecting the wide confidence intervals inherent in a 196-country sample with substantial heterogeneity. The coefficients attenuate somewhat with later milestones (Post-2021, Post-2023), consistent with diminishing marginal treatment intensity as CBAM awareness diffuses globally.
+Table~\ref{tab:benchmark} presents the Bruegel-comparable benchmark. With controls, the Post-2019 exposure$\times$post estimate for \texttt{any\_cpi\_active} is """ + stats["active_post2019"] + r""", or """ + stats["active_post2019_per_point"] + r""" per percentage point of exposure. The table reports standard errors for each outcome and milestone.
 
-We formally replicate the core specifications of \citet{Bahi2026} using their exposure definition (EU + EFTA static perimeter) and our 2016--2024 panel. Table~\ref{tab:bruegel_replication} in Appendix~\ref{app:bruegel_replication} reports the comparison. For the fixed-effects specifications (columns 2--6 of their Table~A2), our coefficients fall within 0.002 of their published estimates, confirming the robustness of the core finding to data vintage and panel window differences. The effect is concentrated among higher-income countries, consistent with their result. However, excluding EU candidate countries---which account for six of the fifteen most CBAM-exposed countries---reverses the sign of the coefficient in our sample (columns 3, 6, and 9 of their Table~A3), while Bruegel obtain small positive coefficients in the same specification. This suggests that the TWFE adoption result may partly reflect EU accession conditionality rather than CBAM incentives alone, motivating our use of event-history models (Section~\ref{sec:pipeline_results}) that provide independent evidence for the CBAM channel.
+We formally replicate the core specifications of \citet{Bahi2026} using their exposure definition (EU + EFTA static perimeter) and our 2016--2024 panel. Table~\ref{tab:bruegel_replication} in Appendix~\ref{app:bruegel_replication} reports the comparison. The largest absolute difference from the published fixed-effects estimates (columns 2--6 of their Table~A2) is """ + stats["bruegel_fe_max_difference"] + r""". The effect is concentrated among higher-income countries, consistent with their result. However, excluding EU candidate countries---which account for six of the fifteen most CBAM-exposed countries---reverses the sign of the coefficient in our sample (columns 3, 6, and 9 of their Table~A3), while Bruegel obtain small positive coefficients in the same specification. This suggests that the TWFE adoption result may partly reflect EU accession conditionality rather than CBAM incentives alone, motivating our use of event-history models (Section~\ref{sec:pipeline_results}) that provide independent evidence for the CBAM channel.
 
 """ + table3 + r"""
 
@@ -1047,18 +1077,13 @@ ETS\_EU\_IS / ETS\_EU\_LI / ETS\_EU\_NO & Sector coverage captured under ETS\_EU
 \toprule
 Column & Specification & Paper coef. & Repl.\ coef. & Diff \\
 \midrule
-(1) & Pooled OLS, no FE       & 0.038*** & 0.017*** & $-$0.021 \\
-(2) & Country + Year FE       & 0.016*** & 0.017*** & $+$0.001 \\
-(3) & FE + controls           & 0.015*** & 0.016*** & $+$0.001 \\
-(4) & Annual exposure, FE     & 0.010**  & 0.012*** & $+$0.002 \\
-(5) & Annual + controls       & 0.009**  & 0.011**  & $+$0.002 \\
-(6) & Lagged + controls       & 0.010**  & 0.010**  & $+$0.000 \\
+""" + make_bruegel_a2_rows(data) + r"""
 \bottomrule
 \end{tabular}
 \begin{minipage}{0.92\textwidth}
 \vspace{0.3em}
 \footnotesize
-\textit{Notes:} Replication of Bahí et al.\ (2026) Table~A2 using our 2016--2024 panel and their EU + EFTA exposure definition. Bahí et al.'s panel covers 2014--2025 (163 countries, 1,956 obs without controls); ours covers 2016--2024 (196 countries, 1,764 obs without controls). Column~1 diverges due to sensitivity of pooled OLS to sample composition and panel length. Columns~2--6 replicate within 0.002. All specifications use robust standard errors following Bahí et al.'s reported methodology. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.1$.
+\textit{Notes:} Replication of Bahí et al.\ (2026) Table~A2 using our 2016--2024 panel and their EU + EFTA exposure definition. Bahí et al.'s panel covers 2014--2025 (163 countries, 1,956 obs without controls); ours covers 2016--2024 (196 countries, 1,764 obs without controls). The replication uses robust standard errors. Stars apply to the replication estimates. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.1$.
 \end{minipage}
 \end{table}
 
@@ -1243,13 +1268,10 @@ REFERENCES_BIB = r"""@techreport{Bahi2026,
 COMPILE_SH = r"""#!/bin/bash
 # Compile the CBAM spillovers paper
 # Run from project root: bash paper/compile.sh
+set -euo pipefail
 
-cd "$(dirname "$0")"
-pdflatex cbam_spillovers.tex
-bibtex cbam_spillovers
-pdflatex cbam_spillovers.tex
-pdflatex cbam_spillovers.tex
-echo "Done. Output: paper/cbam_spillovers.pdf"
+cd -- "$(dirname -- "$0")"
+latexmk -pdf -interaction=nonstopmode -halt-on-error cbam_spillovers.tex
 """
 
 

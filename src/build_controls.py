@@ -17,9 +17,8 @@ Outputs
 Run from project root:
   python3 src/build_controls.py
 
-Symlinks required before first run:
-  ln -s "/mnt/c/Users/ozgur/OneDrive/Documents/WBG/CBAM_coverage/P_Data_Extract_From_World_Development_Indicators.xlsx" data/lookup/wdi.xlsx
-  ln -s "/mnt/c/Users/ozgur/OneDrive/Documents/WBG/CBAM_coverage/wgidataset_with_sourcedata-2025.xlsx" data/lookup/wgi.xlsx
+Set CBAM_SOURCE_DIR to the directory containing the original WDI and WGI
+workbooks, or provide the lookup paths above.
 """
 
 import time
@@ -28,14 +27,16 @@ import warnings
 import numpy as np
 import pandas as pd
 
+from project_inputs import source_path
+
 warnings.filterwarnings("ignore", category=UserWarning)
 
 # ===========================================================================
 # CONFIGURATION
 # ===========================================================================
 
-WDI_PATH = "data/lookup/wdi.xlsx"
-WGI_PATH = "data/lookup/wgi.xlsx"
+WDI_PATH = source_path("lookup/wdi.xlsx", "P_Data_Extract_From_World_Development_Indicators.xlsx")
+WGI_PATH = source_path("lookup/wgi.xlsx", "wgidataset_with_sourcedata-2025.xlsx")
 CPI_PANEL_PATH = "data/output/cpi_panel.csv"
 OUTPUT_PANEL = "data/output/controls_panel.csv"
 OUTPUT_DICT = "data/output/controls_panel_data_dictionary.csv"

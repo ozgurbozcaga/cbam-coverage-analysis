@@ -1,10 +1,7 @@
 #!/bin/bash
 # Compile the CBAM spillovers paper
 # Run from project root: bash paper/compile.sh
+set -euo pipefail
 
-cd "$(dirname "$0")"
-pdflatex cbam_spillovers.tex
-bibtex cbam_spillovers
-pdflatex cbam_spillovers.tex
-pdflatex cbam_spillovers.tex
-echo "Done. Output: paper/cbam_spillovers.pdf"
+cd -- "$(dirname -- "$0")"
+latexmk -pdf -interaction=nonstopmode -halt-on-error cbam_spillovers.tex
