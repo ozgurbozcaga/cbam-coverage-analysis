@@ -1,21 +1,29 @@
-# Replication checks
+# Replication checks for 22 December 2026
 
-The reference paper and prepared data use the 12 December 2026 research cutoff. Validation ran on Linux x86-64 with CPython 3.12.3, the versions pinned in `requirements.txt`, Latexmk 4.83, and pdfTeX from TeX Live 2023/Debian.
+The release preserves the 12 December documentary cutoff for the 17 cases. The paper is dated 22 December. Testing used Linux, CPython 3.12.3, the pinned Python environment, Latexmk and pdfTeX.
 
-## Prepared-input rebuild
+## Checks after either build
 
-The package was extracted into a directory whose path contains spaces. A fresh Python environment installed the pinned packages and passed `pip check`. The prepared-data rebuild used the eight bundled CSVs, with no source workbooks, Drive links or cached model results. The CPI timing extract retained all 162 rows and matched the six input columns from the registry workbook. After the rebuild, all 55 packaged data CSVs, six generated figures and the Bruegel comparison report matched byte for byte. The LaTeX, bibliography and 20-page PDF text and layout also matched. References start on page 14 and Appendix A starts on page 16.
+Run `python replication/check_results.py` from the project root. This verifies the proposal coefficients and bootstrap results, event counts and audit keys, functional forms, pre-period placebo and approximate detectable change. It checks the product discrepancies, three published exposure anchors, A3 coefficients, common sample sizes and clustered intervals.
 
-Checks of the outputs included the July 2021 full-sample estimate of −0.292 percentage points per percentage point of exposure, with a wild bootstrap p-value of 0.6824. Appendix A's corrected non-OECD regression uses 1,187 observations and gives 0.5717. The saved Cox and Bruegel sensitivities match the manuscript. The title page date is fixed to the release date. PDF binary hashes can differ with document metadata. The serialized Layer A fit cache is generated during each run.
+| Quantity | Reference result |
+| --- | --- |
+| Combined registry change | −0.292 percentage points, clustered 95% interval [−0.968, 0.384], Webb p = 0.6824 |
+| Without Montenegro | +0.120 [−0.177, 0.417] |
+| Legal authority and application | 8/2 and 7/3 events before/after 2021, respectively |
+| A3 enacted natural logs excluding countries | 0.00341, 0.00481, 0.00429 |
+| A3 enacted natural logs excluding candidate-years | 0.00252, 0.00399, 0.00354 |
 
-## Concordance rebuild
+## Full rebuild
 
-Both auditable HS2012 concordances were regenerated using the four pinned CN and UNSD files and the product dictionary configured through `CBAM_SOURCE_DIR`. Both CSVs matched the packaged versions byte for byte.
+The 18 source hashes in [source-inputs.sha256](source-inputs.sha256) matched both the original files and a local copy. The raw test runs `bash run_pipeline.sh` with `CBAM_SOURCE_DIR` pointing to that copy, starting from an empty output directory. Input sources stay outside the archive. The concordance builder reads the original comparison list separately from the enacted product flags used in both historical trade builders. No update to either audited tariff mapping was needed.
 
-## Full raw-input rebuild
+## Portable rebuild
 
-The full pipeline ran in a separate directory that contained the code and audited concordances, with an empty output directory. It read regular copies of the 11 BACI trade files and the upstream lookups and workbooks through a relative `CBAM_SOURCE_DIR` containing spaces. All 18 files in [source-inputs.sha256](source-inputs.sha256) passed their checks.
+Verify the companion SHA-256 in the archive directory. Extract into a fresh directory and verify `sha256sum -c MANIFEST.sha256` inside it before running `env -u CBAM_SOURCE_DIR bash run_pipeline.sh --analysis-only`. The manifest covers 104 files. Of 62 CSVs under `data/output/`, this mode reads or preserves 12 prepared inputs, dictionaries or auxiliary trade files and writes 50 analysis tables. Compare regenerated files with the manifest and compare the PDF with `pdftotext -layout`. PDF metadata can change binary hashes.
 
-- The raw rebuild produced identical LaTeX, bibliography, PDF text and layout, six figures, and the Bruegel comparison report. The frozen proposal exposure differed by at most \(6.1 \times 10^{-14}\) percentage points.
-- Of the 55 CSVs, 20 matched byte for byte and 31 matched in content when numbers were compared with relative tolerance \(10^{-8}\) and absolute tolerance \(10^{-10}\). The cumulative-incidence CSV also matched at that tolerance after excluding the warning column. The raw run emitted an additional square-root warning for the supplementary year-by-year event study without Montenegro. The reported pooled estimates and their intervals matched.
-- The three legacy Layer B cloglog diagnostic CSVs had slightly different standard errors, confidence intervals or p-values in the raw rebuild. Their hazard ratios matched to within \(5 \times 10^{-15}\). The rank-deficient diagnostic fits are sensitive to rounding in the rebuilt trade shares. The published results use the stable outputs identified in the README.
+The 12-page paper uses country-clustered intervals, the null-imposed Webb bootstrap, both A3 covariance estimators and the Cox fits at penalty 0.01. The unpenalized Cox diagnostic uses a smaller initial optimizer step to prevent overflow. Auxiliary entrant logit and rank-deficient cloglog fits can issue warnings. Their estimates do not enter the manuscript. Floating-point summation in raw BACI aggregation can change final digits, and auxiliary fit warnings and unstable diagnostic standard errors may differ between raw runs.
+
+## Observed results
+
+Both wrappers exited successfully and the numerical checks passed in the working tree, clean raw build and portable extraction. The raw build reproduced the TeX, bibliography and layout-preserving PDF text exactly. All 104 initial manifest checks passed. The portable run rewrote 50 CSVs and all 62 output CSVs matched byte for byte. After compilation, 103 manifest entries matched. Only the PDF binary changed, with identical text and layout on all 12 pages.

@@ -424,10 +424,10 @@ INTERACTION_TV = "cbam_exposure_annual:post_2021"
 panel_rc6b[INTERACTION_TV] = panel_rc6b["cbam_exposure_annual"] * panel_rc6b[POST_VAR]
 panel_rc6b = panel_rc6b.set_index(["iso3", "year"])
 
-res_rc6b = _run_regression(panel_rc6b, OUTCOME, INTERACTION_TV, CONTROL_VARS)
+res_rc6b = _run_regression(panel_rc6b, OUTCOME, INTERACTION_TV, CONTROL_VARS + ["cbam_exposure_annual"])
 c6b, s6b, p6b, n6b = _extract_coef(res_rc6b, INTERACTION_TV)
 record_result("RC6b", "Time-varying annual exposure", c6b, s6b, p6b, n6b,
-              "Uses contemporaneous trade shares, with UK destinations through 2019.")
+              "Includes the annual share and its interaction. UK destinations through 2019.")
 
 print("\n  NOTE: RC6c (EU27-only exposure) requires rerunning BACI trade")
 print("  queries with EU27 destination only (excluding UK throughout).")

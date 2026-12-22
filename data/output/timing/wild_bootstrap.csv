@@ -14,9 +14,9 @@ activation,eu27_pre,without_montenegro,include_2021_as_post,registry,0.000513190
 activation,eu27_pre,without_candidates,omit_2021,registry,0.0006365590524693574,0.5623691378543885,0.5118
 activation,eu27_legacy_pre,without_candidates,omit_2021,registry,0.00045121809928508376,0.6832516688155849,0.6752
 activation,eu27_enacted_strict_pre,without_candidates,omit_2021,registry,0.0003929316526872305,0.7400903935895975,0.731
-activation,eu27_enacted_inclusive_pre,without_candidates,omit_2021,registry,0.0012338426442432722,0.46281030804449835,0.4152
+activation,eu27_enacted_inclusive_pre,without_candidates,omit_2021,registry,0.0012338426442432722,0.4628103080444981,0.4152
 activation,eu27_pre,without_candidates,include_2021_as_pre,registry,0.0008924901860216401,0.44947527744927035,0.357
-activation,eu27_pre,without_candidates,include_2021_as_post,registry,9.287130067742065e-05,0.9117325293625114,0.9096
+activation,eu27_pre,without_candidates,include_2021_as_post,registry,9.287130067742051e-05,0.9117325293625115,0.9096
 implementation,eu27_pre,all,omit_2021,registry,-0.0037662168228958944,0.24012867410706,0.5712
 implementation,eu27_pre,without_montenegro,omit_2021,registry,0.00015566273909313968,0.7757555663898872,0.789
 implementation,eu27_pre,without_candidates,omit_2021,registry,0.00016628050002034773,0.7721000064767181,0.77

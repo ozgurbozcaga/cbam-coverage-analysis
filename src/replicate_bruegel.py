@@ -141,25 +141,25 @@ SUPPLEMENTARY_INCOME = {
 # instruments which inflate the baseline rate.
 BRUEGEL_TABLE_A1 = {
     "ALB": {"announced": 2023, "implemented": 2024},
-    "AND": {"announced": 2025},
+    "AND": {"implemented": 2025},
     "ARG": {"implemented": 2018},
     "BHR": {"announced": 2025},
     "BWA": {"announced": 2022},
     "BRA": {"announced": 2015, "developed": 2025},
     "BRN": {"announced": 2021},
     "CAN": {"announced": 2016, "implemented": 2019},
-    "CHL": {"announced": 2015, "implemented": 2017},
+    "CHL": {"developed": 2015, "implemented": 2017},
     "CHN": {"announced": 2014, "developed": 2018, "implemented": 2021},
     "COL": {"implemented": 2017},
     "CIV": {"announced": 2018},
     "DOM": {"announced": 2025},
-    "IND": {"developed": 2024, "implemented": 2025},
+    "IND": {"announced": 2024, "developed": 2025},
     "IDN": {"announced": 2020, "developed": 2022, "implemented": 2024},
     "ISR": {"announced": 2022, "developed": 2024, "implemented": 2025},
     "JPN": {"implemented": 2012},
-    "KAZ": {"announced": 2014, "implemented": 2020},
+    "KAZ": {"developed": 2014, "implemented": 2020},
     "KEN": {"announced": 2024},
-    "MYS": {"announced": 2022, "implemented": 2025},
+    "MYS": {"announced": 2022, "developed": 2025},
     "MRT": {"announced": 2024},
     "MEX": {"implemented": 2014},
     "MNE": {"announced": 2020, "developed": 2023, "implemented": 2024},
@@ -170,8 +170,8 @@ BRUEGEL_TABLE_A1 = {
     "PHL": {"announced": 2024},
     "SEN": {"announced": 2019},
     "SGP": {"announced": 2017, "developed": 2019, "implemented": 2020},
-    "ZAF": {"announced": 2014, "implemented": 2020},
-    "KOR": {"announced": 2012, "implemented": 2019},
+    "ZAF": {"developed": 2014, "implemented": 2020},
+    "KOR": {"developed": 2012, "implemented": 2019},
     "THA": {"announced": 2015, "developed": 2025},
     "TUR": {"announced": 2015, "developed": 2025},
     "UKR": {"announced": 2014, "developed": 2017, "implemented": 2020},
@@ -199,13 +199,14 @@ def load_data():
     # Bruegel exposure (static average)
     exp_avg = pd.read_csv(
         OUTPUT_DIR / "bruegel_exposure_avg.csv",
-        usecols=["iso3", "bruegel_exposure_avg"],
+        usecols=["iso3", "bruegel_exposure_avg", "original_exposure_avg"],
     )
 
     # Bruegel exposure (annual, with lag)
     exp_annual = pd.read_csv(
         OUTPUT_DIR / "bruegel_exposure_annual.csv",
-        usecols=["t", "iso3", "bruegel_exposure_annual", "bruegel_exposure_lag1"],
+        usecols=["t", "iso3", "bruegel_exposure_annual", "bruegel_exposure_lag1",
+                 "original_exposure_annual", "original_exposure_lag1"],
     ).rename(columns={"t": "year"})
 
     # CPI panel — national scope only
@@ -297,11 +298,6 @@ def build_panel(exp_avg, exp_annual, cpi, ctrl):
     skeleton["exposure_annual_pct"] = skeleton["bruegel_exposure_annual"] * 100
     skeleton["exposure_lag1_pct"] = skeleton["bruegel_exposure_lag1"] * 100
 
-    # Log-transformed exposure (ln(1 + X_pct))
-    skeleton["ln_exposure_pct"] = np.log1p(skeleton["exposure_pct"])
-    skeleton["ln_exposure_annual_pct"] = np.log1p(skeleton["exposure_annual_pct"])
-    skeleton["ln_exposure_lag1_pct"] = np.log1p(skeleton["exposure_lag1_pct"])
-
     # --- 4. Post indicator ---
     skeleton["post_2019"] = (skeleton["year"] > 2019).astype(int)
 
@@ -313,16 +309,6 @@ def build_panel(exp_avg, exp_annual, cpi, ctrl):
     skeleton["exposure_lag1_x_post"] = (
         skeleton["exposure_lag1_pct"] * skeleton["post_2019"]
     )
-    skeleton["ln_exposure_x_post"] = (
-        skeleton["ln_exposure_pct"] * skeleton["post_2019"]
-    )
-    skeleton["ln_exposure_annual_x_post"] = (
-        skeleton["ln_exposure_annual_pct"] * skeleton["post_2019"]
-    )
-    skeleton["ln_exposure_lag1_x_post"] = (
-        skeleton["ln_exposure_lag1_pct"] * skeleton["post_2019"]
-    )
-
     # --- 6. Merge controls ---
     skeleton = skeleton.merge(ctrl, on=["iso3", "year"], how="left")
 
@@ -742,84 +728,68 @@ def _print_table_a2(results):
 # ==============================================================================
 
 def replicate_table_a3(panel):
-    """
-    Replicate Bruegel Table A3 — 9 columns.
-    EU candidate robustness.
-    """
-    print("\n" + "=" * 70)
-    print("TABLE A3 REPLICATION")
-    print("=" * 70)
-
-    dep = "bruegel_announced"
-    results = {}
-
-    # All specs have FE + controls
-    base_controls = CONTROL_COLS.copy()
-
-    # Panel without EU candidates
-    non_cand = panel[
-        ~panel.index.get_level_values("iso3").isin(EU_CANDIDATE_ISOS)
-    ].copy()
-
-    specs = [
-        # (col, exog_vars, include_candidate, exclude_candidates, label)
-        ("col1", ["exposure_x_post"], True, False,
-         "Static + candidate"),
-        ("col2", ["ln_exposure_x_post"], True, False,
-         "ln(Static) + candidate"),
-        ("col3", ["exposure_x_post"], False, True,
-         "Static, excl candidates"),
-        ("col4", ["exposure_annual_x_post", "exposure_annual_pct"], True, False,
-         "Annual + candidate"),
-        ("col5", ["ln_exposure_annual_x_post", "ln_exposure_annual_pct"], True, False,
-         "ln(Annual) + candidate"),
-        ("col6", ["exposure_annual_x_post", "exposure_annual_pct"], False, True,
-         "Annual, excl candidates"),
-        ("col7", ["exposure_lag1_x_post", "exposure_lag1_pct"], True, False,
-         "Lagged + candidate"),
-        ("col8", ["ln_exposure_lag1_x_post", "ln_exposure_lag1_pct"], True, False,
-         "ln(Lagged) + candidate"),
-        ("col9", ["exposure_lag1_x_post", "exposure_lag1_pct"], False, True,
-         "Lagged, excl candidates"),
+    """Reconstruct A3 and isolate each change from the December levels fits."""
+    rows = []
+    # First six form a path. Remaining contrasts isolate product scope on
+    # identical rows, the log offset and adjustment for candidacy.
+    steps = [
+        ("original", "original", "level", "all", "countries"),
+        ("products", "bruegel", "level", "all", "countries"),
+        ("positive", "bruegel", "level", "positive", "countries"),
+        ("log", "bruegel", "ln", "positive", "countries"),
+        ("years", "bruegel", "ln", "positive", "years"),
+        ("all", "bruegel", "ln", "positive", "none"),
+        ("old_log", "original", "ln", "positive", "countries"),
+        ("old_common", "original", "ln", "common", "countries"),
+        ("new_common", "bruegel", "ln", "common", "countries"),
+        ("offset_positive", "bruegel", "log1p", "positive", "countries"),
+        ("offset_all", "bruegel", "log1p", "all", "countries"),
+        ("all_level", "bruegel", "level", "all", "none"),
+        ("adjust_level", "bruegel", "level", "all", "adjust"),
+        ("adjust_log", "bruegel", "ln", "positive", "adjust"),
     ]
+    for i, period in enumerate(["avg", "annual", "lag1"]):
+        columns = {"adjust_level": 1 + 3*i, "adjust_log": 2 + 3*i, "years": 3 + 3*i}
+        for step, scope, form, support, candidates in steps:
+            x = panel[f"{scope}_exposure_{period}"] * 100
+            if support != "all":
+                x = x.where(x > 0)
+            if support == "common":
+                for source in ("original", "bruegel"):
+                    x = x.where(panel[f"{source}_exposure_{period}"] > 0)
+            if form == "ln":
+                x = np.log(x)
+            elif form == "log1p":
+                x = np.log1p(x)
+            reg = panel.assign(x=x, interaction=x * panel.post_2019)
+            rhs = ["interaction"] + (["x"] if period != "avg" else []) + CONTROL_COLS
+            if candidates == "countries":
+                reg = reg.loc[~reg.index.get_level_values("iso3").isin(EU_CANDIDATE_ISOS)]
+            elif candidates == "years":
+                reg = reg.loc[reg.eu_candidate.eq(0)]
+            elif candidates == "adjust":
+                rhs.append("eu_candidate")
+            reg = reg.dropna(subset=rhs)
+            mod = PanelOLS(reg.bruegel_announced, reg[rhs], entity_effects=True, time_effects=True)
+            row = dict(step=step, period=period, products=scope, form=form, support=support,
+                       candidates=candidates, n_obs=len(reg),
+                       column=f"col{columns[step]}" if step in columns else "")
+            row["countries"] = reg.index.get_level_values("iso3").nunique()
+            for cov in ("robust", "clustered"):
+                fit = mod.fit(cov_type=cov, **({"cluster_entity": True} if cov == "clustered" else {}))
+                row["coefficient"] = fit.params["interaction"]
+                row[f"se_{cov}"] = fit.std_errors["interaction"]
+                row[f"p_{cov}"] = fit.pvalues["interaction"]
+                row[f"lo_{cov}"], row[f"hi_{cov}"] = fit.conf_int().loc["interaction"]
+                if candidates == "adjust":
+                    row["eu_candidate_coeff"] = fit.params["eu_candidate"]
+                    row[f"eu_candidate_se_{cov}"] = fit.std_errors["eu_candidate"]
+            rows.append(row)
+    steps = pd.DataFrame(rows)
+    steps.to_csv(OUTPUT_DIR / "table_a3_steps.csv", index=False)
+    return steps.loc[steps.column.ne("")].sort_values("column")
 
-    for col, exog_vars, incl_cand, excl_cand, label in specs:
-        all_exog = exog_vars + base_controls
-        if incl_cand:
-            all_exog = all_exog + ["eu_candidate"]
-        data = non_cand if excl_cand else panel
 
-        res = _run_panel_ols(data, dep, all_exog)
-        results[col] = {
-            "res": res,
-            "interaction_var": exog_vars[0],
-            "n": int(res.nobs) if res else 0,
-            "label": label,
-            "incl_candidate": incl_cand,
-            "excl_candidates": excl_cand,
-        }
-
-    # Print summary
-    print(f"\n  {'Col':<6} {'Label':<30} {'Coeff':>10} {'SE':>10} "
-          f"{'Candidate':>12} {'N':>8}")
-    print(f"  {'---':<6} {'-----':<30} {'-----':>10} {'--':>10} "
-          f"{'---------':>12} {'--':>8}")
-    for col in [f"col{i}" for i in range(1, 10)]:
-        r = results[col]
-        coeff, se, pval = _extract_coeff(r["res"], r["interaction_var"])
-        cf, _ = _fmt(coeff, se, pval)
-        cand_c, cand_s, cand_p = _extract_coeff(r["res"], "eu_candidate")
-        if not pd.isna(cand_c):
-            cand_str = f"{cand_c:.3f}{_stars(cand_p)}"
-        else:
-            cand_str = "—"
-        print(f"  {col:<6} {r['label']:<30} {cf:>10} ({se:.4f}) "
-              f"{cand_str:>12} {r['n']:>8,}")
-
-    return results
-
-
-# ==============================================================================
 # TABLE A4 REPLICATION
 # ==============================================================================
 
@@ -1172,26 +1142,7 @@ def save_tables(a2_results, a3_results, a4_results):
         })
     pd.DataFrame(rows).to_csv(OUTPUT_DIR / "table_a2_country_clustered.csv", index=False)
 
-    # --- Table A3 ---
-    rows = []
-    for col in [f"col{i}" for i in range(1, 10)]:
-        r = a3_results[col]
-        coeff, se, pval = _extract_coeff(r["res"], r["interaction_var"])
-        cand_c, cand_s, cand_p = _extract_coeff(r["res"], "eu_candidate")
-        rows.append({
-            "column": col,
-            "label": r["label"],
-            "interaction_var": r["interaction_var"],
-            "coefficient": coeff,
-            "se_robust": se,
-            "pvalue": pval,
-            "eu_candidate_coeff": cand_c,
-            "eu_candidate_se": cand_s,
-            "n_obs": r["n"],
-            "candidates_included": r["incl_candidate"],
-            "candidates_excluded": r["excl_candidates"],
-        })
-    pd.DataFrame(rows).to_csv(OUTPUT_DIR / "table_a3_replication.csv", index=False)
+    a3_results.to_csv(OUTPUT_DIR / "table_a3_replication.csv", index=False)
 
     # --- Table A4 ---
     rows = []
@@ -1213,7 +1164,7 @@ def save_tables(a2_results, a3_results, a4_results):
     print(f"\n  Tables saved to {OUTPUT_DIR}/")
 
 
-def write_comparison_md(a2_results, a3_results, a4_results):
+def write_comparison_md(a2_results, a3_results):
     """Write replication comparison document."""
     lines = [
         "# Bruegel (2026) Replication Comparison",
@@ -1229,10 +1180,10 @@ def write_comparison_md(a2_results, a3_results, a4_results):
         f"| Max N (no controls) | 1,956 | {a2_results['col1']['n']:,} |",
         f"| Max N (with controls) | 1,593 | {a2_results['col3']['n']:,} |",
         "| Exposure perimeter | EU + EFTA (static, no Brexit adj) | Same |",
-        "| CPI data | Hand-collected from WB S&T series | Our cpi_panel.csv |",
+        "| CPI data | Hand-collected from WB S&T series | Earliest Table A1 year |",
         "| Post indicator | year > 2019 | year > 2019 (same) |",
         "",
-        "## Table A2 — Main results",
+        "## Table A2 estimates",
         "",
         "| Column | Bruegel coeff | Our coeff | Difference | Bruegel N | Our N |",
         "|--------|-------------|----------|-----------|----------|------|",
@@ -1250,67 +1201,24 @@ def write_comparison_md(a2_results, a3_results, a4_results):
 
     lines += [
         "",
-        "## DV construction",
+        "On this balanced panel, pooled OLS with both main effects and the static "
+        "interaction gives the same interaction as the uncontrolled fixed effects fit. "
+        "The gap from published column 1 remains unexplained.",
         "",
-        "We use Bruegel's own Table A1 announcement/development/implementation "
-        "years to construct the dependent variable. This avoids coding "
-        "differences from 'removed' instruments in our CPI panel (e.g., BIH, "
-        "GAB, GEO, MDA, MKD have instruments listed as 'Removed' in our CPI "
-        "data that Bruegel excludes). Using our CPI panel directly produced "
-        "coefficients ~50% smaller due to inflated baseline adoption rates.",
+        "## Table A3 reconstruction",
         "",
-        "## Likely sources of remaining divergence",
+        "The outcome switches on at the earliest Table A1 year. Products include "
+        "all partial HS codes in the enacted concordance. Logs require positive "
+        "exposure. Exclusions start in the year candidacy was granted. See "
+        "table_a3_steps.csv for the alternatives and exact observation counts.",
         "",
-        "1. **Panel window**: Bruegel uses 2014–2025 (12 years × 163 countries "
-        "= 1,956 obs). We use 2016–2024 (9 years). This reduces our N and "
-        "eliminates 2 pre-treatment years (2014–2015) and 1 post-treatment "
-        "year (2025). The shorter pre-treatment window particularly affects "
-        "the pooled OLS (Col 1) and event study pre-trends.",
-        "",
-        "2. **Country sample**: We include ~196 countries vs Bruegel's 163. "
-        "The additional countries are mostly small economies with near-zero "
-        "CBAM exposure. They add noise but little signal to the FE "
-        "specifications, which is why Cols 2–6 match well.",
-        "",
-        "3. **Pooled OLS (Col 1)**: The large gap in Col 1 (0.017 vs 0.038) "
-        "reflects cross-sectional differences. Without FE, the coefficient "
-        "captures level differences across countries, which are sensitive to "
-        "sample composition. The FE specifications (Cols 2–6) remove these "
-        "level differences and match Bruegel closely.",
-        "",
-        "4. **Exposure measure**: Both use EU+EFTA static perimeter. Minor "
-        "differences from BACI data vintage (V202601) or HS6 product codes.",
-        "",
-        "## Assessment",
-        "",
+        "| Column | Estimate | Robust 95% interval | Country-clustered 95% interval |",
+        "|---|---:|---:|---:|",
     ]
-
-    # Overall assessment
-    diffs = []
-    for col in [f"col{i}" for i in range(1, 7)]:
-        r = a2_results[col]
-        b = BRUEGEL_A2[col]
-        coeff, _, _ = _extract_coeff(r["res"], r["interaction_var"])
-        if not pd.isna(coeff):
-            diffs.append(abs(coeff - b["coeff"]))
-    mean_diff = np.mean(diffs) if diffs else np.nan
-
-    lines.append(
-        f"Mean absolute coefficient difference across Table A2: {mean_diff:.4f}"
-    )
-    if mean_diff < 0.005:
-        lines.append("Overall: **Close replication** — coefficients within "
-                      "reasonable tolerance given panel window differences.")
-    elif mean_diff < 0.01:
-        lines.append("Overall: **Partial replication** — directionally consistent "
-                      "but magnitudes differ, likely due to panel window and "
-                      "CPI data differences.")
-    else:
-        lines.append("Overall: **Significant divergence** — investigate CPI "
-                      "coding differences and panel composition.")
-
+    for r in a3_results.itertuples():
+        lines.append(f"| {r.column} | {r.coefficient:.5f} | [{r.lo_robust:.5f}, {r.hi_robust:.5f}] "
+                     f"| [{r.lo_clustered:.5f}, {r.hi_clustered:.5f}] |")
     lines.append("")
-
     out_path = OUTPUT_DIR / "replication_comparison.md"
     out_path.write_text("\n".join(lines))
     print(f"  Comparison document saved to {out_path}")
@@ -1357,7 +1265,7 @@ def main():
 
     # --- Save outputs ---
     save_tables(a2, a3, a4)
-    write_comparison_md(a2, a3, a4)
+    write_comparison_md(a2, a3)
 
     print("\n" + "=" * 70)
     print("REPLICATION COMPLETE")

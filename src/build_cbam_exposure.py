@@ -13,19 +13,11 @@ Methodology:
             Σ v[i→CBAM_ZONE, k∈CBAM]  /  Σ v[i→*, k∈all]
 
     Trade values are in thousands of US dollars. The numerator sums exports
-    of products on the legacy HS6 list to the EU27 and EEA-EFTA, including
+    of products on the inclusive 2023 list to the EU27 and EEA-EFTA, including
     the United Kingdom through 2019. The denominator sums all exports.
     cbam_exposure_avg is the unweighted mean of annual shares over
     2014–2024. The primary July 2021 analysis uses the separately built
     pre-policy EU27 measure and the audited proposal product list.
-
-Product groups in the legacy HS6 list:
-    - Iron and steel (HS chapters 72–73 selected codes)
-    - Aluminium (HS chapter 76)
-    - Cement (HS chapter 25 selected codes)
-    - Fertilisers (HS chapter 31)
-    - Electricity (HS 271600)
-    - Hydrogen (HS 280410)
 
 Data sources:
     - BACI HS12 V202601 (CEPII): bilateral trade flows, 2014–2024
@@ -90,8 +82,13 @@ CBAM_ZONE_GBR_ISO3_COUNT_EXPECTED = 30
 # Last year GBR is included in the CBAM zone importer perimeter
 GBR_LAST_YEAR = 2019
 
-# --- CBAM HS6 product codes (as integers) ---
-CBAM_HS6_CODES = [
+def enacted_codes():
+    audit = pd.read_csv(DATA_DIR / "audit/cbam_timing/enacted_2023_cn_to_hs2012.csv")
+    return audit.loc[audit.inclusive_include.eq(1), "hs2012"].tolist()
+
+
+# Frozen 12 December list only for the comparison and concordance audit.
+ORIGINAL_HS6_CODES = [
     # Iron and steel — Chapter 72
     720110, 720120, 720150, 720210, 720211, 720219, 720220, 720230, 720241,
     720249, 720250, 720260, 720270, 720280, 720291, 720292, 720293, 720299,
@@ -250,7 +247,7 @@ def query_baci_cbam_exports(
     con.execute("CREATE OR REPLACE TEMP TABLE _cbam_codes (code INTEGER)")
     con.executemany(
         "INSERT INTO _cbam_codes VALUES (?)",
-        [[c] for c in CBAM_HS6_CODES],
+        [[c] for c in enacted_codes()],
     )
 
     sql = """

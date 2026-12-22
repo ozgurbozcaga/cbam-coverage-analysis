@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 from linearmodels.panel import PanelOLS
+from scipy.stats import norm
 
 from project_inputs import BACI_FIRST_YEAR, PROJECT_ROOT
 
@@ -24,6 +25,7 @@ SAMPLES = {
 }
 ENDPOINTS = ("activation", "implementation")
 STAGE_YEARS = {
+    "first_ever_considered_year": "consideration",
     "first_ever_developing_year": "recorded_development",
     "first_ever_implemented_year": "implementation",
 }
@@ -335,6 +337,89 @@ def exposure_rank_changes(events):
     return ranks.sort_values(["proposal_rank", "iso3"])
 
 
+def stage_comparisons(panel):
+    """Rebuild risk sets separately for recorded fields and audited milestones."""
+    audit_dir = PROJECT_ROOT / "data/audit/cbam_timing"
+    register = pd.read_csv(audit_dir / "event_date_register_2016_2024.csv")
+    dates = pd.read_csv(audit_dir / "stage_dates.csv", dtype=str)
+    entries = panel.drop_duplicates("iso3")
+    entries = entries.loc[entries.activation.between(FIRST_YEAR, LAST_YEAR)]
+    if set(entries.iso3) != set(register.iso3) or set(register.iso3) != set(dates.iso3):
+        raise ValueError("Review all and only first registry entries in the study window.")
+    audit = register.merge(dates, on="iso3", validate="1:1").merge(
+        entries[["iso3", "activation", PRIMARY_EXPOSURE]], on="iso3", validate="1:1",
+    )
+    if not audit.activation.eq(audit.registry_activation_year).all() or audit.source_urls.isna().any():
+        raise ValueError("Registry dates or documentary references need review.")
+    for stage in ("authority", "application"):
+        audit[stage] = audit[f"{stage}_date"].str[:4].astype(float)
+    if (audit.application.notna() & (audit.authority.isna() | audit.application.lt(audit.authority))).any():
+        raise ValueError("Application requires prior or same-year authority.")
+    panel = panel.join(audit.set_index("iso3")[["authority", "application"]], on="iso3")
+    rows = []
+    rng = np.random.default_rng(20261222)
+    for endpoint in ("consideration", "recorded_development", "implementation", "authority", "application"):
+        cohort = panel
+        if endpoint in ("authority", "application"):
+            cohort = eligible(panel, "activation", "all")
+        for sample in SAMPLES:
+            risk = at_risk(eligible(cohort, endpoint, sample), endpoint)
+            risk = policy_periods(risk, OMIT_PROPOSAL_YEAR).sort_values(["iso3", "year"])
+            risk["exposure_post"] = risk[PRIMARY_EXPOSURE] * risk.post
+            fit = linear_fit(risk, [PRIMARY_EXPOSURE, "exposure_post"])
+            rows.append({
+                "endpoint": endpoint, "sample": sample, "countries": risk.iso3.nunique(),
+                "risk_rows": len(risk), "pre_events": risk.loc[~risk.post, "event"].sum(),
+                "post_events": risk.loc[risk.post, "event"].sum(),
+                **coefficient(fit, "exposure_post"),
+                "p_wild_webb": wild_cluster_bootstrap(risk, fit, rng),
+            })
+    return audit, pd.DataFrame(rows)
+
+
+def design_checks(panel):
+    """Keep the threshold fixed across samples and the placebo strictly pre-2021."""
+    checks, shares, cells = [], [], []
+    threshold = panel.drop_duplicates("iso3")[PRIMARY_EXPOSURE].quantile(.75)
+    for sample in SAMPLES:
+        risk = at_risk(eligible(panel, "activation", sample), "activation")
+        for name, date in [("linear", 2021), ("log1p", 2021), ("top_quarter", 2021), ("placebo", 2018)]:
+            reg = risk.loc[risk.year.ne(date)].copy()
+            if name == "placebo":
+                reg = reg.loc[reg.year.lt(PROPOSAL_YEAR)].copy()
+            reg["post"] = reg.year.gt(date)
+            dose = reg[PRIMARY_EXPOSURE]
+            if name == "log1p":
+                dose = np.log1p(dose)
+            elif name == "top_quarter":
+                dose = dose.ge(threshold).astype(float)
+            reg["dose"] = dose
+            reg["interaction"] = dose * reg.post
+            fit = linear_fit(reg, ["dose", "interaction"])
+            result = coefficient(fit, "interaction")
+            checks.append(dict(
+                sample=sample, form=name, risk_rows=len(reg), pre_events=reg.loc[~reg.post, "event"].sum(),
+                post_events=reg.loc[reg.post, "event"].sum(), pre_slope=fit.params.dose,
+                post_slope=fit.params.dose + result["coef"], **result,
+                threshold=threshold if name == "top_quarter" else np.nan,
+                mde80=(norm.ppf(.975) + norm.ppf(.80)) * result["se"],
+            ))
+            if name != "linear":
+                continue
+            design = fit.model.exog
+            z = design[:, :-1]
+            x = design[:, -1]
+            partial = x - z @ np.linalg.lstsq(z, x, rcond=None)[0]
+            scores = (partial * fit.resid).groupby(reg.iso3).sum() ** 2
+            variation = pd.Series(partial**2, index=reg.index).groupby(reg.iso3).sum()
+            shares.append(pd.DataFrame(dict(sample=sample, score_share=scores / scores.sum(),
+                                             variation_share=variation / variation.sum())).reset_index())
+            cells.append(reg.groupby(["post", dose.ge(1).rename("at_least_one")]).event.agg(
+                events="sum", risk_years="size").reset_index().assign(sample=sample))
+    return {"design_checks.csv": pd.DataFrame(checks), "cluster_shares.csv": pd.concat(shares),
+            "risk_cells.csv": pd.concat(cells)}
+
+
 def main():
     panel, events = load_inputs()
     hazards, cumulative_rows, counts = [], [], []
@@ -394,7 +479,11 @@ def main():
     ].drop(columns=["endpoint", "measure", "timing", "event_coding"])
     if len(main_results) != len(SAMPLES):
         raise RuntimeError("The primary timing model did not produce all three sample comparisons.")
+    audit, stages = stage_comparisons(panel)
     outputs = {
+        **design_checks(panel),
+        "stage_audit.csv": audit,
+        "table_stages.csv": stages,
         "event_counts.csv": pd.DataFrame(
             counts, columns=["sample", "endpoint", "year", "events", "economies"],
         ),

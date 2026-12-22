@@ -1,4 +1,3 @@
-
 \documentclass[12pt,a4paper]{article}
 
 % ---------------------------------------------------------------------------
@@ -10,7 +9,7 @@
 \usepackage{tabularx}
 \usepackage{threeparttable}
 \usepackage{amsmath}
-\usepackage{natbib}
+\usepackage[round,comma]{natbib}
 \usepackage[hidelinks]{hyperref}
 \usepackage{graphicx}
 \usepackage{float}
@@ -18,6 +17,7 @@
 \usepackage{caption}
 \usepackage[table]{xcolor}
 \usepackage{microtype}
+\usepackage{xurl}
 \usepackage{siunitx}
 \usepackage{footnote}
 
@@ -43,336 +43,203 @@
 
 \title{CBAM Spillovers and the Industrial Design of Carbon Pricing Instruments}
 \author{M. Ozgur Bozcaga}
-\date{December 12, 2026}
+\date{December 22, 2026}
 \maketitle
 
 \begin{abstract}
 \noindent
-We examine whether economies more exposed to the European Commission's July 2021 Carbon Border Adjustment Mechanism (CBAM) proposal moved faster toward national carbon pricing. We measure exposure as the average 2014--2018 share of each economy's worldwide merchandise exports that went to the EU27 in products covered by the proposal. Among 187 economies at risk, we observe seven first recorded national development or implementation events on each side of the proposal through 2024, omitting 2021. The estimated change in the annual first-event probability gradient is $-0.29$ percentage points per percentage point of exposure (95\% CI $[-0.97,\ 0.38]$). Excluding Montenegro reverses the sign, leaving the direction of the timing response uncertain. In a separate replication of Bruegel's post-2019 benchmark, excluding EU candidate countries also reverses the sign of the exposure coefficient. Of the 52 instruments that first show industry coverage after 2016, 51 already cover industry in their first active coverage record.
-
-\medskip
-\noindent \textbf{JEL codes:} Q54, Q58, F18, H23
+Can early cross-country data tell us whether the European Union's Carbon Border Adjustment Mechanism (CBAM) hastened carbon pricing abroad? I reconstruct a published comparison and audit the dates used to measure policy adoption. Only seven economies first recorded development or implementation of a national instrument before the July 2021 proposal and seven after it in the 2016--2024 comparison, which omits 2021. Per percentage point of pre-policy exposure, the estimated change in annual event probability is $-0.29$ percentage points (country-clustered 95\% interval $[-0.97,\ 0.38]$). It is $+0.12$ without Montenegro. The small number of events and concentration of exposure leave even the direction uncertain. In the post-2019 reconstruction, results depend on which products count, how exposure enters the model and whether EU candidates enter the sample. With the enacted product list, the reconstructed log estimates are positive and their country-clustered intervals include zero. Distinguishing legal authority from implementation leaves only two new authorizations and three applications after 2021.
 \end{abstract}
 
+\smallskip
+\noindent\textbf{Acknowledgements.} [To be completed by the author.]
+
+\noindent The views expressed here are the author's own.
+
+\noindent\textbf{Data availability.} Carbon pricing data come from the public \href{https://carbonpricingdashboard.worldbank.org/}{World Bank Carbon Pricing Dashboard}. Trade data come from CEPII's BACI database. The replication package includes prepared inputs, code and the event audit.
+
 \newpage
+\section{Introduction}
 
-% ============================================================================
-% SECTION 1 — INTRODUCTION
-% ============================================================================
-\section{Introduction}\label{sec:intro}
+Consider a steel producer selling to the European Union. If the producer pays an eligible carbon price at home, the importer can claim a reduction in the CBAM certificates due on those emissions, taking rebates and compensation into account \citep[Article~9]{CBAM2023}. The exporting government may therefore have an incentive to collect revenue at home. If it extends the price to plants serving domestic markets, the policy can reach emissions well beyond the goods that cross the border. Did governments with more at stake move sooner?
 
-The European Union's Carbon Border Adjustment Mechanism (CBAM) links the carbon cost of covered imports to the EU emissions trading system. Article~9 allows an authorised declarant to reduce the number of certificates it must surrender to account for an eligible carbon price paid abroad, after taking relevant rebates and compensation into account \citep[Article~9]{CBAM2023}. The Commission's July 2021 proposal included a version of this provision \citep[Article~9]{CBAMProposal2021}. The deduction gives trading partners a potential incentive to introduce or extend domestic carbon pricing where it would reduce the border obligation. We examine whether economies more exposed to the proposal moved sooner toward national carbon pricing, and how industry coverage appears in the records of those instruments.
+The distinction between preventing leakage and encouraging other governments to price carbon matters for the global reach of the policy \citep{Mehling2025}. \citet{ClausingWolfram2023} compare the incentives under border adjustments, climate clubs and subsidy competition. In the coalition model of \citet{Beaufils2026}, additional countries adopt carbon pricing and the emissions savings from cooperation exceed the direct reduction in leakage. The timing of legislation is an empirical question even when the gains from cooperation are large.
 
-We measure exposure as the average 2014--2018 share of each economy's worldwide merchandise exports that went to the EU27 in products within the proposal's scope. We map that scope to 248 HS2012 codes and hold exposure fixed throughout the analysis. We follow 187 economies at risk of first recorded national development or implementation from 2016 through 2024, omitting 2021. The post-proposal period includes the start of transitional reporting in October 2023 and ends before the definitive phase began in January 2026 \citep[Articles~32 and 36]{CBAM2023}.\footnote{Certificate sales begin in February 2027, and the first declaration and surrender for 2026 imports are due on 30 September 2027 \citep{CBAMOmnibus2025}. As of 12 December 2026, the agreement to extend coverage to selected downstream goods from 2028 was provisional and awaited formal adoption \citep{CBAMDownstreamDeal2026}.}
+A firm can redirect sales while a government is still drafting legislation. Evidence from Turkish and Thai exporters points to changes in destinations and product mix after the proposal \citep{Aytun2026,Tontiwachwutthikul2025}. To collect a carbon tax or operate a trading system, a government must resolve who pays, establish a way to measure emissions and secure political support. The July 2021 proposal already contemplated credit for carbon prices paid abroad \citep{CBAMProposal2021}. An early response might appear in consideration of a proposal years before the first payment.
 
-With seven recorded first events on each side of the proposal, the estimated change in the annual first-event probability gradient is $-0.29$ percentage points per percentage point of exposure (95\% CI $[-0.97,\ 0.38]$). It becomes $+0.12$ when Montenegro is excluded (Table~\ref{tab:timing_main}). Montenegro recorded its first milestone in 2019 in the context of EU accession \citep[p.~30 of the PDF]{MontenegroBUR3}, while Mozambique, the most exposed economy under this measure, records no event and contributes substantially to identifying variation. The direction of the timing response remains uncertain. The comparison period already includes the early CBAM announcements of 2019, and exposure is correlated with other developments, including accession-related reforms.
+I examine two ways to look for that response. \citet{Bahi2026} ask whether countries more exposed to CBAM were more likely to have announced a policy after 2019. I reconstruct their comparison and document how product definitions, logarithms and EU candidacy affect the answer. I then ask when each economy first reached a milestone, using trade measured before 2019. The difference matters because a policy adopted in 2019 counts as an existing policy in every later year but can supply only one first event.
 
-The closest benchmark is the post-2019 analysis of \citet{Bahi2026}, which relates exposure averaged over 2014--2024 to whether a country had announced national carbon pricing. Our replication gives similar point estimates for its fixed-effects specifications (Appendix~\ref{app:bruegel_replication}). In the two static specifications for which we compute country-clustered standard errors, both confidence intervals span zero. The exposure coefficient also changes sign when EU candidates are excluded from our replication. The two comparisons use different milestones, exposure measures and outcomes. Both are sensitive to the inclusion of economies closely tied to the EU.
+The evidence through 2024 is too thin to establish acceleration or rule out a material response. Sections 2 and 3 describe the event audit and the timing test. Section 4 reports the results alongside the reconstruction and examines what an industry flag measures. Section 5 assesses precision and sensitivity. Section 6 sets out a follow-up for 2026--2028.
 
-Prior work distinguishes several ways the EU measure might affect its trading partners. \citet{Linsenmeier2023} document geographic patterns in adoption that predate CBAM. \citet{Mehling2025} examine the incentives CBAM creates for policy diffusion. \citet[Figure~2]{Clausing2024} report rising media attention in selected regions, and \citet{Otto2025} maps political responses across trading partners. These studies motivate distinguishing policy attention and alignment from recorded development and implementation.
+\section{What exposure and policy dates measure}
 
-Exporters can also adjust before their governments change policy. After the July 2021 proposal, more exposed Turkish firms had relatively lower EU-bound exports of covered goods and relatively higher exports of those goods elsewhere \citep[Table~2]{Aytun2026}. Evidence from Thailand shows some reallocation toward uncovered goods sold outside the EU \citep[Table~5]{Tontiwachwutthikul2025}. During transitional reporting, high-emission Indian steel exporters reduced EU-bound quantities and revenues relative to lower-emission firms \citep{Vriz2026}. Equilibrium simulations address a complementary question by tracing leakage and trade effects under alternative border-adjustment designs \citep{BelloraFontagne2022}. Our analysis examines whether differences in product-level trade exposure are associated with earlier national policy milestones and uses the World Bank instrument panel through 2026 to describe industry coverage \citep{WorldBank2025,WorldBank2026}. Of the 52 instruments first recorded as covering industry after 2016, 51 already did so in their first active coverage record.
+\subsection{Exposure before the proposal}
 
+For each exporter I divide exports of covered products to the EU27 by merchandise exports to the world in each year from 2014 to 2018. The exposure measure $E_i$ is the arithmetic mean of those five shares in percentage points. Both destinations and products are fixed. The years precede the July 2019 Political Guidelines and the December European Green Deal communication. I use BACI HS2012, vintage V202601 \citep{Gaulier2010}. The proposal's Annex I maps to 248 fully covered six-digit codes. The replication files trace each product through the EU tariff nomenclature and UN correlations.
 
-% ============================================================================
-% SECTION 2 — DATA AND MEASUREMENT
-% ============================================================================
-\section{Data and Measurement}\label{sec:data}
+Mozambique ranks first at 17.27\% and Montenegro second at 15.84\%. The measure gives equal weight to a dollar of exports from a low-emissions plant and a dollar from a high-emissions plant. Actual exposure to border costs also depends on emissions intensity, free allocation and eligible prices paid. The emissions and cost measures of \citet{SchulzAntipa2026} address that distinction. A high export share alone need not imply a large fiscal incentive.
 
-\subsection{Carbon Pricing Instrument Panel}\label{sec:cpi_panel}
+\subsection{Which date counts?}
 
-Our primary data source is the World Bank \textit{State and Trends of Carbon Pricing} data series \citep{WorldBank2025,WorldBank2026}. We construct a panel of 161 carbon pricing instruments (CPIs) across 11 annual editions from 2016 to 2026. For each instrument-year, we derive indicators for power, industry, road transport, aviation, shipping, buildings, waste, agriculture, and forestry from the coverage workbook. The master list gives the start years for consideration, development, and implementation. Among the 48 entrants with coverage records, the median gap between the master-list entry year defined in Section~\ref{sec:entrant_spec} and the first active coverage record is 0 years. Japan's national ETS has a 2023 development start and a first coverage record in 2026. The workbook records nominal USD prices at April~1 exchange rates.
-
-Industry coverage grew from 36 CPIs in 2016 to 79 in 2026---the largest absolute gain of any sector. Of the 52 CPIs whose records first show industry coverage after 2016, 51 already show industry coverage in their first active coverage record.
-
-We use the workbook flags to describe recorded coverage and official dates to discuss formal sectoral expansion. Section~\ref{sec:sectoral_results} illustrates this distinction for China's national ETS.
+I use the World Bank Carbon Pricing Dashboard registry for timing and annual coverage records through the 2026 edition for sector descriptions \citep{WorldBank2026}. The timing sample covers national taxes and trading systems with a defined instrument type and excludes extensions of the EU system to EEA countries. For each economy the combined endpoint is the earlier of first recorded development and implementation. Of the seven events before 2021, five are implementations. After 2021 five of seven are development records, all dated 2024.
 
 \begin{table}[!htbp]
-\centering
-\setstretch{1.03}\small\setlength{\tabcolsep}{4pt}
-\begin{threeparttable}
-\caption{Sector Coverage Counts by Year}\label{tab:descriptive}
-\begin{tabular}{lrrrrrrrrrrr}
+\centering\setstretch{1.04}\small\setlength{\tabcolsep}{4pt}
+\caption{From registry entries to national legal milestones}\label{tab:audit}
+\begin{tabular}{lrrrr}
 \toprule
-Sector & 2016 & 2017 & 2018 & 2019 & 2020 & 2021 & 2022 & 2023 & 2024 & 2025 & 2026 \\
+Economy & Exposure (\%) & First record & Authority & Application \\
 \midrule
-Power & 31 & 36 & 38 & 46 & 51 & 54 & 53 & 58 & 59 & 59 & 62 \\
-Industry & 36 & 40 & 41 & 51 & 55 & 59 & 67 & 72 & 72 & 75 & 79 \\
-Road transport & 19 & 23 & 24 & 30 & 31 & 34 & 36 & 38 & 35 & 32 & 32 \\
-Aviation & 14 & 16 & 17 & 21 & 23 & 23 & 24 & 26 & 23 & 21 & 22 \\
-Shipping & 8 & 8 & 9 & 14 & 16 & 19 & 18 & 20 & 18 & 17 & 18 \\
-Buildings & 26 & 30 & 31 & 35 & 36 & 38 & 42 & 45 & 45 & 46 & 47 \\
-Waste & 6 & 6 & 6 & 7 & 7 & 7 & 7 & 8 & 10 & 15 & 16 \\
-Agriculture & 12 & 14 & 15 & 18 & 19 & 20 & 25 & 26 & 28 & 31 & 31 \\
-Forestry & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 3 \\
+Chile & 0.28 & 2016 Dev. & 2014 & 2017 \\
+Colombia & 0.05 & 2017 Impl. & 2016 & 2017 \\
+Argentina & 0.08 & 2018 Impl. & 2017 & 2018 \\
+Canada & 0.11 & 2019 Impl. & 2018 & 2019 \\
+Montenegro & 15.84 & 2019 Dev. & 2019 & 2020 \\
+Singapore & 0.02 & 2019 Impl. & 2018 & 2019 \\
+South Africa & 0.64 & 2019 Impl. & 2019 & 2019 \\
+China & 0.27 & 2021 Impl. & 2020 & 2021 \\
+Indonesia & 0.08 & 2021 Dev. & 2021 & 2023 \\
+Nigeria & 0.02 & 2021 Impl. & -- & -- \\
+Andorra & 0.53 & 2022 Impl. & 2021 & 2022 \\
+Uruguay & 0.07 & 2022 Impl. & 2021 & 2022 \\
+Brazil & 0.70 & 2024 Dev. & 2024 & -- \\
+India & 0.90 & 2024 Dev. & 2022 & -- \\
+Malaysia & 0.09 & 2024 Dev. & -- & -- \\
+Türkiye & 2.31 & 2024 Dev. & 2025 & -- \\
+Viet Nam & 0.11 & 2024 Dev. & 2020 & -- \\
 \bottomrule
 \end{tabular}
-\begin{tablenotes}\small
-\item \textit{Note:} Count of CPIs with active sector coverage in each year. Source: World Bank State \& Trends of Carbon Pricing panel, 2016--2026.
-\end{tablenotes}
-\end{threeparttable}
+\par\smallskip
+\begin{minipage}{.96\linewidth}\footnotesize Dev. and Impl. identify the field triggering entry. A dash means no qualifying date documented through 2024. The audit includes dates outside the estimation window. The replication file \texttt{stage\_audit.csv} gives each legal instrument, date at source precision, pinpoint reference and URL.\end{minipage}
 \end{table}
 
-\subsection{CBAM Trade Exposure}\label{sec:exposure}
+I checked all 17 first entries from 2016 through 2024 against the sources listed in the audit. Legal authority is the first adopted law or national rule authorizing a specific pricing instrument. I use the year of that act, including the enabling laws in India and Viet Nam. A budget speech in Malaysia and a direction to design a tax in Nigeria fall short of that rule. Chile's 2014 law precedes the risk window. Andorra approved its law six days before the Commission proposal, while Uruguay legislated in November of the same year. Both leave the risk set during the omitted year.
 
-For the July 2021 analysis, exposure is the average 2014--2018 share of each economy's worldwide merchandise exports that went to EU27 destinations in products covered by the July 2021 proposal. We map Annex~I of the proposal to 248 fully covered HS2012 codes in the BACI bilateral trade data and hold the product scope and destination set fixed \citep{CBAMProposal2021,Gaulier2010}. Section~\ref{sec:robustness} reports sensitivity to the product scope of the original 2023 regulation \citep{CBAM2023}.
+Application starts with the first positive tax schedule, taxable emissions year or launch of mandatory trading. For Montenegro, the effective decree and registry start in 2020 proxy for application. The date of first payment remains uncertain. Indonesia's 2021 law authorized a tax, while the first system to operate was a power trading scheme in 2023. Nigeria's registry implementation lacks corroboration and I retain Nigeria at risk in the documentary series.
 
-Table~\ref{tab:exposure} ranks economies by the historical exposure measure used in the legacy specifications. It uses the project's legacy product list and counts exports to the EU27 and EEA-EFTA economies, plus the UK through 2019. The static measure averages the 2014--2024 annual shares. The separate Bruegel replication follows that study's fixed EU+EFTA destination set and exposure definition \citep{Bahi2026}.
+These two series correct dates among the reviewed entries. They can miss an earlier law in an economy with only a consideration record, a later entry or no registry entry. I keep the original combined measure as the reference for replication and show both documentary series alongside it. The separate registry fields also have distinct histories. In Canada and Colombia development appears after implementation, sometimes for a different instrument.
 
-\begin{table}[!htbp]
-\centering
-\setstretch{1.03}\small\setlength{\tabcolsep}{2pt}
-\begin{threeparttable}
-\caption{Top 20 Economies by Historical CBAM Trade Exposure}\label{tab:exposure}
-\begin{tabular}{@{}rlcr@{\hspace{0.8em}}rlcr@{}}
-\toprule
-Rank & Economy & ISO3 & \shortstack{Exposure\\(\%)} & Rank & Economy & ISO3 & \shortstack{Exposure\\(\%)} \\
-\midrule
-1 & Montenegro & MNE & 22.33 & 11 & Egypt & EGY & 4.12 \\
-2 & Mozambique & MOZ & 15.41 & 12 & Bahrain & BHR & 4.08 \\
-3 & Bosnia Herzegovina & BIH & 9.64 & 13 & Belarus & BLR & 3.78 \\
-4 & Albania & ALB & 8.15 & 14 & Türkiye & TUR & 3.12 \\
-5 & Ukraine & UKR & 7.67 & 15 & Tajikistan & TJK & 2.79 \\
-6 & Serbia & SRB & 7.65 & 16 & Russian Federation & RUS & 2.79 \\
-7 & North Macedonia & MKD & 6.92 & 17 & Bahamas & BHS & 2.40 \\
-8 & New Caledonia & NCL & 6.23 & 18 & Georgia & GEO & 2.38 \\
-9 & Armenia & ARM & 6.22 & 19 & Morocco & MAR & 1.99 \\
-10 & Rep. of Moldova & MDA & 4.81 & 20 & Turks and Caicos Isds & TCA & 1.94 \\
-\bottomrule
-\end{tabular}
-\begin{tablenotes}\small
-\item \textit{Note:} Historical exposure measure described above, averaged over 2014--2024. The July 2021 timing analysis uses a separate, fixed pre-policy measure.
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
+\section{A first-event comparison around July 2021}
 
-\subsection{Control Variables}\label{sec:controls}
-
-We include GDP per capita (constant 2015 USD) and total exports from the World Development Indicators \citep{WDI2025}, and government effectiveness, regulatory quality, rule of law, and control of corruption from the Worldwide Governance Indicators \citep{WGI2025}. We construct a composite WGI index as the simple mean of the four governance indicators. All controls are lagged one year to avoid simultaneity. Coverage spans 273 countries over 2015--2024.
-
-
-% ============================================================================
-% SECTION 3 — EMPIRICAL STRATEGY
-% ============================================================================
-\section{Empirical Strategy}\label{sec:strategy}
-
-We first examine whether the relationship between pre-policy EU trade exposure and entry into national carbon pricing changed after the Commission's July 2021 CBAM proposal. We then compare our evidence with the post-2019 Bruegel benchmark, describe the timing of recorded milestones, and examine industry coverage and prices among observed instruments.
-
-\subsection{Timing of First National Development or Implementation}\label{sec:timing_spec}
-
-The main comparison uses country-years from 2016 to 2024. An economy enters the risk set in 2016 if it has yet to record a national instrument under development or in force. The outcome is one in the first year in which either milestone occurs, and zero in earlier years at risk. Observation ends at that first event or at the end of 2024. Combining the two milestones allows an instrument to enter implementation without a separately recorded development date. We omit 2021 from the estimation because the master list records calendar years and the legislative proposal came on 14 July \citep{CBAMProposal2021}. Economies that reached either milestone in 2021 leave the risk set before 2022.
-
+Let $T_i$ be an economy's first year at the specified milestone. I estimate the annual probability of reaching it conditional on remaining at risk,
 \begin{equation}
-Y_{ct} = \lambda_t + \beta E_c^{\mathrm{pre}}
-  + \delta \bigl(E_c^{\mathrm{pre}} \times \mathbf{1}[t \geq 2022]\bigr)
-  + \varepsilon_{ct}.
-\label{eq:cbam_timing}
+  \Pr(T_i=t\mid T_i\geq t,E_i)
+  = \lambda_t + \beta E_i + \delta E_i\,\mathbf{1}\{t>2021\}.
 \end{equation}
+The year effects $\lambda_t$ allow common changes in the event rate. The pre-proposal slope is $\beta$ and the change is $\delta$. I report $100\delta$ in percentage points of annual probability. All economies face the same proposal date. Interpreting the slope change causally would require that, absent the proposal, the gradient among survivors would have remained stable. Selection across exposure levels complicates causal comparisons even under parallel trends \citep{CallawayContinuous2026}.
 
-\noindent We estimate Equation~\ref{eq:cbam_timing} as a linear probability model with calendar-year fixed effects $\lambda_t$. Exposure $E_c^{\mathrm{pre}}$ is the frozen 2014--2018 EU27 export share in percentage points, as defined in Section~\ref{sec:exposure}. We report $100\delta$, the post-proposal change in the annual first-event probability gradient in percentage points per percentage-point increase in exposure. The main specification uses no additional covariates. Calendar-year effects absorb shocks common to all economies. Interpreting the change as a response to CBAM would also require that other developments did not change the gradient with respect to exposure, and that changes in the composition of the risk set do not drive it. Accession-related reforms and disruptions to trade and energy markets may violate these conditions. We interpret the estimate as a change in the observed exposure gradient among economies still at risk \citep{CallawayContinuous2026}. The post-proposal window includes the start of transitional reporting in 2023 and ends before the definitive regime \citep{CBAM2023}.
+Of 196 exporters outside the EU27 and EFTA, nine had already reached the combined milestone before 2016. An economy contributes its event year and exits. I then omit 2021 because annual records cannot distinguish events around 14 July. Thus China, Indonesia and Nigeria leave the combined sample before 2022. Missing registry histories count as no recorded event. The trade universe includes territories and a residual category, so the 187 remaining exporters do not all have equal scope to make national policy.
 
-We report country-clustered confidence intervals, a null-imposed country-level wild bootstrap with 4,999 Webb-weight draws, and leave-one-event-country-out estimates. With few events, these checks assess how sensitive inference is to influential economies \citep{MacKinnonWebb2018}. We report the full sample, the sample excluding Montenegro, and the sample excluding the accession group used in the robustness section. Further checks vary the treatment of 2021 and the exposure window, omit electricity from the exposure measure, and account for broader EU27 trade using the pre-policy share of non-CBAM exports to EU27 destinations. We also assess the 2025 endpoint and add pre-policy income and governance controls as sensitivity checks.
+Each registry stage uses its own first date and risk set. Both documentary series start from the combined cohort and apply their own eligibility and exit dates. I stop in 2024 to match the audited window. A separate registry check adds 2025. The main contrast covers the start of transitional reporting in October 2023 and ends before the definitive phase in January 2026 \citep[Articles~32 and 36]{CBAM2023}.
 
-An annual complementary log-log model with the same exposure interaction checks sensitivity to the link function \citep{PrenticeGloeckler1978}. Its year-specific intercepts leave years with no events uninformative about the exposure slope, so those years are omitted from this fit. A country and year fixed-effects linear model uses the same exposure interaction and omits 2021. Its outcome records whether an economy has reached either milestone by each year, and its sample retains the full cohort of initially at-risk economies. The replication files also report year-by-year exposure interactions.
+The comparison years already include the 2019 policy debate. Accession reforms can affect the same economies as CBAM. The war in Ukraine also changed trading conditions unevenly. Year effects absorb common shocks but cannot separate these channels. As a sensitivity check I remove Albania, Bosnia and Herzegovina, Georgia, Kosovo, Moldova, Montenegro, North Macedonia, Serbia, T\"urkiye and Ukraine where present. This broad group includes economies granted candidacy after 2021. Removing them also removes some of the most exposed exporters.
 
-\subsection{Post-2019 Bruegel Comparison and Adoption Benchmarks}\label{sec:benchmark_spec}
+\section{Results}
 
-We replicate the specifications of \citet{Bahi2026} for the post-2019 period. The replication uses the study's EU+EFTA destination set and the announcement-stage outcome coded from its Table~A1. Our analysis window is 2016--2024. In the appendix, we report the replication with heteroskedasticity-robust standard errors, following the published Table~A2.
-
-The separate country-year benchmarks in Layer~A use the historical exposure measure described in Section~\ref{sec:exposure} and several adoption outcomes. The estimating equation is
-
-\begin{equation}
-Y_{c,t} = \alpha_c + \lambda_t + \beta \left( \overline{E}_c \times \mathbf{1}[t > \tau] \right) + \gamma' \mathbf{X}_{c,t-1} + \varepsilon_{c,t}
-\label{eq:benchmark}
-\end{equation}
-
-\noindent where $Y_{c,t}$ is a binary outcome for country $c$ in year $t$, $\alpha_c$ are country fixed effects, $\lambda_t$ are year fixed effects, $\overline{E}_c$ is the historical static exposure share, and $\mathbf{X}_{c,t-1}$ are lagged controls in the controlled specifications. Post years begin strictly after each milestone $\tau \in \{2019, 2021, 2023\}$. Standard errors are clustered at the country level. The panel covers 196 non-EU/EFTA exporting economies over 2016--2024 before conditioning on controls. Since $\overline{E}_c$ is a proportion, dividing $\hat{\beta}$ by 100 gives the change in the outcome probability per percentage-point increase in exposure.
-
-\subsection{Descriptive Models of Recorded Milestones (Layer B)}\label{sec:pipeline_spec}
-
-The country-year fixed-effects models compare indicators of whether an economy has recorded consideration, development, or implementation using static and annual historical exposure. The Cox models in Appendix~\ref{app:km} use a separate risk set for each milestone. Economies with the corresponding milestone recorded before 2016 are excluded. Remaining economies are followed from 2016 to their first recorded year for that milestone or to the end of 2024.
-
-\begin{equation}
-h_c(t) = h_0(t) \exp\left( \beta_1 E_c^{\text{pct}} + \beta_2 \log \text{GDP}_{c} + \beta_3 \text{WGI}_{c} \right)
-\label{eq:cox}
-\end{equation}
-
-\noindent where $h_c(t)$ is the hazard of the first record of the specified milestone, $E_c^{\text{pct}}$ is average 2014--2024 exposure in percentage points, and GDP per capita and governance use lagged values from the 2018 panel rows. The Cox fits use a ridge penalty of 0.01 and Efron's method for tied event years. The legacy discrete-time complementary log-log specification uses annual exposure, lagged covariates, and duration indicators. Including all duration indicators alongside the intercept makes that design rank deficient. Both models estimate exposure associations across the observation window, with no exposure interaction at the July 2021 proposal.
-
-\subsection{Entrant-Level Sectoral Design (Layer C)}\label{sec:entrant_spec}
-
-We group national and subnational carbon taxes and emissions trading systems by their master-list entry year from 2016 through 2024. Entry is the recorded start of development where available and the instrument start year otherwise. We exclude instruments already recorded as under development or implemented before their assigned entry year. For each entrant we use the first active coverage record at or after that year, drawing on editions through 2026. We report the number with coverage records in each cohort and show how the comparison depends on the missing records. Appendix~\ref{app:panel_coverage} reports the legacy instrument-level regression as a descriptive check.
-
-\subsection{Descriptive Price Comparisons (Layer D)}\label{sec:price_spec}
-
-We relate prices for national instruments in force in 2016--2024 to the historical exposure share. The sample includes instrument-years with a positive reported price and the data required for estimation. The workbook reports headline prices converted to nominal USD at April~1 exchange rates. Article~9 deductions are based on an eligible carbon price for the embedded emissions, taking relevant rebates and compensation into account \citep{CBAMArt9Reg2026}.
-
-
-% ============================================================================
-% SECTION 4 — RESULTS
-% ============================================================================
-\section{Results}\label{sec:results}
-
-\subsection{Timing Evidence around the July 2021 Proposal}\label{sec:timing_results}
-
-We find no detectable change in the annual first-event probability gradient after the July 2021 proposal. Under the 248-code proposal scope, the full-sample estimate is $-0.29$ percentage points per percentage point of exposure (95\% CI $[-0.97,\ 0.38]$). The estimate changes sign when Montenegro is excluded, and identifying variation is concentrated in a few economies. The implementation-only comparison contains three post-proposal events. These estimates leave the magnitude and direction of any timing response uncertain.
+\subsection{What the timing test can tell us}
 
 \begin{table}[!htbp]
-\centering
-\setstretch{1.03}\small\setlength{\tabcolsep}{2.5pt}
-\begin{threeparttable}
-\caption{Change in the Exposure Gradient after the July 2021 Proposal}\label{tab:timing_main}
-\begin{tabular}{@{}lrrrcr@{}}
+\centering\setstretch{1.04}\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Changes in the annual probability of a first national milestone}\label{tab:timing}
+\begin{tabular}{lrrrrcr}
 \toprule
-Sample & Economies & \shortstack{Events\\before/after} & Estimate & 95\% CI & \shortstack{Bootstrap\\$p$-value} \\
+Outcome & Economies & Years & Events & Change & Clustered 95\% CI & Webb $p$ \\
 \midrule
-Full sample & 187 & 7/7 & $-0.292$ & $[-0.968,\ 0.384]$ & 0.68 \\
-Excluding Montenegro & 186 & 6/7 & $0.120$ & $[-0.177,\ 0.417]$ & 0.45 \\
-Excluding accession group & 180 & 6/6 & $0.064$ & $[-0.153,\ 0.280]$ & 0.51 \\
+Combined registry & 187 & 1449 & 7/7 & $-0.292$ & $[-0.968,\ 0.384]$ & 0.682 \\
+\quad Without Montenegro & 186 & 1445 & 6/7 & $+0.120$ & $[-0.177,\ 0.417]$ & 0.447 \\
+\quad Without accession group & 180 & 1397 & 6/6 & $+0.064$ & $[-0.153,\ 0.280]$ & 0.512 \\
+Consideration & 185 & 1371 & 14/13 & $+0.683$ & $[-1.288,\ 2.655]$ & 0.567 \\
+Development & 196 & 1553 & 2/9 & $-0.048$ & $[-0.949,\ 0.852]$ & 0.903 \\
+Implementation & 187 & 1453 & 7/3 & $-0.377$ & $[-1.007,\ 0.254]$ & 0.558 \\
+Legal authority & 186 & 1440 & 8/2 & $-0.299$ & $[-0.971,\ 0.374]$ & 0.970 \\
+First application & 187 & 1456 & 7/3 & $-0.376$ & $[-1.006,\ 0.254]$ & 0.576 \\
 \bottomrule
 \end{tabular}
-\begin{tablenotes}\small
-\item \textit{Note:} The estimate is the change in the annual first-event probability gradient, in percentage points per percentage point of 2014--2018 EU27 export exposure under the July 2021 proposal scope (248 HS2012 codes). Events are first recorded national development or implementation. The comparison omits 2021 and economies with a 2021 event exit the subsequent risk set. Confidence intervals are clustered by economy. Bootstrap $p$-values use 4,999 null-imposed Webb-weight draws clustered by economy.
-\end{tablenotes}
-\end{threeparttable}
+\par\smallskip
+\begin{minipage}{.96\linewidth}\footnotesize Years count economy-years at risk. Events are counts before and after 2021. Changes are percentage points of annual probability per percentage point of exposure. Each row uses a separate risk set. The first six rows use registry fields. The last two use the dates in Table~\ref{tab:audit}.\end{minipage}
 \end{table}
 
-\subsection{Benchmark Results (Layer A)}\label{sec:benchmark_results}
+The combined probability slope falls from $+0.337$ to $+0.045$ percentage points per point of exposure. The change of $-0.29$ has a nominal 95\% interval of $[-0.97,\ 0.38]$. Excluding Montenegro gives $+0.12$. Its December 2019 climate law preceded the proposal and its implementing decree formed part of EU accession work \citep{MontenegroBUR3}. With only two post-proposal authorizations, India and Brazil, the audit provides little independent information on the direction of change.
 
-Table~\ref{tab:benchmark} presents the Bruegel-comparable benchmark. With controls, the Post-2019 exposure$\times$post estimate for \texttt{any\_cpi\_active} is 1.0433, or 0.01043 per percentage point of exposure. The table reports standard errors for each outcome and milestone.
+The choice of inference matters even within one sample. Without Montenegro the authority estimate is $+0.120$. The clustered test gives $p=0.078$ and the wild bootstrap gives $p=0.021$. With only two later events I would put little weight on crossing a conventional significance threshold in this subsample.
 
-We replicate the core specifications of \citet{Bahi2026} using their exposure definition and our 2016--2024 panel. Table~\ref{tab:bruegel_replication} reports the comparison. The largest absolute difference from the published fixed-effects estimates (columns 2--6 of their Table~A2) is 0.0021. In the two-group comparison in their Table~A4, the replicated exposure coefficients are larger for the pooled high- and upper-middle-income group. Eight of the 15 economies with the highest historical exposure in Table~\ref{tab:exposure} are EU candidates. Excluding the candidates reverses the sign of the exposure coefficient in our replication of Table~A3 (columns 3, 6, and 9), while the published estimates for those specifications are small and positive. Accession-related reforms therefore remain a competing explanation for the benchmark association.
+The way an event enters the outcome also matters. In a fixed cohort, replacing the annual event with an indicator that stays on after entry and adding economy fixed effects gives $+0.79$. Montenegro contributes zeros in 2016--2018 and ones in every year after 2021. Its 2019 law therefore raises the post-period average relative to the pre-period average. In the first-event model that same law raises the pre-period slope and Montenegro then exits. The two estimates answer different questions.
+
+\subsection{Reconstructing Bruegel's post-2019 comparison}
+
+I reconstruct Tables A2 and A3 of \citet{Bahi2026} on 2016--2024 data. Their panel runs from 2014 through 2025 and covers 163 economies. I use the earliest year in their Table A1 for each economy and keep the announcement indicator on thereafter. The exposure numerator uses EU27 and EFTA destinations throughout. I express the share in percentage points before taking logs. Static exposure averages 2014--2024 shares, so it includes trade after the announcement. Annual and lagged fits include the corresponding exposure main effect. The post indicator starts in 2020.
+
+The original reconstruction used 271 codes. Seventeen were absent from the BACI dictionary and 44 fully covered codes were missing. The enacted 2023 concordance includes 274 fully covered codes and ten partly covered ones. Counting all ten gives shares of 24.20\%, 15.01\%, 13.44\% for Montenegro, Mozambique and Bosnia and Herzegovina, respectively. These agree with the published rounded values. Three matches cannot establish identical product choices or samples.
+
+In A2 column 3 the published static interaction is 0.015. I obtain 0.0148 with a country-clustered interval of $[-0.0100,\ 0.0396]$. Table~\ref{tab:steps} then holds the announcement series, country and year effects and controls fixed. Controls are lagged log income per capita, log exports and four governance indicators covering corruption, government effectiveness, regulatory quality and rule of law \citep{WDI2025,WGI2025}.
 
 \begin{table}[!htbp]
-\centering
-\setstretch{1.03}\small\setlength{\tabcolsep}{4pt}
-\begin{threeparttable}
-\caption{Benchmark Results: CBAM Exposure and Carbon Pricing Adoption}\label{tab:benchmark}
-\begin{tabular}{lcccccc}
+\centering\setstretch{1.04}\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Reconstructing Bruegel Table A3, columns 3, 6 and 9}\label{tab:steps}
+\begin{tabular}{llrrcc}
 \toprule
-Outcome & \multicolumn{2}{c}{Post-2019} & \multicolumn{2}{c}{Post-2021} & \multicolumn{2}{c}{Post-2023} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
- & No controls & Controls & No controls & Controls & No controls & Controls \\
+Exposure & Change & $N$ & Estimate & Robust 95\% CI & Clustered 95\% CI \\
 \midrule
-Announced & 1.0586 & 0.8393 & 1.1478 & 0.8862 & 1.1333 & 0.7533 \\
- & (0.6691) & (0.7075) & (0.8062) & (0.8079) & (0.8270) & (0.8182) \\
-\addlinespace
-Active & 1.1187 & 1.0433 & 0.6492 & 0.5289 & 0.5537 & 0.3389 \\
- & (0.9967) & (1.0668) & (0.6863) & (0.7491) & (0.5267) & (0.5782) \\
-\addlinespace
-Implemented & 1.5675 & 1.5872 & 0.9184 & 0.8925 & 0.6431 & 0.5682 \\
- & (1.3204) & (1.3905) & (0.9119) & (0.9747) & (0.6974) & (0.7468) \\
-\addlinespace
-Observations & \textit{N=1764} & \textit{N=1304} & \textit{N=1764} & \textit{N=1304} & \textit{N=1764} & \textit{N=1304} \\
+Static & Original list, levels & 1218 & $-0.0075$ & $[-0.0125,\ -0.0024]$ & $[-0.0172,\ 0.0023]$ \\
+ & Enacted list, levels & 1218 & $-0.0064$ & $[-0.0116,\ -0.0013]$ & $[-0.0160,\ 0.0031]$ \\
+ & Positive only, levels & 1218 & $-0.0064$ & $[-0.0116,\ -0.0013]$ & $[-0.0160,\ 0.0031]$ \\
+ & Natural log & 1218 & $+0.0034$ & $[-0.0033,\ 0.0102]$ & $[-0.0092,\ 0.0160]$ \\
+ & Omit candidate-years & 1243 & $+0.0025$ & $[-0.0038,\ 0.0088]$ & $[-0.0092,\ 0.0142]$ \\
+ & Keep all years & 1299 & $+0.0076$ & $[0.0004,\ 0.0148]$ & $[-0.0086,\ 0.0238]$ \\
+Annual & Original list, levels & 1218 & $-0.0057$ & $[-0.0105,\ -0.0008]$ & $[-0.0153,\ 0.0039]$ \\
+ & Enacted list, levels & 1218 & $-0.0057$ & $[-0.0108,\ -0.0007]$ & $[-0.0153,\ 0.0038]$ \\
+ & Positive only, levels & 1196 & $-0.0060$ & $[-0.0111,\ -0.0009]$ & $[-0.0157,\ 0.0037]$ \\
+ & Natural log & 1196 & $+0.0048$ & $[-0.0004,\ 0.0101]$ & $[-0.0047,\ 0.0143]$ \\
+ & Omit candidate-years & 1221 & $+0.0040$ & $[-0.0009,\ 0.0089]$ & $[-0.0049,\ 0.0129]$ \\
+ & Keep all years & 1277 & $+0.0078$ & $[0.0021,\ 0.0135]$ & $[-0.0048,\ 0.0204]$ \\
+Lagged & Original list, levels & 1218 & $-0.0062$ & $[-0.0109,\ -0.0014]$ & $[-0.0159,\ 0.0035]$ \\
+ & Enacted list, levels & 1218 & $-0.0064$ & $[-0.0114,\ -0.0014]$ & $[-0.0158,\ 0.0031]$ \\
+ & Positive only, levels & 1195 & $-0.0065$ & $[-0.0116,\ -0.0015]$ & $[-0.0161,\ 0.0031]$ \\
+ & Natural log & 1195 & $+0.0043$ & $[-0.0010,\ 0.0095]$ & $[-0.0049,\ 0.0135]$ \\
+ & Omit candidate-years & 1220 & $+0.0035$ & $[-0.0014,\ 0.0085]$ & $[-0.0051,\ 0.0122]$ \\
+ & Keep all years & 1276 & $+0.0074$ & $[0.0016,\ 0.0131]$ & $[-0.0051,\ 0.0198]$ \\
 \bottomrule
 \end{tabular}
-\begin{tablenotes}\small
-\item \textit{Note:} Dependent variable: binary indicator at country-year level. Sample: 196 non-EU/EFTA countries, 2016--2024 ($N=1{,}764$; $N=1{,}304$ with controls). Exposure measured as proportion (0--1); divide coefficients by 100 for per-percentage-point interpretation consistent with \citet{Bahi2026}. Standard errors clustered at country level in parentheses. *** $p<0.01$ ** $p<0.05$ * $p<0.1$.
-\end{tablenotes}
-\end{threeparttable}
+\par\smallskip
+\begin{minipage}{.96\linewidth}\footnotesize Changes accumulate within each block. Rows 1 to 4 exclude all years of nine candidates. Row 5 excludes years from formal candidacy onward. Row 6 restores those years. All rows include the same controls and fixed effects. Estimates are probability units per exposure point in levels or per log unit. The last column clusters by economy.\end{minipage}
 \end{table}
 
-Table~\ref{tab:sectoral} extends the benchmark to industry-specific outcomes. The coefficients are larger than those for \texttt{any\_cpi\_active}, with wide confidence intervals. The recorded-coverage outcome and the outcome that also requires recorded development or implementation yield identical estimates in this sample. Section~\ref{sec:sectoral_results} examines industry coverage directly in the instrument records.
+Published A3 columns 3, 6 and 9 use log exposure and report $+0.005$, $+0.007$ and $+0.005$. With the enacted list I also obtain positive estimates whether I exclude candidates throughout or only from the year they gain status. In levels the static estimate moves from $+0.0148$ with all economies to $-0.0064$ without candidates. Restricting the log comparison to observations with positive trade under both lists gives negative estimates with the original products and positive estimates with the enacted products. Product coverage and functional form both matter.
+
+The nine candidates are the group in Section 3 apart from Kosovo. For Bosnia and Herzegovina, Moldova and Ukraine I remove years from 2022, and for Georgia from 2023. The other five were candidates before the panel starts. I cannot verify the authors' exact zero or exclusion rule. The files also compare logs of one plus the historical percentage share with and without zeros. None of the country-clustered intervals in Table~\ref{tab:steps} excludes zero. This inference applies to the reconstructed panel.
+
+\subsection{Can an industry flag identify a change in design?}
+
+Of the instruments with a first active coverage record after 2016, 51 of 56 include industry in that record. Among those already active in 2016, 36 of 39 include industry. The national comparisons are 23 of 25 and 21 of 23, respectively. Both denominators include instruments that never cover industry.
+
+A separate comparison groups instruments by registry development year or, if missing, start year. It uses the first active coverage record at or after that date. Assigning all missing records first to exclusion and then to inclusion gives bounds of 88--92\% for 2016--2020 entrants and 63--96\% for 2022--2024 entrants. These bounds leave the direction of any change open.
+
+A broad industry flag can include fuel use while leaving the treatment of process emissions unresolved. China first shows industry in 2023 in the coverage panel. The formal extension to steel, cement and aluminium smelting was announced in March 2025 for a first emissions year of 2024 \citep{ChinaMEE2025}. The harmonized sector histories in \citet{DolphinXiahou2022} offer a way to compare coverage. Testing the Article~9 incentive also requires product-level emissions, allocations and evidence of actual payment.
+
+\section{Precision and sensitivity}
+
+The high-exposure group, defined here as at least one percentage point, contributes 1 event in 72 risk-years after 2021. At the observed rate, doubling the hazard would mean about two expected events over the same risk-years. A rough minimum detectable slope change for 80\% power at a two-sided 5\% level is $(1.96+0.84)$ times the estimated clustered standard error. That gives 0.96 percentage points per exposure point in the full sample and 0.42 without Montenegro. This normal approximation holds the observed standard error fixed. It illustrates scale and cannot guarantee power in a sample this sparse.
+
+Montenegro accounts for 82\% of the sum of squared country scores for the interaction. Mozambique records no event but supplies 46\% of the interaction's variation after removing year effects and exposure. The inverse sum of squared country shares of that variation is only 4.0. This concentration makes nominal interval coverage doubtful. A country-level wild bootstrap imposing the null with 4,999 Webb draws gives $p=0.682$ for the combined estimate. Even a wild bootstrap can be unreliable when very few clusters drive the result \citep{MacKinnonWebb2018}.
 
 \begin{table}[!htbp]
-\centering
-\setstretch{1.03}\small\setlength{\tabcolsep}{4pt}
-\begin{threeparttable}
-\caption{Sectoral Extension: Industry-Specific Adoption Outcomes}\label{tab:sectoral}
-\begin{tabular}{lcccccc}
+\centering\setstretch{1.04}\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Exposure form and a pre-proposal placebo}\label{tab:checks}
+\begin{tabular}{lrcrc}
 \toprule
-Outcome & \multicolumn{2}{c}{Post-2019} & \multicolumn{2}{c}{Post-2021} & \multicolumn{2}{c}{Post-2023} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
- & No controls & Controls & No controls & Controls & No controls & Controls \\
+Measure & Full & Clustered 95\% CI & No Montenegro & Clustered 95\% CI \\
 \midrule
-Observed & 1.8286 & 1.8065 & 1.2963 & 1.2315 & 1.4052* & 1.3315 \\
- & (1.2372) & (1.3142) & (0.8078) & (0.8679) & (0.7777) & (0.8095) \\
-\addlinespace
-Active & 1.8286 & 1.8065 & 1.2963 & 1.2315 & 1.4052* & 1.3315 \\
- & (1.2372) & (1.3142) & (0.8078) & (0.8679) & (0.7777) & (0.8095) \\
-\addlinespace
-Observations & \textit{N=1764} & \textit{N=1304} & \textit{N=1764} & \textit{N=1304} & \textit{N=1764} & \textit{N=1304} \\
+Linear & $-0.292$ & $[-0.968,\ 0.384]$ & $+0.120$ & $[-0.177,\ 0.417]$ \\
+$\ln(1+E)$ & $+0.199$ & $[-2.339,\ 2.736]$ & $+1.245$ & $[-0.617,\ 3.108]$ \\
+Top quarter & $+1.826$ & $[-1.925,\ 5.578]$ & $+2.272$ & $[-1.380,\ 5.923]$ \\
+2018 placebo & $+1.096$ & $[-0.976,\ 3.168]$ & $-0.012$ & $[-0.169,\ 0.146]$ \\
 \bottomrule
 \end{tabular}
-\begin{tablenotes}\small
-\item \textit{Note:} Dependent variable: binary indicator for whether the country has at least one CPI covering industry. Same sample and specification as Table~\ref{tab:benchmark}. Standard errors clustered at country level in parentheses. *** $p<0.01$ ** $p<0.05$ * $p<0.1$.
-\end{tablenotes}
-\end{threeparttable}
+\par\smallskip
+\begin{minipage}{.96\linewidth}\footnotesize Annual probability in percentage points per unit of the stated measure. The binary estimate compares the top quarter with the rest. The placebo uses linear exposure and compares 2019--2020 with 2016--2017, omitting 2018.\end{minipage}
 \end{table}
 
-\subsection{Timing of Recorded Milestones (Layer B)}\label{sec:pipeline_results}
-
-The legacy event-history models describe the timing of first recorded consideration, development, and implementation over 2016--2024. Each milestone uses a separate risk set, and four economies record development after implementation. Eight of the 12 development events occur in 2024. In the penalized Cox models, excluding Montenegro changes the development hazard ratio from 1.21 to 1.12 and the implementation hazard ratio from 1.13 to 0.85 per percentage point of historical export exposure. The models use trade averaged over 2014--2024 and describe differences across the full window. Section~\ref{sec:timing_results} estimates the change around the July 2021 proposal.
-
-Table~\ref{tab:twfe_comparison} reports the corresponding cumulative milestone outcomes under annual and static historical exposure. The development estimates are larger relative to their standard errors with annual exposure. The annual destination set changes in 2020, the first year after the 2019 cutoff, which complicates interpretation of that comparison.
-
-\begin{table}[!htbp]
-\centering
-\setstretch{1.03}\small\setlength{\tabcolsep}{2.7pt}
-\begin{threeparttable}
-\caption{Recorded Milestones by Historical Exposure Measure}\label{tab:twfe_comparison}
-\begin{tabular}{lcccccc}
-\toprule
-Outcome & \multicolumn{2}{c}{Post-2019} & \multicolumn{2}{c}{Post-2021} & \multicolumn{2}{c}{Post-2023} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
- & Static & Annual & Static & Annual & Static & Annual \\
-\midrule
-Ever considered & 0.8393 & 0.5273 & 0.8862 & 0.5885 & 0.7533 & 0.6822 \\
- & (0.7075) & (0.3638) & (0.8079) & (0.3845) & (0.8182) & (0.7116) \\
-\addlinespace
-Ever developing & 1.4472 & 1.0614** & 1.0033 & 0.8667*** & 1.0708 & 1.1541** \\
- & (0.9553) & (0.4864) & (0.6358) & (0.2982) & (0.7546) & (0.5548) \\
-\addlinespace
-Ever implemented & 1.5872 & 1.2160 & 0.8925 & 0.9270* & 0.5682 & 0.8245 \\
- & (1.3905) & (0.7505) & (0.9747) & (0.5284) & (0.7468) & (0.6497) \\
-\addlinespace
-Observations & \textit{N=1304} & \textit{N=1304} & \textit{N=1304} & \textit{N=1304} & \textit{N=1304} & \textit{N=1304} \\
-\bottomrule
-\end{tabular}
-\begin{tablenotes}\small
-\item \textit{Note:} Static exposure averages annual exposure over 2014--2024. Annual exposure uses the historical EU27 and EEA-EFTA destination set, with UK trade included through 2019. All regressions include country and year fixed effects and lagged GDP per capita, exports, and governance controls. Country-clustered standard errors in parentheses. *** $p<0.01$ ** $p<0.05$ * $p<0.1$.
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
-
-\FloatBarrier
-\subsection{Sectoral Design Results (Layer C)}\label{sec:sectoral_results}
-
-Industry coverage was common among entrants with coverage records before and after the European Commission's July 2021 CBAM proposal (Table~\ref{tab:entrant_desc}). Coverage records were missing for 1 of 25 entrants in 2016--2020, 2 of 8 in 2021, and 9 of 27 in 2022--2024. If all entrants with missing records are assumed to exclude industry, or all are assumed to cover it, the resulting bounds are 88--92\% for the earlier cohorts and 63--96\% for the later cohorts. The cohort comparison therefore leaves open whether industry coverage became more common after the proposal.
-
-\begin{table}[!htbp]
-\centering
-\setstretch{1.03}\small\setlength{\tabcolsep}{8pt}
-\begin{threeparttable}
-\caption{Industry Coverage by Instrument Entry Cohort}\label{tab:entrant_desc}
-\begin{tabular}{lrrr}
-\toprule
-Entry cohort & Total entrants & \shortstack[r]{With coverage\\records} & \shortstack[r]{Cover industry in\\first active record} \\
-\midrule
-2016--2020 & 25 & 24 & 22 of 24 \\
-2021 & 8 & 6 & 5 of 6 \\
-2022--2024 & 27 & 18 & 17 of 18 \\
-\bottomrule
-\end{tabular}
-\begin{tablenotes}\small
-\item \textit{Note.} The sample includes national and subnational emissions trading systems and carbon taxes. Entry year is the master-list development start year where available and the instrument start year otherwise. Coverage is measured in the first active record at or after entry, using editions through 2026. The proposal year is shown separately because the entry dates are annual.
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
-
-In the broader 2016--2026 instrument panel, 51 of the 52 instruments whose records first show industry coverage after 2016 already cover industry in their first active coverage record. That record can postdate legal inception. China's national ETS is the only instrument whose records show it adding industry after an earlier active record without industry. The workbook first flags industry in its 2023 edition. China's Ministry of Ecology and Environment publicly released the formal expansion to steel, cement and aluminium smelting on 26 March 2025 and designated 2024 as the first emissions year subject to compliance \citep{ChinaMEE2025,ChinaMEE2026}. The observed coverage histories leave little scope to estimate changes in sectoral design within existing instruments.
-
-\subsection{Price Results (Layer D)}\label{sec:price_results}
-
-In the national model for log nominal USD prices, the post-2021 exposure interaction reverses sign when Ukraine is excluded. The estimate is $+33.02$ (SE 5.44, 115 instrument-years in 19 countries) with Ukraine and $-11.53$ (SE 22.60, 106 instrument-years in 18 countries) without it. Appendix~\ref{app:prices} reports the descriptive price regressions.
-
-
-% ============================================================================
-% SECTION 5 — ROBUSTNESS
-% ============================================================================
-\section{Robustness}\label{sec:robustness}
-
-The ten checks in Table~\ref{tab:timing_sensitivities} all yield negative estimates with confidence intervals that include zero. Using the original 2023 Annex~I gives 274 fully covered HS2012 codes, or 284 including partial coverage \citep{CBAM2023}. Both enacted-scope measures retain the EU27 destinations and the 2014--2018 trade window. Extending the sample through 2025 adds three post-proposal events.
+Taking logs after adding one reduces the influence of the largest shares. The indicator uses a fixed 75th percentile of 0.206 points across all exporters. Both estimates are positive with Montenegro included. Their units differ from the linear estimate. A fictitious proposal in 2018 places Montenegro's law in the later period. The contrast changes sharply when Montenegro leaves the sample. With so few events and actual policy discussion starting in 2019, this exercise cannot establish a stable pre-trend.
 
 \begin{table}[!htbp]
 \centering
@@ -396,253 +263,67 @@ Extend through 2025 & 7/10 & $-0.050$ & $[-0.895,\ 0.795]$ \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\small
-\item \textit{Note.} Estimates report the post-proposal change in the annual first-event probability gradient, in percentage points per percentage point of exposure. Confidence intervals are clustered by economy. All rows use the full eligible sample of 187 economies except the controls row (157 economies). Using that same sample without controls gives $-0.303$. The comparison otherwise follows Table~\ref{tab:timing_main}.
+\item \textit{Note.} Estimates report the post-proposal change in the annual first-event probability gradient, in percentage points per percentage point of exposure. Confidence intervals are clustered by economy. All rows use the full eligible sample of 187 economies except the controls row (157 economies). Using that same sample without controls gives $-0.303$. The comparison otherwise follows Table~\ref{tab:timing}.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
 
-Keeping Nigeria at risk after 2021 gives an estimate of $-0.291$. Dating Andorra's first milestone to its 2021 law places it in the omitted proposal year and yields $-0.290$.\footnote{Nigeria's \href{https://faolex.fao.org/docs/pdf/NIG208055.pdf}{Climate Change Act, section 4(i)}, directs development of a carbon tax. Andorra's \href{https://portaljuridicandorra.ad/L2021019}{Law 19/2021} sets positive carbon tax rates from 2022.}
+\FloatBarrier
+\section{Conclusion}
 
-Of the 14 economies with events in the main comparison, Montenegro is the only one whose exclusion reverses the sign. Omitting each other event economy in turn gives estimates between $-0.395$ and $-0.262$. In the complementary log-log model, the ratio of the post- to pre-proposal hazard ratios per percentage point of exposure is 0.88 (95\% CI $[0.74,\ 1.05]$) in the full sample and 1.49 ($[0.83,\ 2.67]$) without Montenegro. The accession-group check in Table~\ref{tab:timing_main} removes seven at-risk economies. The group also includes Albania and Ukraine, which implemented national instruments before 2016, and Kosovo, a potential candidate absent from the exposure data.
+A positive association between exposure and the stock of announced policies can coexist with little information about when a government first acts. The reconstructed post-2019 estimates depend on product scope, functional form and candidate inclusion. Allowing outcomes within countries to be correlated leaves wide intervals. The proposal comparison has too few events to distinguish a meaningful acceleration from no response. The coverage data also leave open whether governments redesigned instruments to price emissions from the products facing CBAM.
 
-In the fixed-cohort cumulative-incidence model, the change in the exposure gradient is \(0.793\) in the full sample, \(-0.371\) without Montenegro, and \(-0.345\) without the accession group, in percentage points per percentage point of exposure. The signs reverse relative to the annual first-event estimates, and all three 95\% confidence intervals include zero.
+For a follow-up I would freeze the same proposal exposure and track all eligible economies through 2028. Before inspecting outcomes I would specify separate dates for legal authority, first application and first verified payment, search official sources even where the registry is blank and archive the evidence. I would compare the 2026--2028 gradients with 2022--2025, rebuilding the risk set through 2025 for each stage. I would report linear and log specifications, country influence and accession sensitivity together. A separate sector comparison would record covered processes, free allocation and rebates to test whether the price paid could reduce a border obligation.
 
-Appendix~\ref{app:robustness} reports checks on the separate Layer~A benchmark, which follows country-year pricing status and starts its post period in 2022. The replication files report the full timing checks.
-
-
-% ============================================================================
-% SECTION 6 — CONCLUSION
-% ============================================================================
-\begin{samepage}
-\section{Conclusion}\label{sec:conclusion}
-
-Through 2024, we detect no change after the July 2021 proposal in the relationship between export exposure and first recorded national carbon pricing milestones. The full-sample estimate is negative and becomes positive when Montenegro is excluded. With seven events on each side of the proposal and identifying variation concentrated in a few economies, the data leave the direction and magnitude of any response uncertain. The implementation-only comparison has three post-proposal events. The separate post-2019 replication also depends on country composition, with a sign reversal when EU candidates are excluded. These sensitivities make accession-related reforms an important competing explanation.
-
-The recorded milestones span different stages of policy development. Five of the seven post-proposal first events record development, compared with two of seven before the proposal. In the broader instrument panel, nearly all instruments that first record industry coverage after 2016 already cover industry at their first active coverage observation. This pattern leaves little within-instrument variation for studying sectoral expansion.
-
-Observations from the definitive phase would extend the comparison to the period when financial obligations apply. Assessing how those obligations affect national policy will require consistent dates for legal commitments and operational measures, product-level coverage, and evidence of the effective carbon price paid after rebates and compensation \citep{CBAMArt9Reg2026}. These data would help distinguish a new pricing commitment from changes in the stringency of existing instruments.
-\end{samepage}
-
-
-% ============================================================================
-% BIBLIOGRAPHY
-% ============================================================================
 \clearpage
-\begin{singlespace}
 \bibliography{references}
-\end{singlespace}
 
-% ============================================================================
-% APPENDIX
-% ============================================================================
 \clearpage
 \appendix
-\setstretch{1.15}
+\section{Annual trade and recorded development}
 
-\section*{Appendix}
-\section{Full Robustness Table}\label{app:robustness}
-
-Table~\ref{tab:robustness} reports variants of the Layer~A reference specification in Table~\ref{tab:benchmark}. Its coefficient reverses sign when Montenegro or the EU accession group is excluded. Among the five most exposed economies, Montenegro is the only one whose individual omission reverses the sign.
+I estimate the probability that a country has ever recorded development with country and year effects, lagged log GDP per capita, lagged log exports and a lagged governance index. For each cutoff, the annual trade share enters both on its own and interacted with an indicator for years strictly after that cutoff. Omitting the share would force the earlier slope to zero because annual trade varies within countries. The replication package applies the same correction to consideration, implementation and the annual active-policy check. Implementation remains on after the first start even if an instrument expires.
 
 \begin{table}[!htbp]
-\centering
-\setstretch{1.03}\small\setlength{\tabcolsep}{5pt}
-\begin{threeparttable}
-\caption{Sensitivity of the Legacy Active-Instrument Benchmark}\label{tab:robustness}
-\begin{tabular*}{0.94\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\centering\setstretch{1.04}\small\setlength{\tabcolsep}{4pt}
+\caption{Annual exposure and the stock of recorded development}\label{tab:historical}
+\begin{tabular}{rlrrrc}
 \toprule
-Specification & Country-years & Coefficient & SE & $p$-value \\
+Cutoff & Destinations & $N$ & Pre slope & Change & Clustered 95\% CI \\
 \midrule
-Layer A reference with controls & 1,304 & $0.5289$ & 0.7491 & 0.480 \\
-Include subnational instruments & 1,304 & $0.8178$ & 0.6804 & 0.230 \\
-Exclude EU accession group & 1,223 & $-0.4650$ & 0.3352 & 0.166 \\
-Exclude Montenegro & 1,295 & $-0.5802$ & 0.3152 & 0.066 \\
-Use annual historical exposure & 1,304 & $0.6243$ & 0.4154 & 0.133 \\
-Use separate governance indicators & 1,299 & $0.5012$ & 0.7449 & 0.501 \\
-Omit controls & 1,764 & $0.6492$ & 0.6863 & 0.344 \\
-Non-OECD economies only & 1,187 & $0.5717$ & 0.7504 & 0.446 \\
-Use log exposure & 1,286 & $0.0076$ & 0.0040 & 0.056 \\
+2019 & historical & 1304 & $+0.090$ & $+0.995$ & $[-0.268,\ 2.259]$ \\
+2019 & EU+EFTA & 1304 & $+0.312$ & $+0.904$ & $[-0.232,\ 2.039]$ \\
+2021 & historical & 1304 & $+0.354$ & $+0.707$ & $[0.007,\ 1.407]$ \\
+2021 & EU+EFTA & 1304 & $+0.798$ & $+0.457$ & $[-0.067,\ 0.980]$ \\
+2023 & historical & 1304 & $+1.089$ & $+1.287$ & $[-0.088,\ 2.663]$ \\
+2023 & EU+EFTA & 1304 & $+1.301$ & $+1.118$ & $[-0.088,\ 2.324]$ \\
 \bottomrule
-\end{tabular*}
-\begin{tablenotes}\small
-\item \textit{Note.} The outcome records whether any national instrument is under development or implemented, with subnational instruments included in the indicated row. The reference interacts historical exposure, a share from zero to one, with an indicator for 2022--2024. Regressions have country and year fixed effects. Standard errors are clustered by country. The log-exposure row uses a different scale and drops 18 observations with zero exposure.
-\end{tablenotes}
-\end{threeparttable}
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.96\linewidth}\footnotesize The historical perimeter includes the EU27 and EEA-EFTA, plus the UK through 2019. EU+EFTA includes Switzerland and excludes the UK throughout. Both use the inclusive 2023 list. Exposure is a fraction, so the coefficients also give percentage points of probability per percentage point of exposure.\end{minipage}
 \end{table}
 
-\clearpage
-\section{Legacy Event-History Models}\label{app:km}
+\section{Timing across economies}
 
-Table~\ref{tab:cox} compares model-based and robust intervals for the penalized Cox estimates. Figure~\ref{fig:km_all} plots survival by historical exposure tercile for the same milestone-specific risk sets.
+The Cox models below compare economies over the whole 2016--2024 window, including 2021. They use the historical average export share and make no before-and-after comparison. Without Montenegro the development hazard ratio is 1.132. The estimates describe how recorded dates covary with trade and cannot isolate a response to the proposal.
 
 \begin{table}[!htbp]
 \centering
 \setstretch{1.03}\small\setlength{\tabcolsep}{4pt}
 \begin{threeparttable}
-\caption{Legacy Cox Models by Recorded Milestone}\label{tab:cox}
+\caption{Cox models by recorded milestone}\label{tab:cox}
 \begin{tabular}{lrrcc}
 \toprule
 Milestone & Events & Hazard ratio & Model-based 95\% CI & Robust 95\% CI \\
 \midrule
-Consideration & 31 & 1.114 & [1.026, 1.209] & [1.061, 1.169] \\
-Development & 12 & 1.207 & [1.080, 1.348] & [1.115, 1.307] \\
-Implementation & 11 & 1.129 & [1.009, 1.262] & [1.059, 1.203] \\
+Consideration & 31 & 1.122 & [1.039, 1.212] & [1.073, 1.174] \\
+Development & 12 & 1.206 & [1.083, 1.342] & [1.109, 1.310] \\
+Implementation & 11 & 1.128 & [1.009, 1.262] & [1.056, 1.205] \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\small
-\item \textit{Note:} Hazard ratios per percentage point of historical exposure. Each model uses a separate risk set, a ridge penalty of 0.01, and GDP per capita and governance controls. The two intervals use the same coefficient estimates. Event counts are small and many events share the same recorded year.
+\item Hazard ratios per percentage point of historical exposure. Each model uses a separate risk set, a ridge penalty of 0.01, and GDP per capita and governance controls. The two intervals use the same coefficient estimates. Event counts are small and many events share the same recorded year.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=0.66\textwidth]{figures/km_development.png}\par\smallskip
-\begin{minipage}[t]{0.47\textwidth}
-\centering
-\includegraphics[width=\textwidth]{figures/km_consideration.png}
-\end{minipage}
-\hfill
-\begin{minipage}[t]{0.47\textwidth}
-\centering
-\includegraphics[width=\textwidth]{figures/km_implementation.png}
-\end{minipage}
-\caption{Kaplan--Meier curves by historical exposure tercile for development (top), consideration (bottom left), and implementation (bottom right). Survival is the share of economies yet to record a given milestone. The log-rank tests compare the highest and lowest terciles without adjustment.}
-\label{fig:km_all}
-\end{figure}
-
-
-\clearpage
-\section{Data Notes}\label{app:data_notes}
-
-\begin{table}[!htbp]
-\centering
-\setstretch{1.03}\small\setlength{\tabcolsep}{4pt}
-\caption{CPIs with Known Data Quality Issues}
-\label{tab:data_notes}
-\begin{tabular}{>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{10cm}}
-\toprule
-CPI & Issue \\
-\midrule
-Tax\_NG & The registry codes implementation in 2021. The \href{https://carbonpricingdashboard.worldbank.org/compliance-factsheet/Tax_NG}{World Bank dashboard narrative} describes a carbon tax framework still under development. Sectoral coverage is unrecorded through 2026. Section~\ref{sec:robustness} reports the alternative timing check. \\
-ETS\_EU\_IS / ETS\_EU\_LI / ETS\_EU\_NO & Sector coverage captured under ETS\_EU; separate coverage records absent \\
-2024 cohort & Seven of the eleven entrants lack an active sectoral coverage record through the 2026 edition. \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-
-\section{Bruegel Replication}\label{app:bruegel_replication}
-
-\begin{table}[!htbp]
-\centering
-\setstretch{1.03}\small\setlength{\tabcolsep}{4pt}
-\caption{Replication of Bahí et al.\ (2026)}
-\label{tab:bruegel_replication}
-\begin{tabular}{clccc}
-\toprule
-Column & Specification & Paper coef. & Repl.\ coef. & Diff \\
-\midrule
-(1) & Pooled OLS, no FE & 0.0380 & 0.0169*** & $-0.0211$ \\
-(2) & Country + Year FE & 0.0160 & 0.0169*** & $+0.0009$ \\
-(3) & FE + controls & 0.0150 & 0.0159*** & $+0.0009$ \\
-(4) & Annual exposure, FE & 0.0100 & 0.0121*** & $+0.0021$ \\
-(5) & Annual + controls & 0.0090 & 0.0105** & $+0.0015$ \\
-(6) & Lagged + controls & 0.0100 & 0.0092* & $-0.0008$ \\
-\bottomrule
-\end{tabular}
-\begin{minipage}{\linewidth}
-\vspace{0.3em}
-\footnotesize
-\textit{Notes:} Replication of Bahí et al.\ (2026) Table~A2 using our 2016--2024 panel and their EU + EFTA exposure definition. Bahí et al.'s panel covers 2014--2025 (163 countries, 1,956 obs without controls) and ours covers 2016--2024 (196 countries, 1,764 obs without controls). Stars on the replication estimates use heteroskedasticity-robust standard errors. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.1$. With country clustering, the 95\% confidence intervals are \([-0.007,\,0.041]\) for column (2) and \([-0.009,\,0.041]\) for column (3).
-\end{minipage}
-\end{table}
-
-\clearpage
-\section{Descriptive Industry Coverage Regression}\label{app:panel_coverage}
-
-Table~\ref{tab:panel_did} reports the legacy instrument-level estimates with and without Montenegro. The outcome combines changes in whether an instrument has a coverage record with changes in which sectors it covers. All three interaction estimates reverse sign when Montenegro is excluded. Among active coverage records, China's national ETS supplies the only within-instrument change in the industry indicator. Excluding it leaves no within-instrument variation in that outcome.
-
-\begin{table}[!htbp]
-\centering
-\setstretch{1.03}\small\setlength{\tabcolsep}{8pt}
-\begin{threeparttable}
-\caption{Historical Exposure and Recorded Industry Coverage}\label{tab:panel_did}
-\begin{tabular*}{0.82\linewidth}{@{\extracolsep{\fill}}lrr@{}}
-\toprule
-Exposure interaction & Full sample & Excluding Montenegro \\
-\midrule
-2019 onward & $+0.971$ (1.389) & $-1.281$ (0.775) \\
-2021 onward & $+1.099$ (1.209) & $-0.902$ (0.632) \\
-2023 onward & $+0.754$ (0.979) & $-0.640$ (1.065) \\
-\addlinespace
-Instrument-years & 1,152 & 1,143 \\
-Instruments & 128 & 127 \\
-Countries & 48 & 47 \\
-\bottomrule
-\end{tabular*}
-\begin{tablenotes}\small
-\item \textit{Note.} Separate regressions interact average 2014--2024 historical exposure (a share from zero to one) with an indicator for the stated year onward. The 2016--2024 sample includes national and subnational instruments. The outcome is one if the record shows industry coverage and zero otherwise, including years without an active coverage record. All fits include instrument and year fixed effects and lagged log GDP per capita and governance. Country-clustered standard errors are in parentheses.
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
-
-\clearpage
-\section{Descriptive Price Regressions}\label{app:prices}
-
-The regressions in Table~\ref{tab:price_nominal} describe differences in reported prices across instruments and changes in those prices after the selected milestones. The post-2021 exclusion of Ukraine applies to the pooled national sample. The nominal and deflator-adjusted coefficients have the same sign in all six comparisons in Table~\ref{tab:price_real}.
-
-\begin{table}[!htbp]
-\centering
-\setstretch{1.03}\small\setlength{\tabcolsep}{4pt}
-\begin{threeparttable}
-\caption{Reported Carbon Prices in Nominal USD}\label{tab:price_nominal}
-\begin{tabular}{@{}llrrr@{}}
-\toprule
-Specification & Sample & Coefficient & $N$ & Countries \\
-\midrule
-Exposure level & All national instruments & -2.4469 (9.8398) & 115 & 19 \\
-Exposure level & National ETS & +13.0006 (3.0994) & 35 & 9 \\
-Exposure level & National carbon taxes & -27.8145 (15.8647) & 80 & 12 \\
-Exposure $\times$ 2020--2024 & All national instruments & +36.6286 (3.5325) & 115 & 19 \\
-Exposure $\times$ 2020--2024 & National ETS & -149.3558 (261.4651) & 35 & 9 \\
-Exposure $\times$ 2020--2024 & National carbon taxes & +33.1715 (6.5644) & 80 & 12 \\
-Exposure $\times$ 2022--2024 & All national instruments & +33.0223 (5.4389) & 115 & 19 \\
-Exposure $\times$ 2022--2024 & Excluding Ukraine & -11.5322 (22.5956) & 106 & 18 \\
-Exposure $\times$ 2022--2024 & National ETS & -111.0351 (80.7420) & 35 & 9 \\
-Exposure $\times$ 2022--2024 & National carbon taxes & +30.3046 (8.1542) & 80 & 12 \\
-Exposure $\times$ 2024 & All national instruments & +16.2200 (6.2869) & 115 & 19 \\
-Exposure $\times$ 2024 & National ETS & -81.3956 (25.1126) & 35 & 9 \\
-Exposure $\times$ 2024 & National carbon taxes & +15.1397 (10.0584) & 80 & 12 \\
-\bottomrule
-\end{tabular}
-\begin{tablenotes}\small
-\item \textit{Note.} The outcome is log nominal USD price. The exposure-level specification uses year fixed effects. The interaction specifications use instrument and year fixed effects. All specifications control for lagged log GDP per capita and governance. Exposure is the average 2014--2024 historical export share, measured from zero to one. Dividing the exposure-level coefficient by 100 gives the log-price difference per percentage point of exposure. For the interaction, it gives the additional post-period change in log price per percentage point of exposure. $N$ counts instrument-years. Country-clustered standard errors are in parentheses.
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
-
-\begin{table}[!htbp]
-\centering
-\setstretch{1.03}\small\setlength{\tabcolsep}{4pt}
-\begin{threeparttable}
-\caption{Nominal and GDP-Deflator-Adjusted USD Price Estimates}\label{tab:price_real}
-\begin{tabular}{@{}llrrrr@{}}
-\toprule
-Post period & Sample & Nominal & $N$ & Deflator-adjusted & $N$ \\
-\midrule
-2022--2024 & National all & +33.0223 (5.4389) & 115 & +27.9727 (7.0796) & 115 \\
-2022--2024 & National ETS & -111.0351 (80.7420) & 35 & -135.0527 (75.8511) & 35 \\
-2022--2024 & National tax & +30.3046 (8.1542) & 80 & +25.6864 (9.2135) & 80 \\
-2024 & National all & +16.2200 (6.2869) & 115 & +13.9061 (9.9185) & 115 \\
-2024 & National ETS & -81.3956 (25.1126) & 35 & -88.4652 (19.4308) & 35 \\
-2024 & National tax & +15.1397 (10.0584) & 80 & +13.4873 (13.3397) & 80 \\
-\bottomrule
-\end{tabular}
-\begin{tablenotes}\small
-\item \textit{Note.} The deflator-adjusted outcome is $\log[P/(D/100)]$, where $P$ is the nominal USD price and $D$ is the domestic GDP deflator (WDI series NY.GDP.DEFL.ZS.AD). Both outcomes retain exchange-rate movements. The regressions follow the interaction specification in Table~\ref{tab:price_nominal}. Country-clustered standard errors are in parentheses.
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
-
 \end{document}

@@ -1,12 +1,12 @@
 Outcome,Benchmark Post-2019,Preferred Post-2019,Benchmark Post-2021,Preferred Post-2021,Benchmark Post-2023,Preferred Post-2023
 Table 1: Pipeline Outcomes — Benchmark vs Preferred Exposure,,,,,,
-ever_considered,0.8393,0.5273,0.8862,0.5885,0.7533,0.6822
-,(0.7075),(0.3638),(0.8079),(0.3845),(0.8182),(0.7116)
+ever_considered,0.9276,0.4185,1.0938,0.6273,0.9968,0.7209
+,(0.6976),(0.5620),(0.9274),(1.0263),(0.8661),(0.7769)
 ,N=1304,N=1304,N=1304,N=1304,N=1304,N=1304
-ever_developing,1.4472,1.0614**,1.0033,0.8667***,1.0708,1.1541**
-,(0.9553),(0.4864),(0.6358),(0.2982),(0.7546),(0.5548)
+ever_developing,1.3814,0.9952,1.0011,0.7074**,1.2125,1.2874*
+,(0.9264),(0.6439),(0.6167),(0.3568),(0.8181),(0.7011)
 ,N=1304,N=1304,N=1304,N=1304,N=1304,N=1304
-ever_implemented,1.5872,1.2160,0.8925,0.9270*,0.5682,0.8245
-,(1.3905),(0.7505),(0.9747),(0.5284),(0.7468),(0.6497)
+ever_implemented,1.5343,1.1969,0.9083,0.7358,0.6221,0.7838
+,(1.3305),(1.1137),(0.9143),(0.6789),(0.6864),(0.5373)
 ,N=1304,N=1304,N=1304,N=1304,N=1304,N=1304
-"Benchmark = static 2014-2024 average, EU27+UK perimeter. Preferred = time-varying annual, Brexit-corrected perimeter. All regressions include country and year FE, controls (log GDP pc, log exports, WGI composite, all lagged). SEs clustered at country level. *** p<0.01  ** p<0.05  * p<0.1",,,,,,
+"Benchmark = static 2014-2024 average. Both use EU27 and EEA-EFTA plus UK through 2019. Preferred = annual exposure with main effect. All regressions include country and year FE, controls (log GDP pc, log exports, WGI composite, all lagged). SEs clustered at country level. *** p<0.01  ** p<0.05  * p<0.1",,,,,,
