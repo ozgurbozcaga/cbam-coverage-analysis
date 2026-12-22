@@ -17,6 +17,7 @@ REQUIRED = (
     "data/audit/cbam_timing/proposal_2021_cn_to_hs2012.csv",
     "data/audit/cbam_timing/enacted_2023_cn_to_hs2012.csv",
     "data/audit/cbam_timing/event_date_register_2016_2024.csv",
+    "data/audit/cbam_timing/stage_dates.csv",
     "data/output/cpi_panel.csv", "data/output/cpi_registry_timing.csv", "data/output/controls_panel.csv",
     "data/output/cpi_panel_data_dictionary.csv", "data/output/controls_panel_data_dictionary.csv",
     "data/output/cbam_exposure_avg.csv", "data/output/cbam_exposure_annual.csv",

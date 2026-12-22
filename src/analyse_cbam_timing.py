@@ -24,6 +24,7 @@ SAMPLES = {
 }
 ENDPOINTS = ("activation", "implementation")
 STAGE_YEARS = {
+    "first_ever_considered_year": "consideration",
     "first_ever_developing_year": "recorded_development",
     "first_ever_implemented_year": "implementation",
 }
@@ -335,6 +336,46 @@ def exposure_rank_changes(events):
     return ranks.sort_values(["proposal_rank", "iso3"])
 
 
+def stage_comparisons(panel):
+    """Rebuild risk sets separately for recorded fields and audited milestones."""
+    audit_dir = PROJECT_ROOT / "data/audit/cbam_timing"
+    register = pd.read_csv(audit_dir / "event_date_register_2016_2024.csv")
+    dates = pd.read_csv(audit_dir / "stage_dates.csv", dtype=str)
+    entries = panel.drop_duplicates("iso3")
+    entries = entries.loc[entries.activation.between(FIRST_YEAR, LAST_YEAR)]
+    if set(entries.iso3) != set(register.iso3) or set(register.iso3) != set(dates.iso3):
+        raise ValueError("Review all and only first registry entries in the study window.")
+    audit = register.merge(dates, on="iso3", validate="1:1").merge(
+        entries[["iso3", "activation", PRIMARY_EXPOSURE]], on="iso3", validate="1:1",
+    )
+    if not audit.activation.eq(audit.registry_activation_year).all() or audit.source_urls.isna().any():
+        raise ValueError("Registry dates or documentary references need review.")
+    for stage in ("authority", "application"):
+        audit[stage] = audit[f"{stage}_date"].str[:4].astype(float)
+    if (audit.application.notna() & (audit.authority.isna() | audit.application.lt(audit.authority))).any():
+        raise ValueError("Application requires prior or same-year authority.")
+    panel = panel.join(audit.set_index("iso3")[["authority", "application"]], on="iso3")
+    rows = []
+    rng = np.random.default_rng(20261222)
+    for endpoint in ("consideration", "recorded_development", "implementation", "authority", "application"):
+        cohort = panel
+        if endpoint in ("authority", "application"):
+            cohort = eligible(panel, "activation", "all")
+        for sample in SAMPLES:
+            risk = at_risk(eligible(cohort, endpoint, sample), endpoint)
+            risk = policy_periods(risk, OMIT_PROPOSAL_YEAR).sort_values(["iso3", "year"])
+            risk["exposure_post"] = risk[PRIMARY_EXPOSURE] * risk.post
+            fit = linear_fit(risk, [PRIMARY_EXPOSURE, "exposure_post"])
+            rows.append({
+                "endpoint": endpoint, "sample": sample, "countries": risk.iso3.nunique(),
+                "risk_rows": len(risk), "pre_events": risk.loc[~risk.post, "event"].sum(),
+                "post_events": risk.loc[risk.post, "event"].sum(),
+                **coefficient(fit, "exposure_post"),
+                "p_wild_webb": wild_cluster_bootstrap(risk, fit, rng),
+            })
+    return audit, pd.DataFrame(rows)
+
+
 def main():
     panel, events = load_inputs()
     hazards, cumulative_rows, counts = [], [], []
@@ -394,7 +435,10 @@ def main():
     ].drop(columns=["endpoint", "measure", "timing", "event_coding"])
     if len(main_results) != len(SAMPLES):
         raise RuntimeError("The primary timing model did not produce all three sample comparisons.")
+    audit, stages = stage_comparisons(panel)
     outputs = {
+        "stage_audit.csv": audit,
+        "table_stages.csv": stages,
         "event_counts.csv": pd.DataFrame(
             counts, columns=["sample", "endpoint", "year", "events", "economies"],
         ),
