@@ -141,10 +141,10 @@ def legacy_codes():
     module = ast.parse((ROOT / "src/build_cbam_exposure.py").read_text())
     for item in module.body:
         if isinstance(item, ast.Assign) and any(
-            isinstance(target, ast.Name) and target.id == "CBAM_HS6_CODES" for target in item.targets
+            isinstance(target, ast.Name) and target.id == "ORIGINAL_HS6_CODES" for target in item.targets
         ):
             return {f"{code:06d}" for code in ast.literal_eval(item.value)}
-    raise ValueError("Legacy CBAM_HS6_CODES constant not found")
+    raise ValueError("Legacy ORIGINAL_HS6_CODES constant not found")
 
 
 def main():

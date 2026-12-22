@@ -14,7 +14,7 @@ Key differences from our preferred exposure (build_cbam_exposure.py):
       (a) EU+EFTA without GBR (strict reading of "EU + EFTA")
       (b) EU+EFTA+GBR for all years (inclusive reading)
 
-This script does NOT modify any existing output files.
+Both variants use the inclusive 2023 schedule. Variant (a) also stores the original shares.
 
 Author: [placeholder]
 Date:   2026-03-28
@@ -22,6 +22,8 @@ Date:   2026-03-28
 """
 
 import time
+
+from build_cbam_exposure import ORIGINAL_HS6_CODES, enacted_codes
 
 import duckdb
 import numpy as np
@@ -61,51 +63,6 @@ EXPORTER_EXCLUDE_ISO3 = [
     "POL", "PRT", "ROU", "SVK", "SVN", "ESP", "SWE",
     # EFTA/EEA exempt from CBAM
     "NOR", "ISL", "LIE", "CHE",
-]
-
-# --- CBAM HS6 product codes (identical to build_cbam_exposure.py) ---
-CBAM_HS6_CODES = [
-    # Iron and steel — Chapter 72
-    720110, 720120, 720150, 720210, 720211, 720219, 720220, 720230, 720241,
-    720249, 720250, 720260, 720270, 720280, 720291, 720292, 720293, 720299,
-    720310, 720390, 720410, 720421, 720429, 720430, 720450, 720510, 720521,
-    720529, 720610, 720690, 720711, 720712, 720719, 720720, 720810, 720825,
-    720826, 720827, 720836, 720837, 720838, 720839, 720840, 720851, 720852,
-    720853, 720854, 720890, 720915, 720916, 720917, 720918, 720925, 720926,
-    720927, 720928, 720990, 721011, 721012, 721020, 721030, 721041, 721049,
-    721050, 721061, 721069, 721070, 721090, 721113, 721114, 721119, 721123,
-    721129, 721190, 721210, 721220, 721230, 721240, 721250, 721260, 721310,
-    721320, 721391, 721399, 721410, 721420, 721430, 721491, 721499, 721510,
-    721550, 721590, 721610, 721621, 721622, 721631, 721632, 721633, 721640,
-    721650, 721661, 721669, 721691, 721699, 721710, 721720, 721730, 721790,
-    721810, 721891, 721899, 721911, 721912, 721913, 721914, 721921, 721922,
-    721923, 721924, 721931, 721932, 721933, 721934, 721935, 721990, 722011,
-    722012, 722020, 722090, 722100, 722211, 722219, 722220, 722230, 722240,
-    722300, 722410, 722490, 722511, 722519, 722520, 722530, 722540, 722550,
-    722591, 722592, 722599, 722611, 722619, 722620, 722691, 722692, 722693,
-    722694, 722699, 722710, 722720, 722790, 722810, 722820, 722830, 722840,
-    722850, 722860, 722870, 722880, 722920, 722990,
-    # Iron and steel — Chapter 73 (selected)
-    730110, 730120, 730210, 730240, 730290, 730300, 730410, 730420, 730431,
-    730439, 730441, 730449, 730451, 730459, 730490, 730511, 730512, 730519,
-    730520, 730531, 730539, 730590, 730610, 730621, 730629, 730630, 730640,
-    730650, 730661, 730669, 730690,
-    # Aluminium — Chapter 76
-    760110, 760120, 760200, 760310, 760390, 760410, 760421, 760429, 760491,
-    760499, 760511, 760519, 760521, 760529, 760611, 760612, 760691, 760692,
-    760711, 760719, 760720, 760810, 760820, 760900, 761010, 761090, 761100,
-    761290, 761300, 761410, 761490, 761510, 761520, 761610, 761620, 761630,
-    761641, 761649, 761691, 761699,
-    # Cement — Chapter 25 (selected)
-    252310, 252321, 252329, 252330, 252390,
-    # Fertilisers — Chapter 31
-    310100, 310210, 310221, 310229, 310230, 310240, 310250, 310260, 310270,
-    310280, 310290, 310310, 310390, 310410, 310420, 310430, 310490, 310510,
-    310520, 310530, 310540, 310551, 310559, 310560, 310590,
-    # Electricity
-    271600,
-    # Hydrogen
-    280410,
 ]
 
 # --- Bruegel benchmark values for comparison ---
@@ -153,13 +110,14 @@ def query_cbam_exports_static(
     con: duckdb.DuckDBPyConnection,
     file_list: list[str],
     importer_codes: list[int],
+    products: list[int],
 ) -> pd.DataFrame:
     """CBAM exports to a STATIC importer perimeter (same codes every year)."""
     con.execute("CREATE OR REPLACE TEMP TABLE _imp_codes (code INTEGER)")
     con.executemany("INSERT INTO _imp_codes VALUES (?)", [[c] for c in importer_codes])
 
     con.execute("CREATE OR REPLACE TEMP TABLE _cbam_codes (code INTEGER)")
-    con.executemany("INSERT INTO _cbam_codes VALUES (?)", [[c] for c in CBAM_HS6_CODES])
+    con.executemany("INSERT INTO _cbam_codes VALUES (?)", [[c] for c in products])
 
     sql = """
         SELECT
@@ -365,15 +323,16 @@ def main() -> None:
     # Variant (a): EU+EFTA without GBR
     print("      Querying CBAM exports to EU+EFTA (no GBR)...")
     t0 = time.time()
-    cbam_a = query_cbam_exports_static(con, file_list, eu_efta_codes)
+    cbam_a = query_cbam_exports_static(con, file_list, eu_efta_codes, enacted_codes())
     print(f"      {len(cbam_a):,} pairs  ({time.time() - t0:.1f}s)")
 
     # Variant (b): EU+EFTA+GBR
     print("      Querying CBAM exports to EU+EFTA+GBR...")
     t0 = time.time()
-    cbam_b = query_cbam_exports_static(con, file_list, eu_efta_gbr_codes)
+    cbam_b = query_cbam_exports_static(con, file_list, eu_efta_gbr_codes, enacted_codes())
     print(f"      {len(cbam_b):,} pairs  ({time.time() - t0:.1f}s)")
 
+    original = query_cbam_exports_static(con, file_list, eu_efta_codes, ORIGINAL_HS6_CODES)
     con.close()
 
     # --- Step 4: Build exposure panels ---
@@ -384,6 +343,15 @@ def main() -> None:
 
     print("    Variant (b): EU+EFTA+GBR")
     annual_b, avg_b = build_exposure(cbam_b, total_df, country_df, col_prefix="bruegel_gbr")
+
+    old, old_avg = build_exposure(original, total_df, country_df, col_prefix="original")
+    annual_a = annual_a.merge(old[["iso3", "t", "original_exposure_annual", "original_exposure_lag1"]],
+                              on=["iso3", "t"], validate="1:1")
+    avg_a = avg_a.merge(old_avg[["iso3", "original_exposure_avg"]], on="iso3", validate="1:1")
+    for iso, anchor in {"MNE": 24.20, "MOZ": 15.01, "BIH": 13.44}.items():
+        value = avg_a.set_index("iso3").at[iso, "bruegel_exposure_avg"]
+        if round(value * 100, 2) != anchor:
+            raise ValueError(f"Unexpected exposure for {iso}: {value}")
 
     # --- Step 5: Save outputs ---
     print("[5/5] Saving outputs...")

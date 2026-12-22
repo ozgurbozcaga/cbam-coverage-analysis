@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from build_cbam_exposure import (
-    CBAM_HS6_CODES,
+    ORIGINAL_HS6_CODES,
     EU27_ISO3,
     get_cbam_zone_numeric_codes,
     load_country_codes,
@@ -63,7 +63,7 @@ def query_pre_policy_trade():
                      THEN v ELSE 0 END) AS eu27_proposal_no_power,
             SUM(CASE WHEN j IN $wider AND k IN $proposal THEN v ELSE 0 END) AS wider_proposal,
             SUM(CASE WHEN j IN $eu27 AND k IN $legacy THEN v ELSE 0 END) AS eu27_legacy,
-            SUM(CASE WHEN j IN $wider AND k IN $legacy THEN v ELSE 0 END) AS wider_legacy,
+            SUM(CASE WHEN j IN $wider AND k IN $enacted_inclusive THEN v ELSE 0 END) AS wider_enacted,
             SUM(CASE WHEN j IN $eu27 AND k IN $enacted_strict THEN v ELSE 0 END) AS eu27_enacted_strict,
             SUM(CASE WHEN j IN $eu27 AND k IN $enacted_inclusive THEN v ELSE 0 END) AS eu27_enacted_inclusive
         FROM read_csv($file, header=true, columns=$columns, delim=',')
@@ -77,7 +77,7 @@ def query_pre_policy_trade():
                 "columns": BACI_COLUMNS,
                 "eu27": eu27,
                 "wider": wider_perimeter,
-                "legacy": CBAM_HS6_CODES,
+                "legacy": ORIGINAL_HS6_CODES,
                 **scopes,
             }).fetchdf())
             print(f"  Aggregated {Path(path).name}")
@@ -97,7 +97,7 @@ def build_pre_policy_exposure(trade, reference):
         world, annual["total_exports_thousand_usd"], rtol=1e-9,
     ):
         raise ValueError("Pre-policy BACI denominators disagree with cbam_exposure_annual.csv.")
-    if not np.allclose(annual["wider_legacy"] / world, annual["cbam_exposure_annual"], atol=1e-12):
+    if not np.allclose(annual["wider_enacted"] / world, annual["cbam_exposure_annual"], atol=1e-12):
         raise ValueError("Pre-policy trade for the historical perimeter disagrees with the baseline.")
 
     annual["eu27_pre"] = 100 * annual["eu27_proposal"] / world
