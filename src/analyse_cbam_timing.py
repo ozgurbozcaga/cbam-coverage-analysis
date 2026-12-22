@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 from linearmodels.panel import PanelOLS
+from scipy.stats import norm
 
 from project_inputs import BACI_FIRST_YEAR, PROJECT_ROOT
 
@@ -376,6 +377,49 @@ def stage_comparisons(panel):
     return audit, pd.DataFrame(rows)
 
 
+def design_checks(panel):
+    """Keep the threshold fixed across samples and the placebo strictly pre-2021."""
+    checks, shares, cells = [], [], []
+    threshold = panel.drop_duplicates("iso3")[PRIMARY_EXPOSURE].quantile(.75)
+    for sample in SAMPLES:
+        risk = at_risk(eligible(panel, "activation", sample), "activation")
+        for name, date in [("linear", 2021), ("log1p", 2021), ("top_quarter", 2021), ("placebo", 2018)]:
+            reg = risk.loc[risk.year.ne(date)].copy()
+            if name == "placebo":
+                reg = reg.loc[reg.year.lt(PROPOSAL_YEAR)].copy()
+            reg["post"] = reg.year.gt(date)
+            dose = reg[PRIMARY_EXPOSURE]
+            if name == "log1p":
+                dose = np.log1p(dose)
+            elif name == "top_quarter":
+                dose = dose.ge(threshold).astype(float)
+            reg["dose"] = dose
+            reg["interaction"] = dose * reg.post
+            fit = linear_fit(reg, ["dose", "interaction"])
+            result = coefficient(fit, "interaction")
+            checks.append(dict(
+                sample=sample, form=name, risk_rows=len(reg), pre_events=reg.loc[~reg.post, "event"].sum(),
+                post_events=reg.loc[reg.post, "event"].sum(), pre_slope=fit.params.dose,
+                post_slope=fit.params.dose + result["coef"], **result,
+                threshold=threshold if name == "top_quarter" else np.nan,
+                mde80=(norm.ppf(.975) + norm.ppf(.80)) * result["se"],
+            ))
+            if name != "linear":
+                continue
+            design = fit.model.exog
+            z = design[:, :-1]
+            x = design[:, -1]
+            partial = x - z @ np.linalg.lstsq(z, x, rcond=None)[0]
+            scores = (partial * fit.resid).groupby(reg.iso3).sum() ** 2
+            variation = pd.Series(partial**2, index=reg.index).groupby(reg.iso3).sum()
+            shares.append(pd.DataFrame(dict(sample=sample, score_share=scores / scores.sum(),
+                                             variation_share=variation / variation.sum())).reset_index())
+            cells.append(reg.groupby(["post", dose.ge(1).rename("at_least_one")]).event.agg(
+                events="sum", risk_years="size").reset_index().assign(sample=sample))
+    return {"design_checks.csv": pd.DataFrame(checks), "cluster_shares.csv": pd.concat(shares),
+            "risk_cells.csv": pd.concat(cells)}
+
+
 def main():
     panel, events = load_inputs()
     hazards, cumulative_rows, counts = [], [], []
@@ -437,6 +481,7 @@ def main():
         raise RuntimeError("The primary timing model did not produce all three sample comparisons.")
     audit, stages = stage_comparisons(panel)
     outputs = {
+        **design_checks(panel),
         "stage_audit.csv": audit,
         "table_stages.csv": stages,
         "event_counts.csv": pd.DataFrame(

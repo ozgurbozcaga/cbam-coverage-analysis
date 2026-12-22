@@ -158,8 +158,7 @@ cpi["ever_developing"] = (
 
 cpi["ever_implemented"] = (
     cpi["first_implementation_year"].notna() &
-    (cpi["year"] >= cpi["first_implementation_year"]) &
-    (cpi["end_year_master"].isna() | (cpi["year"] <= cpi["end_year_master"]))
+    (cpi["year"] >= cpi["first_implementation_year"])
 ).astype(int)
 
 print(f"  Pipeline status computed from master-list dates.")
@@ -315,6 +314,10 @@ PREF_INTERACTION_MAP = {
 
 panel_df = cy.set_index(["iso3", "year"])
 results_twfe = {}
+annual_results = []
+fixed = pd.read_csv(os.path.join(DATA_OUT, "bruegel_replication", "bruegel_exposure_annual.csv"))
+panel_df["fixed_annual"] = fixed.set_index(["iso3", "t"])["bruegel_exposure_annual"].rename_axis(["iso3", "year"])
+
 
 for outcome in OUTCOMES:
     for post_var in POST_INDICATORS:
@@ -322,6 +325,8 @@ for outcome in OUTCOMES:
                                   ("preferred", PREF_INTERACTION_MAP)]:
             interaction = int_map[post_var]
             exog_vars = [interaction] + CONTROL_VARS
+            if exp_type == "preferred":
+                exog_vars = exog_vars + ["cbam_exposure_annual"]
 
             reg_cols = [outcome] + exog_vars
             reg_df = panel_df[reg_cols].dropna()
@@ -348,7 +353,19 @@ for outcome in OUTCOMES:
                       f"β={coef:+.5f} SE={se:.5f} p={pv:.4f} N={n}")
             except Exception as e:
                 print(f"  FAILED: {outcome} | {post_var} | {exp_type} — {e}")
-                results_twfe[(outcome, post_var, exp_type)] = None
+                raise
+
+        for perimeter, annual in [("historical", "cbam_exposure_annual"), ("EU+EFTA", "fixed_annual")]:
+            df = panel_df[[outcome, annual, post_var, *CONTROL_VARS]].dropna().copy()
+            df["change"] = df[annual] * df[post_var]
+            fit = PanelOLS(df[outcome], df[[annual, "change", *CONTROL_VARS]],
+                           entity_effects=True, time_effects=True).fit(cov_type="clustered", cluster_entity=True)
+            lo, hi = fit.conf_int().loc["change"]
+            annual_results.append(dict(outcome=outcome, post=post_var, perimeter=perimeter, n=fit.nobs,
+                                       pre=fit.params[annual], change=fit.params["change"], lo=lo, hi=hi))
+
+pd.DataFrame(annual_results).to_csv(os.path.join(LAYER_B, "annual_slopes.csv"), index=False)
+
 
 print(f"\n  TWFE regressions done in {time.time() - t6:.1f}s\n")
 
@@ -1016,8 +1033,8 @@ t1_df = pd.DataFrame(t1_rows, columns=t1_columns)
 
 title1 = "Table 1: Pipeline Outcomes — Benchmark vs Preferred Exposure"
 footer1 = (
-    "Benchmark = static 2014-2024 average, EU27+UK perimeter. "
-    "Preferred = time-varying annual, Brexit-corrected perimeter. "
+    "Benchmark = static 2014-2024 average. Both use EU27 and EEA-EFTA plus UK through 2019. "
+    "Preferred = annual exposure with main effect. "
     "All regressions include country and year FE, controls (log GDP pc, "
     "log exports, WGI composite, all lagged). SEs clustered at country level. "
     "*** p<0.01  ** p<0.05  * p<0.1"
