@@ -13,6 +13,7 @@ REQUIRED = (
     "README.md", "requirements.txt", "run_pipeline.sh",
     "paper/compile.sh", "paper/cbam_spillovers.tex", "paper/cbam_spillovers.pdf", "paper/references.bib",
     "replication/VALIDATION.md", "replication/source-inputs.sha256", "replication/make_archive.py",
+    "replication/check_results.py",
     "data/audit/cbam_timing/README.md", "data/audit/cbam_timing/build_concordances.py",
     "data/audit/cbam_timing/proposal_2021_cn_to_hs2012.csv",
     "data/audit/cbam_timing/enacted_2023_cn_to_hs2012.csv",
