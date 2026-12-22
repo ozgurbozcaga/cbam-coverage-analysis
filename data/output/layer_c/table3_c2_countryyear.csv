@@ -1,6 +1,6 @@
 Specification,Coefficient,SE,N,R2_overall
 Table 3 (Secondary): Country-Year Industry Entrant Outcomes,,,,
-any_new_industry_entrant × Post-2019,-0.4816,(0.3344),1492,-5.0273
-any_new_industry_entrant × Post-2021,-0.3749*,(0.2170),1492,-4.3822
-any_new_industry_entrant × Post-2023,-0.2325,(0.1965),1492,-3.0416
+any_new_industry_entrant × Post-2019,-0.4373,(0.3280),1492,-4.8253
+any_new_industry_entrant × Post-2021,-0.3444,(0.2131),1492,-4.2342
+any_new_industry_entrant × Post-2023,-0.1945,(0.1931),1492,-2.9581
 "TWFE with country + year FE. SEs clustered at country level. Controls: log_gdp_pc_constant2015_lag1, wgi_composite_estimate_lag1. *** p<0.01  ** p<0.05  * p<0.1",,,,

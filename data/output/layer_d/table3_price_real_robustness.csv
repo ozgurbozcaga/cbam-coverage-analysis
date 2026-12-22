@@ -1,8 +1,8 @@
 post,sample,nominal_coef,nominal_N,real_coef,real_N
-Post-2021,National all,+33.0223*** (5.4389),115,+27.9727*** (7.0796),115
-Post-2021,National ETS,-111.0351 (80.7420),35,-135.0527* (75.8511),35
-Post-2021,National tax,+30.3046*** (8.1542),80,+25.6864*** (9.2135),80
-Post-2023,National all,+16.2200** (6.2869),115,+13.9061 (9.9185),115
-Post-2023,National ETS,-81.3956*** (25.1126),35,-88.4652*** (19.4308),35
-Post-2023,National tax,+15.1397 (10.0584),80,+13.4873 (13.3397),80
+Post-2021,National all,+28.0061*** (4.4821),115,+23.8684*** (5.9109),115
+Post-2021,National ETS,-171.1181* (83.0244),35,-193.4097** (73.1709),35
+Post-2021,National tax,+25.8004*** (6.8713),80,+22.0206*** (7.8867),80
+Post-2023,National all,+13.9279** (5.2907),115,+12.1136 (8.4939),115
+Post-2023,National ETS,-73.8384*** (13.7289),35,-77.6633*** (14.1361),35
+Post-2023,National tax,+12.9242 (8.5440),80,+11.6331 (11.4798),80
 NOTE,,Deflator-adjusted price = nominal USD / (GDP deflator / 100). GDP deflator: WDI linked series (NY.GDP.DEFL.ZS.AD). Both measures retain exchange-rate movements.,,,

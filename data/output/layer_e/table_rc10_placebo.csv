@@ -1,3 +1,3 @@
 Specification,Coefficient,SE,p-value,N,Interpretation
-"RC10 — Placebo (2016-2018, post_2018)",-0.10739495500585614,0.11246429450310969,0.3404306433681709,437,Single-year comparison of 2018 with 2016–2017.
-Reference (RC1),0.5289129732132938,0.7491032622104035,0.4802939030950819,1304,Legacy benchmark with the post period starting in 2022.
+"RC10 — Placebo (2016-2018, post_2018)",-0.10301460832166422,0.10668333180866764,0.33506324667720544,437,Single-year comparison of 2018 with 2016–2017.
+Reference (RC1),0.538097756742299,0.7024032790861859,0.44378646239603475,1304,Legacy benchmark with the post period starting in 2022.

@@ -370,7 +370,7 @@ for sname, sdf in SAMPLES.items():
     for py in POST_YEARS:
         interaction = f"exposure_tv_x_post{py}"
         sdf[interaction] = sdf["cbam_exposure_annual_tv"] * sdf[f"post_{py}"]
-        exog_vars = [interaction] + CONTROLS
+        exog_vars = [interaction, "cbam_exposure_annual_tv"] + CONTROLS
         # Only run if we have time-varying exposure
         if sdf["cbam_exposure_annual_tv"].notna().sum() < 10:
             spec3_results[(sname, py)] = None

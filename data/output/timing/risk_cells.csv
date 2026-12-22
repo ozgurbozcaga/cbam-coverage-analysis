@@ -1,0 +1,13 @@
+post,at_least_one,events,risk_years,sample
+False,False,6,798,all
+False,True,1,124,all
+True,False,6,455,all
+True,True,1,72,all
+False,False,6,798,without_montenegro
+False,True,0,120,without_montenegro
+True,False,6,455,without_montenegro
+True,True,1,72,without_montenegro
+False,False,6,798,without_candidates
+False,True,0,90,without_candidates
+True,False,6,455,without_candidates
+True,True,0,54,without_candidates

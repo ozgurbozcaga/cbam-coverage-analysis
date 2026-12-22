@@ -956,8 +956,10 @@ else:
         for pen, robust, desc in configs:
             try:
                 cph = CoxPHFitter(penalizer=pen)
+                # Shorter initial step prevents overflow in the unpenalized diagnostic.
                 cph.fit(ph_df, duration_col="duration", event_col="event",
-                        show_progress=False, robust=robust)
+                        show_progress=False, robust=robust,
+                        fit_options={"step_size": 0.2} if pen == 0 else None)
                 summary = cph.summary
                 cov = "cbam_exposure_pct"
                 hr = np.exp(summary.loc[cov, "coef"])
